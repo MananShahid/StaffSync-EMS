@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EMS Demo — Scan to Open</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: linear-gradient(160deg, #12142b 0%, #1e1b4b 55%, #312e81 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: #e0e7ff;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 24px;
+    padding: 40px 44px;
+    max-width: 430px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+  }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #6d28d9, #7c3aed);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  h1 { color: #1e1b4b; font-size: 24px; margin-bottom: 6px; }
+  .sub { color: #64748b; font-size: 14px; margin-bottom: 22px; }
+  .qr-wrap {
+    background: #fff;
+    border: 3px solid #ede9fe;
+    border-radius: 18px;
+    padding: 14px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+  .qr-wrap img { width: 280px; height: 280px; display: block; }
+  .url {
+    font-size: 13px;
+    color: #6d28d9;
+    font-weight: 600;
+    word-break: break-all;
+    background: #f5f3ff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 24px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 6px; text-align: left; }
+  th {
+    color: #7c3aed;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #ede9fe;
+  }
+  td { border-bottom: 1px solid #f1f5f9; color: #334155; }
+  td.mono { font-family: Consolas, monospace; color: #4c1d95; font-weight: 600; }
+  .foot { margin-top: 20px; font-size: 11.5px; color: #94a3b8; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">EMS · FYP Demo</div>
+    <h1>Employee Management System</h1>
+    <p class="sub">Scan with your phone camera to open the live demo</p>
+    <div class="qr-wrap">
+      <img alt="QR code to https://earn-fwd-buzz-lloyd.trycloudflare.com" src="data:image/png;base64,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" />
+    </div>
+    <div class="url">https://earn-fwd-buzz-lloyd.trycloudflare.com</div>
+    <table>
+      <tr><th>Role</th><th>Email</th><th>Password</th></tr>
+      <tr><td>Admin</td><td class="mono">admin@ems.com</td><td class="mono">Admin@123</td></tr>
+      <tr><td>HR</td><td class="mono">hr@ems.com</td><td class="mono">Hr@123456</td></tr>
+      <tr><td>Manager</td><td class="mono">manager@ems.com</td><td class="mono">Manager@123</td></tr>
+      <tr><td>Employee</td><td class="mono">ali@ems.com</td><td class="mono">Employee@123</td></tr>
+    </table>
+    <p class="foot">Live while the demo tunnel is running · data resets on restart</p>
+  </div>
+</body>
+</html>

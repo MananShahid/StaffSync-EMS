@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.env
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/data/
+*.log
+.DS_Store
+cloudflared.exe
+# Quick-tunnel credentials/URL (contain a tunnel secret) — never commit
+quick-tunnel.json
+qt-creds.json
+qt-hostname.txt
+*.trycloudflare.com
+
+# Local agent artifacts and raw conversation exports — not part of the project
+.freebuff/
+.cloud-attachments/
+.tmp_*
+docs/recovered-chats/
+
+# Accidentally created shell-redirect files holding demo credentials
+Admin@123
+Employee@123
+Hr@123456
+Manager@123

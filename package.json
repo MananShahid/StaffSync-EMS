@@ -1,0 +1,24 @@
+{
+  "name": "ems",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Employee Management System - FYP (React + Node.js + MongoDB)",
+  "author": "Abdul Manan",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "concurrently -n backend,frontend -c blue,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build": "npm --prefix frontend run build",
+    "start": "cross-env NODE_ENV=production node backend/src/index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "pdf-parse": "^2.4.5",
+    "pdfkit": "^0.20.2"
+  }
+}
