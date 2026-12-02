@@ -957,13 +957,13 @@ function renderMono(b, idx) {
         '2'
       )
     );
-    P(link('approves HR requests · approves requests with no other route'));
+    P(link('gives the final decision on leave/WFH · full override'));
     P(tier('HR', 5000, C.teal, 'FFFFFF', 'Payroll runs · recruitment · assets · staff lifecycle · every approval queue', '3'));
-    P(link('approves manager requests · HR’s own leave goes to admin'));
+    P(link('gives the final decision on every leave/WFH request · HR’s own leave goes to admin'));
     P(
-      tier('Manager', 5000, C.blue, 'FFFFFF', 'Own department + direct reports · assigns work · approves team leave, WFH and corrections', '4')
+      tier('Manager', 5000, C.blue, 'FFFFFF', 'Own department + direct reports · assigns work · acknowledges team leave/WFH · approves corrections', '4')
     );
-    P(link('approves employee requests · an employee with no manager routes to HR'));
+    P(link('acknowledges team leave/WFH first · HR or an admin gives the final decision'));
     P(
       tier('Employee', 4600, C.sky, C.navyDeep, 'Self-service · own attendance, leave, WFH, pay slips, tasks, reports, profile', '5')
     );
@@ -971,12 +971,12 @@ function renderMono(b, idx) {
 
     // approval chain strip
     P(
-      para([run('THE APPROVAL CHAIN — SINGLE LEVEL', { b: true, sz: 15, color: C.muted, caps: true, spacing: 30 })], {
+      para([run('THE APPROVAL CHAIN — TWO STAGES', { b: true, sz: 15, color: C.muted, caps: true, spacing: 30 })], {
         before: 80,
         after: 90,
       })
     );
-    const chain = ['Employee request', 'Manager', 'HR', 'Admin', 'Second admin, else HR'];
+    const chain = ['Employee request', 'Manager acknowledges', 'HR / Admin — final decision'];
     P(
       tbl(
         [
@@ -985,25 +985,25 @@ function renderMono(b, idx) {
               [run(s, { b: true, sz: 16, color: i === 0 ? C.navyDeep : 'FFFFFF' })],
               [
                 run(
-                  i === 0 ? 'starts here' : i === 4 ? 'fallback' : 'approves',
+                  i === 0 ? 'starts here' : i === chain.length - 1 ? 'final decision' : 'forwards to HR/admin',
                   { sz: 14, color: i === 0 ? C.muted : 'D8E4F0' }
                 ),
               ],
             ],
-            fill: i === 0 ? C.tintNavy : i === 4 ? C.muted : C.navy,
+            fill: i === 0 ? C.tintNavy : i === chain.length - 1 ? C.tealDeep : C.navy,
             padTop: 130,
             padBottom: 130,
             align: 'center',
             line: 240,
           })),
         ],
-        [2409, 1807, 1807, 1807, 1808],
+        [3210, 3210, 3218],
         { borders: 'none' }
       )
     );
     P(
       para(
-        [run('Nobody can approve their own request. Admin and HR may override a request routed elsewhere, and every override is written to the audit trail.', { sz: 17, color: C.muted, i: true })],
+        [run('Nobody can approve their own request. A manager approval only forwards the request to HR/admin; the final decision — and every stage of it — is written to the audit trail.', { sz: 17, color: C.muted, i: true })],
         { before: 100, after: 60 }
       )
     );

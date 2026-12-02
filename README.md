@@ -1,7 +1,8 @@
 # EMS — Employee Management System
 
 A full-stack employee management workspace: people records, attendance, leave and
-WFH approvals, task assignment, payroll with PDF pay slips, recruitment, assets,
+WFH approvals (manager acknowledgement, then final HR/admin decision), task
+assignment, payroll with PDF pay slips, recruitment, assets,
 teams, chat, complaints, appraisals and role-scoped dashboards.
 
 ## Stack

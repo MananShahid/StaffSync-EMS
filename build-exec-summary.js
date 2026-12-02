@@ -181,12 +181,12 @@ parts.push(
       [
         { t: 'HR', b: true },
         'Staff specialist with an Employee record',
-        'Staff lifecycle (not HR or admin accounts), payroll runs and deletion, recruitment, asset assignment, email outbox, every approval queue except their own requests. Cannot assign work, change policy or master data.',
+        'Staff lifecycle (not HR or admin accounts), payroll runs and deletion, recruitment, asset assignment, email outbox, final decisions on every leave/WFH request except their own. Cannot assign work, change policy or master data.',
       ],
       [
         { t: 'Manager', b: true },
         'Line manager with an Employee record',
-        'Own department plus direct reports: assign and review work, approve their team\u2019s leave, WFH and attendance corrections, run teams, appraisals and progress reviews.',
+        'Own department plus direct reports: assign and review work, acknowledge their team\u2019s leave and WFH requests (HR or an admin gives the final decision), approve attendance corrections, run teams, appraisals and progress reviews.',
       ],
       [
         { t: 'Employee', b: true },
@@ -204,7 +204,7 @@ parts.push(
     [
       run('Two structural rules do most of the work. ', { b: true }),
       run(
-        'Administrators have no Employee record, so an executive login can never inflate headcount, payroll or attendance — their profile lives on the login itself. And approval is single-level and role-routed: employee \u2192 manager (HR when no reporting line is set), manager \u2192 HR, HR and admin \u2192 admin. Nobody can approve their own request; admin and HR may override a request routed elsewhere, and the override is written to the audit trail.',
+        'Administrators have no Employee record, so an executive login can never inflate headcount, payroll or attendance — their profile lives on the login itself. And leave/WFH approval is two-stage: the request reaches the reporting manager, HR and the administrator at once, the manager acknowledges it, and HR or an administrator gives the final decision — a manager approval forwards the request but never finalises it. Nobody can approve their own request; admin and HR may override a request routed elsewhere, and the override is written to the audit trail.',
         {}
       ),
     ],
@@ -233,7 +233,7 @@ parts.push(
       ['Working-hours policy', 'Read + write', 'Read', 'Read', 'Read'],
       ['Clock in / clock out', '\u2014 (no record)', 'Yes', 'Yes', 'Yes'],
       ['Organisation attendance', 'All', 'All', 'Scoped', '\u2014'],
-      ['Leave and WFH approvals', 'Override', 'All except own', 'Own reports', '\u2014'],
+      ['Leave and WFH approvals', 'Final decision', 'Final decision (except own)', 'Stage 1 acknowledgement', '\u2014'],
       ['Payroll generation', 'Read-only', 'Yes', '\u2014', '\u2014'],
       ['Pay slips', 'All', 'All', 'Own', 'Own'],
       ['Assign work / recommend assignee', 'Yes', '\u2014', 'Scoped', '\u2014'],
@@ -291,7 +291,7 @@ parts.push(
       ),
       alg(
         'Approval routing',
-        'Employee \u2192 their reporting manager, or HR when no reporting line exists; manager \u2192 HR; HR and admin \u2192 admin, or another active HR when no second admin exists. Single level, self-approval refused, decisions after the start date refused.'
+        'The request reaches the reporting manager, HR and the administrator at once. The manager acknowledges it (stage 1): approval forwards it to HR/admin, rejection ends it. HR or an administrator gives the final decision (stage 2). Self-approval is refused and decisions after the start date are refused.'
       ),
       alg(
         'Payroll',

@@ -450,7 +450,7 @@
   "style": "",
   "runs": [
    {
-    "text": "There are four login roles — admin, hr, manager and employee — plus a second dimension on admin: exactly one administrator is the super admin (enforced by a partial unique index). Authority is layered: the route table applies coarse role guards, controllers apply record-level scoping (a manager only ever reaches their department and direct reports), and approval controllers re-check the routing of each individual request so nobody can approve their own request.",
+    "text": "There are four login roles — admin, hr, manager and employee — plus a second dimension on admin: exactly one administrator is the super admin (enforced by a partial unique index). Authority is layered: the route table applies coarse role guards, controllers apply record-level scoping (a manager only ever reaches their department and direct reports), and approval controllers re-check which stage each request is at — the reporting manager's acknowledgement or the final HR/admin decision — so nobody can approve their own request or mistake a manager approval for a final one.",
     "bold": false,
     "italic": false,
     "mono": false,
@@ -458,14 +458,14 @@
     "color": null
    }
   ],
-  "text": "There are four login roles — admin, hr, manager and employee — plus a second dimension on admin: exactly one administrator is the super admin (enforced by a partial unique index). Authority is layered: the route table applies coarse role guards, controllers apply record-level scoping (a manager only ever reaches their department and direct reports), and approval controllers re-check the routing of each individual request so nobody can approve their own request."
+  "text": "There are four login roles — admin, hr, manager and employee — plus a second dimension on admin: exactly one administrator is the super admin (enforced by a partial unique index). Authority is layered: the route table applies coarse role guards, controllers apply record-level scoping (a manager only ever reaches their department and direct reports), and approval controllers re-check which stage each request is at — the reporting manager's acknowledgement or the final HR/admin decision — so nobody can approve their own request or mistake a manager approval for a final one."
  },
  {
   "type": "p",
   "style": "",
   "runs": [
    {
-    "text": "Three design decisions shape the whole system. First, an Employee record and a User login are separate documents: administrators deliberately have no Employee record, so they never inflate headcount, payroll or attendance. Second, approval is single-level and role-routed (employee → manager, manager → HR, HR/admin → admin) with an explicit admin/HR override path. Third, all policy is data-driven: one WorkingHours document supplies office hours, the late grace period, standard daily minutes, weekend days and yearly leave entitlements, and every calculation reads from it.",
+    "text": "Three design decisions shape the whole system. First, an Employee record and a User login are separate documents: administrators deliberately have no Employee record, so they never inflate headcount, payroll or attendance. Second, leave and WFH approval is two-stage: the request is sent to the reporting manager, HR and the administrator at once, the manager acknowledges it, and HR or an administrator gives the final decision — a manager approval forwards the request but never finalises it, and a manager rejection ends it. Third, all policy is data-driven: one WorkingHours document supplies office hours, the late grace period, standard daily minutes, weekend days and yearly leave entitlements, and every calculation reads from it.",
     "bold": false,
     "italic": false,
     "mono": false,
@@ -473,7 +473,7 @@
     "color": null
    }
   ],
-  "text": "Three design decisions shape the whole system. First, an Employee record and a User login are separate documents: administrators deliberately have no Employee record, so they never inflate headcount, payroll or attendance. Second, approval is single-level and role-routed (employee → manager, manager → HR, HR/admin → admin) with an explicit admin/HR override path. Third, all policy is data-driven: one WorkingHours document supplies office hours, the late grace period, standard daily minutes, weekend days and yearly leave entitlements, and every calculation reads from it."
+  "text": "Three design decisions shape the whole system. First, an Employee record and a User login are separate documents: administrators deliberately have no Employee record, so they never inflate headcount, payroll or attendance. Second, leave and WFH approval is two-stage: the request is sent to the reporting manager, HR and the administrator at once, the manager acknowledges it, and HR or an administrator gives the final decision — a manager approval forwards the request but never finalises it, and a manager rejection ends it. Third, all policy is data-driven: one WorkingHours document supplies office hours, the late grace period, standard daily minutes, weekend days and yearly leave entitlements, and every calculation reads from it."
  },
  {
   "type": "table",
@@ -939,7 +939,7 @@
    ],
    [
     "src/utils/access.js",
-    "Organisation scope, single-level approval routing, approver resolution"
+    "Organisation scope, two-stage approval routing, manager/final approver resolution"
    ],
    [
     "src/utils/helpers.js",
@@ -1565,13 +1565,13 @@
    [
     "WfhRequest",
     "Remote-day request",
-    "employee, date, reason, status, decidedBy/At, decisionNote",
+    "employee, date, reason, status, managerApproval (status, manager, decidedBy/At, note), decidedBy/At, decisionNote",
     "(employee,date,status)"
    ],
    [
     "Leave",
     "Leave request",
-    "employee, type, fromDate, toDate, days, reason, status, route, approverUser, approver, decidedAt, decisionNote, reminderSentAt",
+    "employee, type, fromDate, toDate, days, reason, status, managerApproval (status, manager, decidedBy/At, note), route, approverUser, approver, decidedAt, decisionNote, reminderSentAt",
     "(employee,status), (status)"
    ],
    [
@@ -1992,7 +1992,7 @@
   "style": "",
   "runs": [
    {
-    "text": "                    SUPER ADMIN  (one, unique index)\n                         │  creates administrators, transfers authority\n                      ADMIN(S)\n        ┌────────────────┼───────────────────┐\n     policy,        user accounts,        payroll read-only,\n     org masters    roles, delete        full override\n                         │\n                        HR  ─── payroll run, recruitment, assets, employee lifecycle\n                         │        (HR's own leave routes to admin)\n                     MANAGER(S)  ─── department + direct reports\n                         │            (manager's leave routes to HR)\n                     EMPLOYEE(S)  ─── self-service\n                                   (employee leave routes to their manager, else HR)\n\nApproval chain (single level):  employee → manager → HR → admin → (second admin, else HR)",
+    "text": "                    SUPER ADMIN  (one, unique index)\n                         │  creates administrators, transfers authority\n                      ADMIN(S)\n        ┌────────────────┼───────────────────┐\n     policy,        user accounts,        payroll read-only,\n     org masters    roles, delete        full override\n                         │\n                        HR  ─── payroll run, recruitment, assets, employee lifecycle\n                         │        (HR's own leave goes to admin for the final decision)\n                     MANAGER(S)  ─── department + direct reports\n                         │            (a manager's own request goes straight to HR/admin)\n                     EMPLOYEE(S)  ─── self-service\n                                   (manager acknowledges, then HR/admin finalise)\n\nApproval chain (two stages):  manager acknowledges → HR or admin gives the final decision",
     "bold": false,
     "italic": false,
     "mono": true,
@@ -2000,7 +2000,7 @@
     "color": "1A1A1A"
    }
   ],
-  "text": "                    SUPER ADMIN  (one, unique index)\n                         │  creates administrators, transfers authority\n                      ADMIN(S)\n        ┌────────────────┼───────────────────┐\n     policy,        user accounts,        payroll read-only,\n     org masters    roles, delete        full override\n                         │\n                        HR  ─── payroll run, recruitment, assets, employee lifecycle\n                         │        (HR's own leave routes to admin)\n                     MANAGER(S)  ─── department + direct reports\n                         │            (manager's leave routes to HR)\n                     EMPLOYEE(S)  ─── self-service\n                                   (employee leave routes to their manager, else HR)\n\nApproval chain (single level):  employee → manager → HR → admin → (second admin, else HR)"
+  "text": "                    SUPER ADMIN  (one, unique index)\n                         │  creates administrators, transfers authority\n                      ADMIN(S)\n        ┌────────────────┼───────────────────┐\n     policy,        user accounts,        payroll read-only,\n     org masters    roles, delete        full override\n                         │\n                        HR  ─── payroll run, recruitment, assets, employee lifecycle\n                         │        (HR's own leave goes to admin for the final decision)\n                     MANAGER(S)  ─── department + direct reports\n                         │            (a manager's own request goes straight to HR/admin)\n                     EMPLOYEE(S)  ─── self-service\n                                   (manager acknowledges, then HR/admin finalise)\n\nApproval chain (two stages):  manager acknowledges → HR or admin gives the final decision"
  },
  {
   "type": "p",
@@ -2106,7 +2106,7 @@
     "color": null
    },
    {
-    "text": "approval controllers re-derive whether the caller is the routed approver, refuse self-approval, refuse expired requests and allow admin/HR override explicitly.",
+    "text": "approval controllers re-derive whether the caller is at the manager stage or the final HR/admin stage, refuse self-approval, refuse expired requests and record who decided which stage.",
     "bold": false,
     "italic": false,
     "mono": false,
@@ -2114,7 +2114,7 @@
     "color": null
    }
   ],
-  "text": "Decision layer — approval controllers re-derive whether the caller is the routed approver, refuse self-approval, refuse expired requests and allow admin/HR override explicitly."
+  "text": "Decision layer — approval controllers re-derive whether the caller is at the manager stage or the final HR/admin stage, refuse self-approval, refuse expired requests and record who decided which stage."
  },
  {
   "type": "p",
@@ -2293,9 +2293,9 @@
    ],
    [
     "Deciding WFH",
-    "Yes",
-    "Yes",
-    "Own direct reports",
+    "Final decision",
+    "Final decision",
+    "Stage 1: own direct reports",
     "—"
    ],
    [
@@ -2307,9 +2307,9 @@
    ],
    [
     "Leave approvals",
-    "All (override)",
-    "All except own",
-    "Manager-routed, scoped",
+    "Final decision (all)",
+    "Final decision (all except own)",
+    "Stage 1: own direct reports",
     "—"
    ],
    [
@@ -3678,7 +3678,7 @@
   "style": "ListBullet",
   "runs": [
    {
-    "text": "Approvers are notified (HR requests go to admin + other HR; everyone else's request fans out to admin/HR/manager).",
+    "text": "Submitting sends the request to the reporting manager, every active HR user and every active administrator at once; an HR user's own request goes to the administrator (and other HR users) without a manager stage.",
     "bold": false,
     "italic": false,
     "mono": false,
@@ -3686,14 +3686,14 @@
     "color": null
    }
   ],
-  "text": "Approvers are notified (HR requests go to admin + other HR; everyone else's request fans out to admin/HR/manager)."
+  "text": "Submitting sends the request to the reporting manager, every active HR user and every active administrator at once; an HR user's own request goes to the administrator (and other HR users) without a manager stage."
  },
  {
   "type": "p",
   "style": "ListBullet",
   "runs": [
    {
-    "text": "Approval sets wfhStatus=approved and keeps the day as workFromHome; rejection reverts the day to present and clears the link; cancellation (own, pending only) does the same as rejection.",
+    "text": "Stage 1 (manager) records managerApproval.status and keeps the request pending while notifying HR/admin; a manager rejection ends the request and reverts the day to present. Stage 2 (HR/admin) is final: approval sets status=approved and wfhStatus=approved, rejection reverts the day to present and clears the link; cancellation (own, pending only) does the same as rejection.",
     "bold": false,
     "italic": false,
     "mono": false,
@@ -3701,14 +3701,14 @@
     "color": null
    }
   ],
-  "text": "Approval sets wfhStatus=approved and keeps the day as workFromHome; rejection reverts the day to present and clears the link; cancellation (own, pending only) does the same as rejection."
+  "text": "Stage 1 (manager) records managerApproval.status and keeps the request pending while notifying HR/admin; a manager rejection ends the request and reverts the day to present. Stage 2 (HR/admin) is final: approval sets status=approved and wfhStatus=approved, rejection reverts the day to present and clears the link; cancellation (own, pending only) does the same as rejection."
  },
  {
   "type": "p",
   "style": "ListBullet",
   "runs": [
    {
-    "text": "Managers decide only for their direct reports; nobody decides their own request.",
+    "text": "Managers decide only the stage-1 acknowledgement for their own direct reports; HR or an administrator gives the final decision; nobody decides their own request.",
     "bold": false,
     "italic": false,
     "mono": false,
@@ -3716,7 +3716,7 @@
     "color": null
    }
   ],
-  "text": "Managers decide only for their direct reports; nobody decides their own request."
+  "text": "Managers decide only the stage-1 acknowledgement for their own direct reports; HR or an administrator gives the final decision; nobody decides their own request."
  },
  {
   "type": "p",
@@ -3738,7 +3738,7 @@
   "style": "",
   "runs": [
    {
-    "text": "Leave is the most rule-dense feature: business-day counting, balance enforcement, overlap detection, single-level routing, a hard decision deadline, attendance side effects, balance mutation and a scheduled reminder job.",
+    "text": "Leave is the most rule-dense feature: business-day counting, balance enforcement, overlap detection, two-stage routing (manager acknowledgement, then HR/admin final decision), a hard decision deadline, attendance side effects, balance mutation and a scheduled reminder job.",
     "bold": false,
     "italic": false,
     "mono": false,
@@ -3746,14 +3746,14 @@
     "color": null
    }
   ],
-  "text": "Leave is the most rule-dense feature: business-day counting, balance enforcement, overlap detection, single-level routing, a hard decision deadline, attendance side effects, balance mutation and a scheduled reminder job."
+  "text": "Leave is the most rule-dense feature: business-day counting, balance enforcement, overlap detection, two-stage routing (manager acknowledgement, then HR/admin final decision), a hard decision deadline, attendance side effects, balance mutation and a scheduled reminder job."
  },
  {
   "type": "p",
   "style": "",
   "runs": [
    {
-    "text": "days = number of dates in [fromDate, toDate] whose weekday is not in weekendDays\nreject if fromDate < today, toDate < fromDate, or days == 0\nreject if type != \"unpaid\" and days > balance[type]\nreject if an existing pending/approved request overlaps [fromDate, toDate]\nroute = employee → manager (→ hr if no reporting line is set)\n        manager  → hr\n        hr/admin → admin (→ hr when no other active admin exists)\ndeadlinePassed = status == pending and fromDate < today   // no longer decidable\n",
+    "text": "days = number of dates in [fromDate, toDate] whose weekday is not in weekendDays\nreject if fromDate < today, toDate < fromDate, or days == 0\nreject if type != \"unpaid\" and days > balance[type]\nreject if an existing pending/approved request overlaps [fromDate, toDate]\nmanagerStage = reporting manager acknowledges (skipped when no reporting line is set)\nfinalStage   = hr or admin gives the final decision\nstatus stays pending until finalStage; a manager approval only sets managerApproval\ndeadlinePassed = status == pending and fromDate < today   // no longer decidable\n",
     "bold": false,
     "italic": false,
     "mono": true,
@@ -3761,7 +3761,7 @@
     "color": "1A1A1A"
    }
   ],
-  "text": "days = number of dates in [fromDate, toDate] whose weekday is not in weekendDays\nreject if fromDate < today, toDate < fromDate, or days == 0\nreject if type != \"unpaid\" and days > balance[type]\nreject if an existing pending/approved request overlaps [fromDate, toDate]\nroute = employee → manager (→ hr if no reporting line is set)\n        manager  → hr\n        hr/admin → admin (→ hr when no other active admin exists)\ndeadlinePassed = status == pending and fromDate < today   // no longer decidable\n"
+  "text": "days = number of dates in [fromDate, toDate] whose weekday is not in weekendDays\nreject if fromDate < today, toDate < fromDate, or days == 0\nreject if type != \"unpaid\" and days > balance[type]\nreject if an existing pending/approved request overlaps [fromDate, toDate]\nmanagerStage = reporting manager acknowledges (skipped when no reporting line is set)\nfinalStage   = hr or admin gives the final decision\nstatus stays pending until finalStage; a manager approval only sets managerApproval\ndeadlinePassed = status == pending and fromDate < today   // no longer decidable\n"
  },
  {
   "type": "p",
@@ -3776,7 +3776,7 @@
     "color": null
    },
    {
-    "text": "the routed approver decides; self-approval is refused; deciding after the start date is refused with 409; admin and HR may override requests routed elsewhere (recorded in the audit details).",
+    "text": "stage 1 is decided by the requester's reporting manager (approve forwards the request, reject ends it); stage 2 is decided by HR or an administrator and is the final decision; self-approval is refused and deciding after the start date returns 409; each stage is recorded in the audit details.",
     "bold": false,
     "italic": false,
     "mono": false,
@@ -3784,7 +3784,7 @@
     "color": null
    }
   ],
-  "text": "Approval — the routed approver decides; self-approval is refused; deciding after the start date is refused with 409; admin and HR may override requests routed elsewhere (recorded in the audit details)."
+  "text": "Approval — stage 1 is decided by the requester's reporting manager (approve forwards the request, reject ends it); stage 2 is decided by HR or an administrator and is the final decision; self-approval is refused and deciding after the start date returns 409; each stage is recorded in the audit details."
  },
  {
   "type": "p",
@@ -3799,7 +3799,7 @@
     "color": null
    },
    {
-    "text": "approval subtracts days from the matching balance (floored at 0) and adds unpaid days to the unpaid counter; rejection leaves balances untouched.",
+    "text": "final approval subtracts days from the matching balance (floored at 0) and adds unpaid days to the unpaid counter; rejection at either stage leaves balances untouched.",
     "bold": false,
     "italic": false,
     "mono": false,
@@ -3807,7 +3807,7 @@
     "color": null
    }
   ],
-  "text": "Balance mutation — approval subtracts days from the matching balance (floored at 0) and adds unpaid days to the unpaid counter; rejection leaves balances untouched."
+  "text": "Balance mutation — final approval subtracts days from the matching balance (floored at 0) and adds unpaid days to the unpaid counter; rejection at either stage leaves balances untouched."
  },
  {
   "type": "p",
@@ -3822,7 +3822,7 @@
     "color": null
    },
    {
-    "text": "approval upserts an Attendance row with status=leave for every working day in the range.",
+    "text": "final approval upserts an Attendance row with status=leave for every working day in the range.",
     "bold": false,
     "italic": false,
     "mono": false,
@@ -3830,7 +3830,7 @@
     "color": null
    }
   ],
-  "text": "Attendance side effect — approval upserts an Attendance row with status=leave for every working day in the range."
+  "text": "Attendance side effect — final approval upserts an Attendance row with status=leave for every working day in the range."
  },
  {
   "type": "p",
@@ -3845,7 +3845,7 @@
     "color": null
    },
    {
-    "text": "managers see manager-routed requests within their scope; HR sees everything except their own; admin sees everything. A separate \"expired\" filter lists pending requests whose start date has passed, and these are excluded from pending badges.",
+    "text": "managers see their team's requests; HR sees everything except their own; admin sees everything. Every row shows the manager stage (awaiting, approved or rejected) beside the overall status, so HR and the administrator can see at a glance that a manager has already approved. A separate \"expired\" filter lists pending requests whose start date has passed, and these are excluded from pending badges.",
     "bold": false,
     "italic": false,
     "mono": false,
@@ -3853,7 +3853,7 @@
     "color": null
    }
   ],
-  "text": "Queues — managers see manager-routed requests within their scope; HR sees everything except their own; admin sees everything. A separate \"expired\" filter lists pending requests whose start date has passed, and these are excluded from pending badges."
+  "text": "Queues — managers see their team's requests; HR sees everything except their own; admin sees everything. Every row shows the manager stage (awaiting, approved or rejected) beside the overall status, so HR and the administrator can see at a glance that a manager has already approved. A separate \"expired\" filter lists pending requests whose start date has passed, and these are excluded from pending badges."
  },
  {
   "type": "p",
@@ -3891,7 +3891,7 @@
     "color": null
    },
    {
-    "text": "notifications plus templated email to every approver, excluding the requester.",
+    "text": "notifications plus templated email to the reporting manager, every active HR user and every administrator at submission, excluding the requester.",
     "bold": false,
     "italic": false,
     "mono": false,
@@ -3899,7 +3899,7 @@
     "color": null
    }
   ],
-  "text": "Application — notifications plus templated email to every approver, excluding the requester."
+  "text": "Application — notifications plus templated email to the reporting manager, every active HR user and every administrator at submission, excluding the requester."
  },
  {
   "type": "p",
@@ -5567,7 +5567,7 @@
   "style": "",
   "runs": [
    {
-    "text": "applyLeave() → validate dates, count business days, check balance and overlap\n             → resolveApproval() sets route + approverUser\n             → Leave row + notifications/emails to approvers\ndecideLeave() → routed approver (or admin/HR override) approves or rejects\n              → balance updated, Attendance marked leave, employee notified\n              → audit entry records the route or the override",
+    "text": "applyLeave() → validate dates, count business days, check balance and overlap\n             → resolve the reporting manager (managerApproval stage)\n             → Leave row + notifications/emails to manager, HR and admin\ndecideLeave() → manager stage: acknowledge (approve forwards, reject ends)\n              → HR/admin stage: final decision\n              → final approval updates balance and attendance; employee + manager notified\n              → audit entry records the acting stage and role",
     "bold": false,
     "italic": false,
     "mono": true,
@@ -5575,7 +5575,7 @@
     "color": "1A1A1A"
    }
   ],
-  "text": "applyLeave() → validate dates, count business days, check balance and overlap\n             → resolveApproval() sets route + approverUser\n             → Leave row + notifications/emails to approvers\ndecideLeave() → routed approver (or admin/HR override) approves or rejects\n              → balance updated, Attendance marked leave, employee notified\n              → audit entry records the route or the override"
+  "text": "applyLeave() → validate dates, count business days, check balance and overlap\n             → resolve the reporting manager (managerApproval stage)\n             → Leave row + notifications/emails to manager, HR and admin\ndecideLeave() → manager stage: acknowledge (approve forwards, reject ends)\n              → HR/admin stage: final decision\n              → final approval updates balance and attendance; employee + manager notified\n              → audit entry records the acting stage and role"
  },
  {
   "type": "p",

@@ -377,19 +377,21 @@ The exact calendar dates should be filled in according to the actual FYP calenda
 
 - **Use Case Name:** Submit and track leave requests
 - **Primary Actor:** Employee
-- **Secondary Actor:** HR/Manager (for decision)
+- **Secondary Actor:** Manager (stage-1 acknowledgement), HR/Administrator (final decision)
 - **Goal in Context:** Employee submits a leave request and tracks its status.
 - **Preconditions:** Employee is authenticated and has leave eligibility/balance awareness as implemented.
 - **Triggers:** Employee submits a leave request.
 - **Main Success Scenario:**
   1. Employee enters leave type, dates, and reason.
   2. System validates dates and request details.
-  3. System creates a leave request with pending status.
+  3. System creates a leave request with pending status and sends it to the employee's reporting manager, HR and the administrator at the same time.
   4. Employee views request status.
-  5. Authorized user reviews and approves/rejects the request.
-  6. System updates status and notifies the employee.
+  5. Reporting manager acknowledges the request; approval forwards it to HR/admin and is not final.
+  6. HR or an administrator reviews the request and gives the final approval or rejection.
+  7. System applies the final status (and adjusts the balance on approval) and notifies the employee.
 - **Extensions (Alternate Flows):**
   - 2a. Invalid dates → System rejects the request with a clear validation message.
+  - 4a. Reporting manager rejects the request → Request ends as rejected and no final approval is required.
   - 5a. Request canceled by employee before decision → Request status changes to canceled where supported.
 - **Postconditions:** Leave request is recorded and its status is visible to the employee and authorized users.
 - **Assumptions:** Leave request workflow and status values are defined in the system.

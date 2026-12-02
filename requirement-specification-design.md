@@ -34,9 +34,9 @@ Because EMS is a role-driven system, the same functional area appears with diffe
 | Actor | Kind | Description | Depth of access |
 |---|---|---|---|
 | Employee | Primary, human | Any staff member with an employee record: engineering, HR staff, finance, marketing, operations or sales. | Own attendance, own leave, own tasks, own pay slips, own profile, chat, notifications |
-| Manager | Primary, human | An employee who additionally leads one or more teams and has a reporting line to other employees. | Team management, task assignment, team metrics, WFH approvals, appraisal scheduling for the team |
-| HR Officer | Primary, human | HR staff who maintain employee records and administer attendance, leave and payroll. | Employee records, leave decisions, payroll generation, announcements, attendance corrections |
-| Administrator | Primary, human | System owner with full configuration rights. | Users and roles, attendance policy, asset assignment, audit logs, dashboard statistics |
+| Manager | Primary, human | An employee who additionally leads one or more teams and has a reporting line to other employees. | Team management, task assignment, team metrics, first-stage acknowledgement of team leave and WFH requests (HR or an administrator gives the final decision), appraisal scheduling for the team |
+| HR Officer | Primary, human | HR staff who maintain employee records and administer attendance, leave and payroll. | Employee records, final leave/WFH decisions, payroll generation, announcements, attendance corrections |
+| Administrator | Primary, human | System owner with full configuration rights. | Users and roles, attendance policy, final leave/WFH decisions, asset assignment, audit logs, dashboard statistics |
 | Notification Service | Secondary, system | Fan-out component that writes in-app notifications and captures e-mail in the outbox. | Included by leave, task, payroll, WFH and announcement flows |
 
 ### 1.2 Analysis-level use case catalogue
@@ -45,8 +45,8 @@ Because EMS is a role-driven system, the same functional area appears with diffe
 |---|---|---|---|---|
 | UC1 | Authenticate and access role-based dashboard | All actors | — | includes *Validate session and role*; extended by *Reset password* |
 | UC2 | Manage attendance (clock in and clock out) | Employee | Working-hours policy | includes *Calculate working minutes* |
-| UC3 | Submit and track leave requests | Employee | HR Officer | includes *Check leave balance*, *Send notification* |
-| UC4 | Request work from home | Employee | Manager | extends the attendance record with a WFH day |
+| UC3 | Submit and track leave requests | Employee | Manager, HR Officer, Administrator | includes *Check leave balance*, *Send notification*; two-stage decision (manager acknowledgement, then HR/admin final) |
+| UC4 | Request work from home | Employee | Manager, HR Officer, Administrator | extends the attendance record with a WFH day; two-stage decision (manager acknowledgement, then HR/admin final) |
 | UC5 | View and update task and progress | Employee | Manager | — |
 | UC6 | View and download pay slips | Employee | Payroll | includes *Generate pay-slip PDF* |
 | UC7 | Manage teams | Manager | — | — |
@@ -65,7 +65,7 @@ Because EMS is a role-driven system, the same functional area appears with diffe
 
 ![Figure 1 — Analysis-level use case diagram for the employee and manager actors, showing «include» and «extend» relationships](docs/deliverable2/png/uc-analysis-1.png)
 
-The employee column carries the self-service spine of the product. Everything an employee does funnels through *Validate session and role* (UC1), which is why that sub-flow is drawn once and included seven times rather than repeated inside each ellipse. The manager column adds the supervisory depth: teams, assignment and performance review. WFH approval sits with the manager because it is a day-to-day scheduling decision, whereas leave approval is deliberately reserved for HR and the administrator — a separation that is visible in the model and enforced at the route level in the code.
+The employee column carries the self-service spine of the product. Everything an employee does funnels through *Validate session and role* (UC1), which is why that sub-flow is drawn once and included seven times rather than repeated inside each ellipse. The manager column adds the supervisory depth: teams, assignment and performance review. Leave and WFH share one approval path because both are requests for time away from the office: the request is sent to the employee's reporting manager, HR and the administrator at the same time, the manager acknowledges it (stage 1), and HR or an administrator gives the final decision (stage 2). A manager approval therefore forwards the request and is never final; a manager rejection ends it. That two-stage rule is visible in the model as a separate manager-approval record on each request and is enforced in the controllers, not merely hidden in the interface.
 
 ### 1.4 HR and administrator view
 
@@ -113,8 +113,8 @@ Attributes are written at business level (`Money`, `Date`, `Status`) rather than
 | Employee | employeeCode, fullName, department, designation, baseSalary, joiningDate, reportingManager | The employment relationship: who works here, in what role, reporting to whom, at what base pay. |
 | Team | name, lead, members | A manager-defined group used for assignment and review. Independent of the reporting line. |
 | AttendanceRecord | date, clockIn, clockOut, status, minutesWorked, minutesLate, overtimeMinutes | One working day for one employee. |
-| WfhRequest | date, reason, status, decidedBy | A request to work remotely on a specific future day. |
-| LeaveRequest | type, fromDate, toDate, days, reason, status, approver | A request to be absent, and its decision. |
+| WfhRequest | date, reason, status, managerApproval, decidedBy | A request to work remotely on a specific future day, with the manager's acknowledgement and the final HR/admin decision recorded separately. |
+| LeaveRequest | type, fromDate, toDate, days, reason, status, managerApproval, approver | A request to be absent, the manager's acknowledgement (stage 1) and its final HR/admin decision (stage 2). |
 | WorkingHoursPolicy | officeStartTime, officeEndTime, lateThreshold, standardHours | The single office policy that defines lateness and overtime. |
 | Payroll | period, baseSalary, components, grossSalary, totalDeductions, netSalary, pdfUrl | One pay slip for one employee for one month. |
 | Task | title, description, assignedTo, assignedBy, status, priority, dueDate | A unit of work given to an employee. |
@@ -180,11 +180,13 @@ Clock-in reads the working-hours policy to decide whether the arrival counts as 
 
 ### 3.3 SD-03 — Submit and track leave requests
 
-The employee submits a leave form; the controller loads the employee record, checks the requested type against the stored balance, creates the request as *pending*, and notifies HR.
+The employee submits a leave form; the controller loads the employee record, checks the requested type against the stored balance, creates the request as *pending*, and sends it to the reporting manager, every active HR user and the administrator at the same time.
 
 ![Figure 8 — SD-03: leave application and notification](docs/deliverable2/png/seq-03.png)
 
-**Design note.** Balance is checked at submission and consumed only at approval. Checking twice is intentional: a request that was valid on Friday may be stale by the time HR opens it on Monday, so the approval path re-validates before it decrements.
+**Design note.** Balance is checked at submission and consumed only at final approval. Checking twice is intentional: a request that was valid on Friday may be stale by the time HR opens it on Monday, so the approval path re-validates before it decrements.
+
+**Two-stage note.** The manager's acknowledgement is stored in `managerApproval` and does not change `status`: the request remains *pending* and appears to HR and the administrator as "manager approved, awaiting final decision". Only the final HR/admin approval writes the balance and the attendance rows, so a manager approval can never be mistaken for the decision. A manager rejection, by contrast, ends the request immediately.
 
 ### 3.4 SD-04 — View and update task and progress
 
@@ -236,11 +238,11 @@ HR submits a new employee. The controller checks that the employee code is uniqu
 
 ### 3.10 SD-10 — Administer attendance and leave requests
 
-HR approves a pending request with an optional note. The controller sets the decision, decrements the employee's balance for that leave type, notifies the employee, and records the action.
+An HR officer or administrator opens a pending request and gives the final decision with an optional note. The controller records the decision, decrements the employee's balance for that leave type, marks the days in attendance, notifies the employee and the reporting manager, and writes an audit entry showing that the manager stage was (or was not) completed.
 
 ![Figure 15 — SD-10: leave decision, balance adjustment and notification](docs/deliverable2/png/seq-10.png)
 
-**Design note.** Only administrator and HR roles reach this route. Managers can approve WFH but not leave, which is expressed in the route table rather than in a conditional inside the controller.
+**Design note.** The same endpoint serves both stages, so the rule cannot live in the route table. The controller recognises the requester's reporting manager and records only a stage-1 acknowledgement — leaving the request pending, notifying HR/admin, and returning without touching balance or attendance. The final branch, which sets the overall status and applies the side effects, is reserved for HR and the administrator. The stage is re-derived on the server, so a manager cannot finalise a request by calling the endpoint directly.
 
 ### 3.11 SD-11 — Calculate payroll and generate pay slips
 
@@ -310,8 +312,8 @@ The persistence model is sixteen MongoDB collections. Because MongoDB has no for
 | employees | Employment record | employeeCode, fullName, department, baseSalary, leaveBalances | unique employeeCode; unique sparse user |
 | teams | Manager-defined groups | name, lead, members, createdBy | unique (lead, name) |
 | attendances | One row per employee per day | employee, date, clockIn, clockOut, status, minutesLate | unique (employee, date) |
-| wfhrequests | Remote-work requests | employee, date, reason, status, decidedBy | (employee, date, status) |
-| leaves | Leave requests and decisions | employee, type, fromDate, toDate, days, status, approver | (employee, status); (status) |
+| wfhrequests | Remote-work requests | employee, date, reason, status, managerApproval, decidedBy | (employee, date, status) |
+| leaves | Leave requests and decisions | employee, type, fromDate, toDate, days, status, managerApproval, approver | (employee, status); (status) |
 | payrolls | Monthly pay slips | employee, period, grossSalary, netSalary, components, pdfUrl | unique (employee, period) |
 | workinghours | Office policy singleton | officeStartTime, officeEndTime, lateThresholdMinutes, standardHoursMinutes | single document |
 | tasks | Work assignments | title, assignedTo, assignedBy, status, priority, dueDate | (assignedTo, status); (assignedBy) |
@@ -333,7 +335,7 @@ The persistence model is sixteen MongoDB collections. Because MongoDB has no for
 
 ![Figure 24 — ERD for attendance, work-from-home, leave and payroll](docs/deliverable2/png/erd-2.png)
 
-The dashed edges are derived, not referential: attendance feeds payroll because present, absent and overtime minutes become money; the working-hours policy feeds attendance because it decides what counts as late. `leaves` has no drawn connector inside this figure — it references `employees._id` like its neighbours — and its unpaid days are the second input to the payroll calculation.
+The dashed edges are derived, not referential: attendance feeds payroll because present, absent and overtime minutes become money; the working-hours policy feeds attendance because it decides what counts as late. `leaves` has no drawn connector inside this figure — it references `employees._id` like its neighbours — and its unpaid days are the second input to the payroll calculation. Both `leaves` and `wfhrequests` embed a `managerApproval` sub-document (status, manager, decidedBy, decidedAt, note), so the first-stage acknowledgement is stored on the request itself and is readable by HR and the administrator without a second query; `approver`/`decidedBy` on the same document records the final HR/admin decision.
 
 ### 4.4 Work, performance and governance
 
