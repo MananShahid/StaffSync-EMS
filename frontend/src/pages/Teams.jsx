@@ -16,7 +16,8 @@ export default function Teams() {
   const [loading, setLoading] = useState(true);
   const [people, setPeople] = useState([]);
   const [creating, setCreating] = useState(false);
-  const [form, setForm] = useState({ name: "", description: "", memberIds: [] });
+  const [createError, setCreateError] = useState("");
+  const [form, setForm] = useState({ name: "", description: "", memberIds: [], leadId: "" });
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(null);
 
@@ -51,22 +52,35 @@ export default function Teams() {
         : [...f.memberIds, id],
     }));
 
+  const openCreate = () => {
+    setCreateError("");
+    setForm({ name: "", description: "", memberIds: [], leadId: "" });
+    setCreating(true);
+  };
+
   const submit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim()) return;
+    setCreateError("");
+    if (!form.name.trim()) return setCreateError("Team name is required");
+    // An admin account has no employee profile and cannot lead a team, so the
+    // admin names the employee who will lead it.
+    if (!me && !form.leadId) return setCreateError("Select the employee who will lead the team");
     setBusy(true);
     try {
-      const d = await api.post("/api/teams", {
+      const payload = {
         name: form.name.trim(),
         description: form.description.trim(),
         memberIds: form.memberIds,
-      });
+      };
+      if (!me) payload.leadId = form.leadId;
+      const d = await api.post("/api/teams", payload);
       toast(d.message);
       setCreating(false);
-      setForm({ name: "", description: "", memberIds: [] });
+      setForm({ name: "", description: "", memberIds: [], leadId: "" });
       await load();
     } catch (err) {
-      toast(err.message, "error");
+      // Keep the form open and show the server's reason in the modal.
+      setCreateError(err.message || "Could not create the team");
     } finally {
       setBusy(false);
     }
@@ -131,7 +145,7 @@ export default function Teams() {
           <div className="page-desc">{heading}</div>
         </div>
         {canCreate && (
-          <button className="btn btn-primary" onClick={() => setCreating(true)}>
+          <button className="btn btn-primary" onClick={openCreate}>
             <Plus size={16} /> New team
           </button>
         )}
@@ -212,8 +226,15 @@ export default function Teams() {
       )}
 
       {creating && (
-        <Modal title="Create a new team" onClose={() => setCreating(false)} size="medium">
+        <Modal
+          title="Create a new team"
+          onClose={() => { setCreating(false); setCreateError(""); }}
+          size="medium"
+        >
           <form onSubmit={submit}>
+            {createError && (
+              <div className="alert alert-warn" role="alert">{createError}</div>
+            )}
             <div className="field">
               <label className="label">Team name *</label>
               <input
@@ -236,12 +257,35 @@ export default function Teams() {
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
               />
             </div>
+            {!me && (
+              <div className="field">
+                <label className="label">Team lead *</label>
+                <select
+                  className="select"
+                  value={form.leadId}
+                  onChange={(e) => setForm((f) => ({ ...f, leadId: e.target.value }))}
+                  required
+                >
+                  <option value="">Select an employee…</option>
+                  {people.map((p) => (
+                    <option key={p._id} value={p._id}>
+                      {p.fullName} ({p.employeeCode})
+                    </option>
+                  ))}
+                </select>
+                <p className="small muted" style={{ margin: "6px 0 0" }}>
+                  Your admin account is not an employee. The person you pick leads the team.
+                </p>
+              </div>
+            )}
             <div className="field">
               <label className="label">Members</label>
               <p className="small muted" style={{ margin: "0 0 8px" }}>
-                You are the team lead and are added automatically. Pick everyone else below.
+                {me
+                  ? "You are the team lead and are added automatically. Pick everyone else below."
+                  : "The team lead is added automatically. Pick everyone else below."}
               </p>
-              <div style={{ maxHeight: 220, overflowY: "auto", border: "1px solid var(--border)", borderRadius: 10, padding: 8 }}>
+              <div className="member-picker">
                 {people
                   .filter((p) => String(p._id) !== String(me))
                   .map((p) => (
@@ -263,7 +307,10 @@ export default function Teams() {
                   ))}
               </div>
             </div>
-            <button className="btn btn-primary btn-block" disabled={busy || !form.name.trim()}>
+            <button
+              className="btn btn-primary btn-block"
+              disabled={busy || !form.name.trim() || (!me && !form.leadId)}
+            >
               {busy ? "Creating…" : "Create team"}
             </button>
           </form>

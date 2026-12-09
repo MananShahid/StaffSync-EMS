@@ -13,7 +13,7 @@ import { sanitizeErrors, requestLogger, notFound, errorHandler } from "./middlew
 import { sameOriginGuard } from "./middleware/security.js";
 import { initRealtime } from "./realtime.js";
 import { migrateLegacyPayslips } from "./utils/files.js";
-import { seedIfEmpty, ensureStaffEmployees, ensureOrgMasters, ensureSuperAdmin, ensureAssetCatalog } from "./utils/seed.js";
+import { seedIfEmpty, ensureStaffEmployees, ensureOrgMasters, ensureSuperAdmin, ensureAssetCatalog, ensureDemoContent } from "./utils/seed.js";
 import { sendLeaveDeadlineReminders } from "./utils/leaveReminders.js";
 import Task from "./models/Task.js";
 
@@ -76,6 +76,8 @@ const start = async () => {
   await ensureOrgMasters();
   await ensureAssetCatalog();
   await ensureSuperAdmin();
+  // Insert-only demo rows for Teams, Recruitment, Leave and WFH approvals.
+  await ensureDemoContent();
 
   // A completed assignment is 100% done by definition. Older records could be
   // left at their last assignee-reported percentage when they were signed off.

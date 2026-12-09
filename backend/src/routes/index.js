@@ -224,6 +224,7 @@ router.get("/coverage", approvers, coverage.getCoverage);
 router.post("/payroll/generate", admins, payroll.generatePayroll);
 router.get("/payroll/preview", admins, payroll.previewPayroll);
 router.get("/payroll", admins, payroll.listPayroll);
+router.get("/payroll/periods", admins, payroll.listPeriods);
 router.get("/payroll/me", protect, payroll.myPayrolls);
 // Per-employee manual lines saved against a period BEFORE it is generated.
 router.put("/payroll/adjustments", admins, payroll.saveAdjustments);

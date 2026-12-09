@@ -261,6 +261,19 @@ export const listPayroll = async (req, res) => {
   }
 };
 
+// GET /api/payroll/periods  (admin/hr) — months that have pay slips, newest first
+// The Payroll page opens on the newest month that actually has slips instead of
+// guessing the current month.
+export const listPeriods = async (req, res) => {
+  try {
+    const periods = await Payroll.distinct("period");
+    periods.sort((a, b) => String(b).localeCompare(String(a)));
+    res.json({ periods });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
 // GET /api/payroll/me — own slips
 export const myPayrolls = async (req, res) => {
   try {

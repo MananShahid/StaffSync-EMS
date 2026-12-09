@@ -15,7 +15,8 @@ export default function Payroll() {
   const { toast } = useData();
   // Admin and HR both run payroll and can set an employee's adjustments.
   const canManage = ["admin", "hr"].includes(user?.role);
-  const [period, setPeriod] = useState(new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 7));
+  const [period, setPeriod] = useState(new Date().toISOString().slice(0, 7));
+  const [periodReady, setPeriodReady] = useState(false);
   const [payrolls, setPayrolls] = useState([]);
   const [preview, setPreview] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -42,7 +43,18 @@ export default function Payroll() {
     }
   };
 
-  useEffect(() => { load(); }, [period]);
+  // Open on the newest month that has pay slips, so the page shows history
+  // instead of an empty current month. Falls back to the current month.
+  useEffect(() => {
+    let alive = true;
+    api.get("/api/payroll/periods")
+      .then((d) => { if (alive && d.periods?.length) setPeriod(d.periods[0]); })
+      .catch(() => { /* keep the current month */ })
+      .finally(() => { if (alive) setPeriodReady(true); });
+    return () => { alive = false; };
+  }, []);
+
+  useEffect(() => { if (periodReady) load(); }, [period, periodReady]);
 
   const generated = payrolls.length > 0;
 

@@ -16,7 +16,13 @@ const api = {
       ...options,
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.message || `Request failed (${res.status})`);
+    if (!res.ok) {
+      // Callers sometimes need the status, e.g. a 404 from /employees/me means
+      // "this account is not an employee" and not a failure.
+      const err = new Error(data.message || `Request failed (${res.status})`);
+      err.status = res.status;
+      throw err;
+    }
     return data;
   },
   get: (p) => api.request(p),

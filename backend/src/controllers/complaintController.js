@@ -1,7 +1,10 @@
 import Complaint from "../models/Complaint.js";
 import { notify, logAudit } from "../utils/helpers.js";
+import { validationMessage } from "../utils/validation.js";
 
 const APPROVER_ROLES = new Set(["admin", "hr"]);
+// Read from the schema so the list can never drift from the stored values.
+const CATEGORIES = Complaint.schema.path("category").enumValues;
 
 // POST /api/complaints  — any authenticated employee can submit
 export const submitComplaint = async (req, res) => {
@@ -19,6 +22,10 @@ export const submitComplaint = async (req, res) => {
 
     if (!category)
       return res.status(400).json({ message: "Category is required" });
+    if (!CATEGORIES.includes(category))
+      return res.status(400).json({
+        message: `category must be one of: ${CATEGORIES.join(", ")}`,
+      });
     if (!title || !title.trim())
       return res.status(400).json({ message: "Title is required" });
     if (!description || !description.trim())
@@ -85,6 +92,8 @@ export const submitComplaint = async (req, res) => {
       complaint,
     });
   } catch (err) {
+    const invalid = validationMessage(err);
+    if (invalid) return res.status(400).json({ message: invalid });
     res.status(500).json({ message: err.message });
   }
 };
@@ -180,6 +189,8 @@ export const updateComplaint = async (req, res) => {
 
     res.json({ message: `Complaint marked as ${status}`, complaint });
   } catch (err) {
+    const invalid = validationMessage(err);
+    if (invalid) return res.status(400).json({ message: invalid });
     res.status(500).json({ message: err.message });
   }
 };

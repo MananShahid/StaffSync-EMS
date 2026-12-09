@@ -11,6 +11,9 @@ export default function Profile() {
   const [employee, setEmployee] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(null);
+  // A 404 from /employees/me means this login is not an employee (an admin is a
+  // system account), not that the page failed.
+  const [notEmployee, setNotEmployee] = useState(false);
   const [pw, setPw] = useState({ currentPassword: "", newPassword: "" });
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(""); // "" | "photo" | "cv"
@@ -21,7 +24,11 @@ export default function Profile() {
     api
       .get("/api/employees/me")
       .then((d) => { if (alive) setEmployee(d.employee); })
-      .catch((e) => { if (alive) setLoadError(e.message || "Could not load your employee record"); })
+      .catch((e) => {
+        if (!alive) return;
+        if (e.status === 404) setNotEmployee(true);
+        setLoadError(e.message || "Could not load your employee record");
+      })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, [employeeRevision]);
@@ -151,10 +158,12 @@ export default function Profile() {
           <div className="card">
             <EmptyState
               icon={UserX}
-              title="No employee record linked"
-              hint={loadError
-                ? `${loadError}. Your account works, but HR details are unavailable until an administrator links you to an employee record.`
-                : "Your account works, but HR details are unavailable until an administrator links you to an employee record."}
+              title={notEmployee ? "This account is not an employee" : "No employee record linked"}
+              hint={notEmployee
+                ? "Admin accounts are system accounts. They have no employee profile, salary, attendance or payroll record, so there is nothing to show on this page."
+                : loadError
+                  ? `${loadError}. Your account works, but HR details are unavailable until an administrator links you to an employee record.`
+                  : "Your account works, but HR details are unavailable until an administrator links you to an employee record."}
             />
           </div>
         )}

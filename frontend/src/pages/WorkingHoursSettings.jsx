@@ -334,7 +334,7 @@ export default function WorkingHoursSettings() {
 
         <div className="card mt-2" style={{ background: "var(--bg)", border: "1px dashed var(--border)" }}>
           <h4 className="small" style={{ margin: "12px 16px 8px" }}>Summary</h4>
-          <div className="flex-between" style={{ padding: "0 16px 12px" }}>
+          <div className="flex-between wh-summary" style={{ padding: "0 16px 12px" }}>
             <div>
               <div className="small muted">Office hours</div>
               <div className="fw-600">{fmt(changes.officeStartTime.slice(0,2))}:{fmt(changes.officeStartTime.slice(3))} — {fmt(changes.officeEndTime.slice(0,2))}:{fmt(changes.officeEndTime.slice(3))}</div>

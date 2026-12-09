@@ -8,6 +8,7 @@ import {
   logAudit,
   validateEmployeeDesignation,
 } from "../utils/helpers.js";
+import { validationMessage } from "../utils/validation.js";
 
 const STAGES = ["applied", "screening", "interview", "offer", "hired", "rejected"];
 
@@ -63,6 +64,8 @@ export const createCandidate = async (req, res) => {
     await logAudit(req, "candidate.created", `${candidate.fullName} — ${candidate.position}`);
     res.status(201).json({ message: "Candidate added to the pipeline", candidate });
   } catch (err) {
+    const invalid = validationMessage(err);
+    if (invalid) return res.status(400).json({ message: invalid });
     res.status(500).json({ message: err.message });
   }
 };
@@ -101,6 +104,8 @@ export const updateCandidate = async (req, res) => {
     await logAudit(req, "candidate.updated", `${candidate.fullName}${stage ? ` → ${stage}` : ""}`);
     res.json({ message: "Candidate updated", candidate });
   } catch (err) {
+    const invalid = validationMessage(err);
+    if (invalid) return res.status(400).json({ message: invalid });
     res.status(500).json({ message: err.message });
   }
 };

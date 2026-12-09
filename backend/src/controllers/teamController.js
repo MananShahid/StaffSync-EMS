@@ -22,20 +22,30 @@ const hydrate = async (teams) => {
   );
 };
 
-// POST /api/teams  { name, description?, memberIds?[] }
+// POST /api/teams  { name, description?, memberIds?[], leadId? }
 export const createTeam = async (req, res) => {
   try {
     if (!CREATOR_ROLES.has(req.user.role))
       return res.status(403).json({ message: "Only managers, HR and admin can create teams" });
 
-    const { name, description, memberIds } = req.body;
+    const { name, description, memberIds, leadId } = req.body;
     if (!name || !String(name).trim())
       return res.status(400).json({ message: "Team name is required" });
-    if (!req.user.employee)
-      return res.status(400).json({ message: "No employee profile linked" });
 
-    // Creator is the lead and always part of the team.
-    const members = [...new Set([req.user.employee, ...(memberIds || [])].map(String))];
+    // A manager (or HR) with an employee profile leads the team they create.
+    // An admin is a system account with no Employee record, so the admin picks
+    // the employee who leads the team instead.
+    let lead = req.user.employee ? String(req.user.employee) : "";
+    if (!lead) {
+      if (!leadId)
+        return res.status(400).json({ message: "Select the employee who will lead this team" });
+      const chosen = await Employee.findById(leadId).select("_id");
+      if (!chosen) return res.status(400).json({ message: "Selected team lead does not exist" });
+      lead = String(chosen._id);
+    }
+
+    // The lead is always part of the team.
+    const members = [...new Set([lead, ...(memberIds || []).map(String)])];
 
     // Validate that every member exists.
     const found = await Employee.find({ _id: { $in: members } }).select("_id");
@@ -45,15 +55,15 @@ export const createTeam = async (req, res) => {
     const team = await Team.create({
       name: String(name).trim(),
       description: (description || "").trim(),
-      lead: req.user.employee,
+      lead,
       members,
       createdBy: req.user._id,
     });
 
     await logAudit(req, "team.created", `${team.name} (${members.length} members)`);
 
-    // Let everyone added know (creator already sees it in their portal).
-    const others = members.filter((m) => String(m) !== String(req.user.employee));
+    // Let everyone added know (the lead already sees it in their portal).
+    const others = members.filter((m) => String(m) !== String(lead));
     if (others.length) {
       const users = await User.find({ employee: { $in: others } }).select("_id");
       for (const u of users) {

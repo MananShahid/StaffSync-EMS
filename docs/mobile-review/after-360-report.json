@@ -1,0 +1,6756 @@
+{
+ "viewport": [
+  360,
+  640
+ ],
+ "tag": "after",
+ "roles": {
+  "admin": {
+   "pages": {
+    "/app": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table.emp-table",
+       "right": 532,
+       "width": 491,
+       "text": "EMPLOYEE ROLE STATUS Ali Raza EMP-001 Senior Software Engine"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table.emp-table > thead",
+       "right": 532,
+       "width": 491,
+       "text": "EMPLOYEE ROLE STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table.emp-table > thead > tr",
+       "right": 532,
+       "width": 491,
+       "text": "EMPLOYEE ROLE STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table.emp-table > tbody",
+       "right": 532,
+       "width": 491,
+       "text": "Ali Raza EMP-001 Senior Software Engineer Active View profil"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table.emp-table > tbody > tr",
+       "right": 532,
+       "width": 491,
+       "text": "Ali Raza EMP-001 Senior Software Engineer Active View profil"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > a.btn.btn-outline.btn-sm",
+       "right": 518,
+       "width": 115,
+       "text": "View profile"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > a.btn.btn-outline.btn-sm > svg",
+       "right": 427,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "a.btn.btn-outline.btn-sm > svg > polyline",
+       "right": 426,
+       "width": 3,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "a.btn.btn-outline.btn-sm > svg > path",
+       "right": 423,
+       "width": 8,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "a.btn.btn-outline.btn-sm > svg > circle",
+       "right": 421,
+       "width": 4,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 388,
+       "width": 94,
+       "text": "STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 388,
+       "width": 94,
+       "text": "Active"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.kpi-head > div.kpi-menu-wrap > button.kpi-menu-btn",
+       "w": 24,
+       "h": 24,
+       "text": "Card actions"
+      },
+      {
+       "sel": "div.kpi-head > div.kpi-menu-wrap > button.kpi-menu-btn",
+       "w": 24,
+       "h": 24,
+       "text": "Card actions"
+      },
+      {
+       "sel": "div.kpi-head > div.kpi-menu-wrap > button.kpi-menu-btn",
+       "w": 24,
+       "h": 24,
+       "text": "Card actions"
+      }
+     ],
+     "tinyCount": 3,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 495,
+       "client": 282,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 3424,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Dashboard",
+     "href": "/app",
+     "shot": "docs/mobile-review/after-360/admin/dashboard.png"
+    },
+    "/app/employees": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 804,
+       "width": 780,
+       "text": "EMPLOYEE DEPARTMENT DESIGNATION WORK SALARY STATUS Ali Raza "
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 804,
+       "width": 780,
+       "text": "EMPLOYEE DEPARTMENT DESIGNATION WORK SALARY STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 804,
+       "width": 780,
+       "text": "EMPLOYEE DEPARTMENT DESIGNATION WORK SALARY STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 804,
+       "width": 780,
+       "text": "Ali Raza EMP-001 Engineering Senior Software Engineer Idle 1"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 804,
+       "width": 780,
+       "text": "Ali Raza EMP-001 Engineering Senior Software Engineer Idle 1"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 790,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-danger > svg",
+       "right": 778,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-danger > svg > path",
+       "right": 776,
+       "width": 10,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-outline > svg",
+       "right": 735,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-outline > svg > path",
+       "right": 734,
+       "width": 11,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "right": 704,
+       "width": 54,
+       "text": "View"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-success",
+       "right": 622,
+       "width": 50,
+       "text": "Active"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.page > div.work-tabs > button.work-tab.active",
+       "w": 62,
+       "h": 28,
+       "text": "All10"
+      },
+      {
+       "sel": "div.page > div.work-tabs > button.work-tab",
+       "w": 127,
+       "h": 28,
+       "text": "Assigned work1"
+      },
+      {
+       "sel": "div.page > div.work-tabs > button.work-tab",
+       "w": 63,
+       "h": 28,
+       "text": "Idle9"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 37,
+       "h": 27,
+       "text": "Deactivate employee"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 37,
+       "h": 27,
+       "text": "Deactivate employee"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      }
+     ],
+     "tinyCount": 33,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 784,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1769,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Employees",
+     "href": "/app/employees",
+     "shot": "docs/mobile-review/after-360/admin/employees.png"
+    },
+    "/app/org-chart": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 1489,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Org Chart",
+     "href": "/app/org-chart",
+     "shot": "docs/mobile-review/after-360/admin/org-chart.png"
+    },
+    "/app/recruitment": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 891,
+       "width": 867,
+       "text": "CANDIDATE POSITION DEPARTMENT SOURCE EXPECTED STAGE Hassan R"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 891,
+       "width": 867,
+       "text": "CANDIDATE POSITION DEPARTMENT SOURCE EXPECTED STAGE"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 891,
+       "width": 867,
+       "text": "CANDIDATE POSITION DEPARTMENT SOURCE EXPECTED STAGE"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 891,
+       "width": 867,
+       "text": "Hassan Raza hassan.raza@example.com Recruiter HR Agency 90,0"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 891,
+       "width": 867,
+       "text": "Hassan Raza hassan.raza@example.com Recruiter HR Agency 90,0"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.flex",
+       "right": 877,
+       "width": 138,
+       "text": "Hire"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 877,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-danger > svg",
+       "right": 865,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-danger > svg > path",
+       "right": 862,
+       "width": 8,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "right": 832,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-outline > svg",
+       "right": 820,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-outline > svg > path",
+       "right": 819,
+       "width": 11,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-primary",
+       "w": 39,
+       "h": 30,
+       "text": "All"
+      },
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 72,
+       "h": 30,
+       "text": "Applied"
+      },
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 85,
+       "h": 30,
+       "text": "Screening"
+      },
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 80,
+       "h": 30,
+       "text": "Interview"
+      },
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 57,
+       "h": 30,
+       "text": "Offer"
+      },
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 57,
+       "h": 30,
+       "text": "Hired"
+      },
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 79,
+       "h": 30,
+       "text": "Rejected"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "w": 48,
+       "h": 30,
+       "text": "Hire"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      }
+     ],
+     "tinyCount": 19,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 871,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 982,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Recruitment",
+     "href": "/app/recruitment",
+     "shot": "docs/mobile-review/after-360/admin/recruitment.png"
+    },
+    "/app/attendance": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 814,
+       "width": 790,
+       "text": "EMPLOYEE STATUS CLOCK IN CLOCK OUT WORKED LATE BY WORK FROM "
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 814,
+       "width": 790,
+       "text": "EMPLOYEE STATUS CLOCK IN CLOCK OUT WORKED LATE BY WORK FROM "
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 814,
+       "width": 790,
+       "text": "EMPLOYEE STATUS CLOCK IN CLOCK OUT WORKED LATE BY WORK FROM "
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 814,
+       "width": 790,
+       "text": "Ali Raza EMP-001 \u2022 Engineering Late 03:00 PM \u2014 \u2014 +345M Edit "
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 814,
+       "width": 790,
+       "text": "Ali Raza EMP-001 \u2022 Engineering Late 03:00 PM \u2014 \u2014 +345M Edit "
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "right": 659,
+       "width": 104,
+       "text": "Edit times"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > button.btn.btn-sm.btn-outline > svg",
+       "right": 580,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-outline > svg > path",
+       "right": 579,
+       "width": 11,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-warning",
+       "right": 527,
+       "width": 54,
+       "text": "+345M"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 378,
+       "width": 98,
+       "text": "CLOCK OUT"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 378,
+       "width": 98,
+       "text": "\u2014"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "w": 104,
+       "h": 30,
+       "text": "Edit times"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 794,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Attendance",
+     "href": "/app/attendance",
+     "shot": "docs/mobile-review/after-360/admin/attendance.png"
+    },
+    "/app/working-time": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 1248,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Working Time",
+     "href": "/app/working-time",
+     "shot": "docs/mobile-review/after-360/admin/working-time.png"
+    },
+    "/app/leaves": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 931,
+       "width": 907,
+       "text": "EMPLOYEE TYPE DATES DAYS REASON STATUS MANAGER Hira Shah EMP"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 931,
+       "width": 907,
+       "text": "EMPLOYEE TYPE DATES DAYS REASON STATUS MANAGER"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 931,
+       "width": 907,
+       "text": "EMPLOYEE TYPE DATES DAYS REASON STATUS MANAGER"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 931,
+       "width": 907,
+       "text": "Hira Shah EMP-008 \u2022 Engineering Casual 2026-12-16 \u2192 2026-12-"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr.row-clickable",
+       "right": 931,
+       "width": 907,
+       "text": "Hira Shah EMP-008 \u2022 Engineering Casual 2026-12-16 \u2192 2026-12-"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr.row-clickable > td > div.flex",
+       "right": 917,
+       "width": 237,
+       "text": "Final approve Reject"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 917,
+       "width": 63,
+       "text": "Reject"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "right": 848,
+       "width": 125,
+       "text": "Final approve"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-success > svg",
+       "right": 748,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-success > svg > path",
+       "right": 746,
+       "width": 9,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "right": 717,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-outline > svg",
+       "right": 705,
+       "width": 13,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "w": 125,
+       "h": 30,
+       "text": "Final approve"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 63,
+       "h": 30,
+       "text": "Reject"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "w": 125,
+       "h": 30,
+       "text": "Final approve"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 63,
+       "h": 30,
+       "text": "Reject"
+      }
+     ],
+     "tinyCount": 6,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 911,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Leave Approvals2",
+     "href": "/app/leaves",
+     "shot": "docs/mobile-review/after-360/admin/leaves.png"
+    },
+    "/app/coverage": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card.mt-2 > div.table-wrap > table",
+       "right": 715,
+       "width": 691,
+       "text": "DATE DEPARTMENT AVAILABLE REQUIRED APPROVED LEAVE PENDING IM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 715,
+       "width": 691,
+       "text": "DATE DEPARTMENT AVAILABLE REQUIRED APPROVED LEAVE PENDING IM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 715,
+       "width": 691,
+       "text": "DATE DEPARTMENT AVAILABLE REQUIRED APPROVED LEAVE PENDING IM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 715,
+       "width": 691,
+       "text": "Mon, Dec 14 Marketing 1 / 1 1 (50%) \u2014 1 pending \u2192 0 availabl"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 715,
+       "width": 691,
+       "text": "Mon, Dec 14 Marketing 1 / 1 1 (50%) \u2014 1 pending \u2192 0 availabl"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 715,
+       "width": 88,
+       "text": "Pending Risk"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-warning",
+       "right": 701,
+       "width": 60,
+       "text": "Pending Risk"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.empty-state",
+       "right": 395,
+       "width": 357,
+       "text": "No exposed deadlines No open task is due while its assignee "
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.empty-state > div.empty-icon",
+       "right": 377,
+       "width": 321,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.empty-state > h3",
+       "right": 377,
+       "width": 321,
+       "text": "No exposed deadlines"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.empty-state > p.empty-hint",
+       "right": 377,
+       "width": 321,
+       "text": "No open task is due while its assignee is on approved leave"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 367,
+       "width": 89,
+       "text": "REQUIRED"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.flex-between > label.flex.small.muted > input",
+       "w": 13,
+       "h": 13,
+       "text": "on"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 2,
+     "tableWraps": [
+      {
+       "scroll": 695,
+       "client": 316,
+       "overflowX": "auto"
+      },
+      {
+       "scroll": 389,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1482,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Coverage Planner",
+     "href": "/app/coverage",
+     "shot": "docs/mobile-review/after-360/admin/coverage.png"
+    },
+    "/app/wfh-approvals": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 843,
+       "width": 819,
+       "text": "EMPLOYEE DATE REASON MANAGER STATUS DECIDED BY Bilal Ahmed E"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 843,
+       "width": 819,
+       "text": "EMPLOYEE DATE REASON MANAGER STATUS DECIDED BY"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 843,
+       "width": 819,
+       "text": "EMPLOYEE DATE REASON MANAGER STATUS DECIDED BY"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 843,
+       "width": 819,
+       "text": "Bilal Ahmed EMP-005 \u2022 Engineering Fri, Dec 11 Home internet "
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 843,
+       "width": 819,
+       "text": "Bilal Ahmed EMP-005 \u2022 Engineering Fri, Dec 11 Home internet "
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.flex",
+       "right": 829,
+       "width": 214,
+       "text": "Final approve Reject"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 829,
+       "width": 83,
+       "text": "Reject"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-danger > svg",
+       "right": 771,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-danger > svg > path",
+       "right": 768,
+       "width": 7,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "right": 740,
+       "width": 125,
+       "text": "Final approve"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-success > svg",
+       "right": 640,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-success > svg > path",
+       "right": 638,
+       "width": 9,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "w": 125,
+       "h": 30,
+       "text": "Final approve"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 83,
+       "h": 30,
+       "text": "Reject"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "w": 125,
+       "h": 30,
+       "text": "Final approve"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 83,
+       "h": 30,
+       "text": "Reject"
+      }
+     ],
+     "tinyCount": 4,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 823,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 641,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "WFH Approvals",
+     "href": "/app/wfh-approvals",
+     "shot": "docs/mobile-review/after-360/admin/wfh-approvals.png"
+    },
+    "/app/payroll": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 734,
+       "width": 710,
+       "text": "EMPLOYEE BASE ATTENDANCE OT GROSS DEDUCTIONS NET Ali Raza EM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 734,
+       "width": 710,
+       "text": "EMPLOYEE BASE ATTENDANCE OT GROSS DEDUCTIONS NET"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 734,
+       "width": 710,
+       "text": "EMPLOYEE BASE ATTENDANCE OT GROSS DEDUCTIONS NET"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 734,
+       "width": 710,
+       "text": "Ali Raza EMP-001 \u2022 Engineering 180,000 18d present 0 late \u00b7 "
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 734,
+       "width": 710,
+       "text": "Ali Raza EMP-001 \u2022 Engineering 180,000 18d present 0 late \u00b7 "
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > a.btn.btn-sm.btn-outline",
+       "right": 720,
+       "width": 69,
+       "text": "PDF"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > a.btn.btn-sm.btn-outline > svg",
+       "right": 676,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "a.btn.btn-sm.btn-outline > svg > path",
+       "right": 674,
+       "width": 10,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "a.btn.btn-sm.btn-outline > svg > polyline",
+       "right": 672,
+       "width": 5,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > b",
+       "right": 621,
+       "width": 47,
+       "text": "189,881"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.small.muted",
+       "right": 546,
+       "width": 79,
+       "text": "1 manual line"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 377,
+       "width": 62,
+       "text": "OT"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 714,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1602,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Payroll",
+     "href": "/app/payroll",
+     "shot": "docs/mobile-review/after-360/admin/payroll.png"
+    },
+    "/app/assignments": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 737,
+       "width": 713,
+       "text": "TASK ASSIGNED TO PRIORITY PROGRESS DUE STATUS Finalise Q4 op"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 737,
+       "width": 713,
+       "text": "TASK ASSIGNED TO PRIORITY PROGRESS DUE STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 737,
+       "width": 713,
+       "text": "TASK ASSIGNED TO PRIORITY PROGRESS DUE STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 737,
+       "width": 713,
+       "text": "Finalise Q4 operations handover Close out the Q4 handover pa"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 737,
+       "width": 713,
+       "text": "Finalise Q4 operations handover Close out the Q4 handover pa"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.flex",
+       "right": 723,
+       "width": 80,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 723,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-danger > svg",
+       "right": 711,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-danger > svg > path",
+       "right": 708,
+       "width": 8,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "right": 680,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-outline > svg",
+       "right": 668,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-outline > svg > path",
+       "right": 666,
+       "width": 10,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      }
+     ],
+     "tinyCount": 2,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 717,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 891,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Work Assignments",
+     "href": "/app/assignments",
+     "shot": "docs/mobile-review/after-360/admin/assignments.png"
+    },
+    "/app/chat": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       -110,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "aside.chat-sidebar > div.chat-search > input",
+       "w": 265,
+       "h": 17,
+       "text": "Search people"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 887,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Chat",
+     "href": "/app/chat",
+     "shot": "docs/mobile-review/after-360/admin/chat.png"
+    },
+    "/app/progress": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Progress Reports",
+     "href": "/app/progress",
+     "shot": "docs/mobile-review/after-360/admin/progress.png"
+    },
+    "/app/teams": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-danger",
+       "w": 84,
+       "h": 30,
+       "text": "Delete"
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-danger",
+       "w": 84,
+       "h": 30,
+       "text": "Delete"
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      }
+     ],
+     "tinyCount": 7,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 944,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Teams",
+     "href": "/app/teams",
+     "shot": "docs/mobile-review/after-360/admin/teams.png"
+    },
+    "/app/appraisals": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Appraisals",
+     "href": "/app/appraisals",
+     "shot": "docs/mobile-review/after-360/admin/appraisals.png"
+    },
+    "/app/complaints": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 116,
+       "h": 30,
+       "text": "Acknowledged"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 103,
+       "h": 30,
+       "text": "Under review"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 80,
+       "h": 30,
+       "text": "Resolved"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 67,
+       "h": 30,
+       "text": "Closed"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-outline.btn-sm",
+       "w": 131,
+       "h": 30,
+       "text": "Status & notes"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 116,
+       "h": 30,
+       "text": "Acknowledged"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 103,
+       "h": 30,
+       "text": "Under review"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 80,
+       "h": 30,
+       "text": "Resolved"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 67,
+       "h": 30,
+       "text": "Closed"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-outline.btn-sm",
+       "w": 131,
+       "h": 30,
+       "text": "Status & notes"
+      }
+     ],
+     "tinyCount": 10,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 935,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Complaints",
+     "href": "/app/complaints",
+     "shot": "docs/mobile-review/after-360/admin/complaints.png"
+    },
+    "/app/notifications": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 2642,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Notifications2",
+     "href": "/app/notifications",
+     "shot": "docs/mobile-review/after-360/admin/notifications.png"
+    },
+    "/app/profile": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div > div.flex.profile-photo-actions > button.btn.btn-ghost.btn-sm",
+       "w": 113,
+       "h": 30,
+       "text": "View photo"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 2092,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Executive Profile",
+     "href": "/app/profile",
+     "shot": "docs/mobile-review/after-360/admin/profile.png"
+    },
+    "/app/admin/administrators": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 581,
+       "width": 557,
+       "text": "ADMINISTRATOR AUTHORITY STATUS LAST SIGN-IN Sarah Ahmed (you"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 581,
+       "width": 557,
+       "text": "ADMINISTRATOR AUTHORITY STATUS LAST SIGN-IN"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 581,
+       "width": 557,
+       "text": "ADMINISTRATOR AUTHORITY STATUS LAST SIGN-IN"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 581,
+       "width": 557,
+       "text": "Sarah Ahmed (you) admin@ems.com Super Admin Active Dec 9, 20"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 581,
+       "width": 557,
+       "text": "Sarah Ahmed (you) admin@ems.com Super Admin Active Dec 9, 20"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.small.muted",
+       "right": 567,
+       "width": 61,
+       "text": "Protected account"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td.small.muted",
+       "right": 492,
+       "width": 107,
+       "text": "Dec 9, 2026, 05:16 PM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 384,
+       "width": 78,
+       "text": "STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 384,
+       "width": 78,
+       "text": "Active"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-success",
+       "right": 370,
+       "width": 50,
+       "text": "Active"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 561,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Administrators",
+     "href": "/app/admin/administrators",
+     "shot": "docs/mobile-review/after-360/admin/admin-administrators.png"
+    },
+    "/app/assets": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 723,
+       "width": 699,
+       "text": "ASSET CATEGORY ASSIGNED TO ASSIGNED STATUS VALUE iPhone 13 ("
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 723,
+       "width": 699,
+       "text": "ASSET CATEGORY ASSIGNED TO ASSIGNED STATUS VALUE"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 723,
+       "width": 699,
+       "text": "ASSET CATEGORY ASSIGNED TO ASSIGNED STATUS VALUE"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 723,
+       "width": 699,
+       "text": "iPhone 13 (Company) AST-014 \u00b7 IP-EMP-010 Phone Ayesha Siddiq"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 723,
+       "width": 699,
+       "text": "iPhone 13 (Company) AST-014 \u00b7 IP-EMP-010 Phone Ayesha Siddiq"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.flex",
+       "right": 709,
+       "width": 84,
+       "text": "Return"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "right": 709,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-danger.btn-sm",
+       "right": 709,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-primary.btn-sm",
+       "right": 709,
+       "width": 84,
+       "text": "Assign"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-outline.btn-sm > svg",
+       "right": 697,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-danger.btn-sm > svg",
+       "right": 697,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-outline.btn-sm > svg > path",
+       "right": 695,
+       "width": 10,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 84,
+       "h": 30,
+       "text": "Return"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-danger.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 84,
+       "h": 30,
+       "text": "Return"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-danger.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 84,
+       "h": 30,
+       "text": "Return"
+      }
+     ],
+     "tinyCount": 60,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 703,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 2840,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Assets",
+     "href": "/app/assets",
+     "shot": "docs/mobile-review/after-360/admin/assets.png"
+    },
+    "/app/admin/users": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 676,
+       "width": 652,
+       "text": "USER ROLE STATUS LAST LOGIN Ali Raza ali@ems.com \u2022 EMP-001 e"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 676,
+       "width": 652,
+       "text": "USER ROLE STATUS LAST LOGIN"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 676,
+       "width": 652,
+       "text": "USER ROLE STATUS LAST LOGIN"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 676,
+       "width": 652,
+       "text": "Ali Raza ali@ems.com \u2022 EMP-001 employee manager hr Active 12"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 676,
+       "width": 652,
+       "text": "Ali Raza ali@ems.com \u2022 EMP-001 employee manager hr Active 12"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.flex",
+       "right": 662,
+       "width": 141,
+       "text": "Reset password Deactivate Delete"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "right": 662,
+       "width": 141,
+       "text": "Reset password"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 662,
+       "width": 90,
+       "text": "Deactivate"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-outline > svg",
+       "right": 546,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-outline > svg > path",
+       "right": 545,
+       "width": 11,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td.small.muted",
+       "right": 507,
+       "width": 98,
+       "text": "12/9/2026, 5:15:55 PM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 409,
+       "width": 78,
+       "text": "STATUS"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 141,
+       "h": 30,
+       "text": "Reset password"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 90,
+       "h": 30,
+       "text": "Deactivate"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 64,
+       "h": 30,
+       "text": "Delete"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 141,
+       "h": 30,
+       "text": "Reset password"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 90,
+       "h": 30,
+       "text": "Deactivate"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 64,
+       "h": 30,
+       "text": "Delete"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 141,
+       "h": 30,
+       "text": "Reset password"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 90,
+       "h": 30,
+       "text": "Deactivate"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 64,
+       "h": 30,
+       "text": "Delete"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 141,
+       "h": 30,
+       "text": "Reset password"
+      }
+     ],
+     "tinyCount": 30,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 656,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1563,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "User Accounts",
+     "href": "/app/admin/users",
+     "shot": "docs/mobile-review/after-360/admin/admin-users.png"
+    },
+    "/app/admin/organization": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 539,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-danger > svg",
+       "right": 527,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-danger > svg > path",
+       "right": 524,
+       "width": 8,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 513,
+       "width": 489,
+       "text": "MANAGER DEPARTMENT ASSIGNED TEAM Hamza Sheikh EMP-009 Financ"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 513,
+       "width": 489,
+       "text": "MANAGER DEPARTMENT ASSIGNED TEAM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 513,
+       "width": 489,
+       "text": "MANAGER DEPARTMENT ASSIGNED TEAM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 513,
+       "width": 489,
+       "text": "Hamza Sheikh EMP-009 Finance 3 Ahmed Hassan (Finance), Sana "
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 513,
+       "width": 489,
+       "text": "Hamza Sheikh EMP-009 Finance 3 Ahmed Hassan (Finance), Sana "
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 513,
+       "width": 101,
+       "text": "Manage"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.flex",
+       "right": 499,
+       "width": 73,
+       "text": "Manage"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "right": 499,
+       "width": 73,
+       "text": "Manage"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-outline > svg",
+       "right": 484,
+       "width": 13,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 73,
+       "h": 30,
+       "text": "Manage"
+      },
+      {
+       "sel": "div.card > div.flex-between > button.btn.btn-primary.btn-sm",
+       "w": 145,
+       "h": 30,
+       "text": "Add department"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      }
+     ],
+     "tinyCount": 35,
+     "tables": 3,
+     "tableWraps": [
+      {
+       "scroll": 493,
+       "client": 316,
+       "overflowX": "auto"
+      },
+      {
+       "scroll": 533,
+       "client": 316,
+       "overflowX": "auto"
+      },
+      {
+       "scroll": 500,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1803,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Organization",
+     "href": "/app/admin/organization",
+     "shot": "docs/mobile-review/after-360/admin/admin-organization.png"
+    },
+    "/app/admin/audit": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 676,
+       "width": 652,
+       "text": "WHEN ACTOR ACTION TARGET DETAILS IP 12/9/2026, 5:16:23 PM sy"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 676,
+       "width": 652,
+       "text": "WHEN ACTOR ACTION TARGET DETAILS IP"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 676,
+       "width": 652,
+       "text": "WHEN ACTOR ACTION TARGET DETAILS IP"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 676,
+       "width": 652,
+       "text": "12/9/2026, 5:16:23 PM system Auth.Login admin@ems.com \u2014 127."
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 676,
+       "width": 652,
+       "text": "12/9/2026, 5:16:23 PM system Auth.Login admin@ems.com \u2014 127."
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td.small.muted",
+       "right": 596,
+       "width": 76,
+       "text": "\u2014"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 367,
+       "width": 103,
+       "text": "ACTION"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 367,
+       "width": 103,
+       "text": "Auth.Login"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.page-head > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 158,
+       "h": 30,
+       "text": "\u2190 Newer"
+      },
+      {
+       "sel": "div.page-head > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 152,
+       "h": 30,
+       "text": "Older \u2192"
+      }
+     ],
+     "tinyCount": 2,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 656,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 2109,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Audit Logs",
+     "href": "/app/admin/audit",
+     "shot": "docs/mobile-review/after-360/admin/admin-audit.png"
+    },
+    "/app/admin/emails": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 722,
+       "width": 698,
+       "text": "TO SUBJECT STATUS WHEN ayesha@ems.com New leave request from"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 722,
+       "width": 698,
+       "text": "TO SUBJECT STATUS WHEN"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 722,
+       "width": 698,
+       "text": "TO SUBJECT STATUS WHEN"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 722,
+       "width": 698,
+       "text": "ayesha@ems.com New leave request from Ali Raza Captured 12/9"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 722,
+       "width": 698,
+       "text": "ayesha@ems.com New leave request from Ali Raza Captured 12/9"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "right": 708,
+       "width": 54,
+       "text": "View"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td.small.muted",
+       "right": 640,
+       "width": 100,
+       "text": "12/9/2026, 3:01:36 PM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-muted",
+       "right": 527,
+       "width": 67,
+       "text": "Captured"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 445,
+       "width": 170,
+       "text": "SUBJECT"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 445,
+       "width": 170,
+       "text": "New leave request from Ali Raza"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > b",
+       "right": 406,
+       "width": 117,
+       "text": "New leave request from Ali Raza"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      }
+     ],
+     "tinyCount": 100,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 702,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 7547,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Email Inbox",
+     "href": "/app/admin/emails",
+     "shot": "docs/mobile-review/after-360/admin/admin-emails.png"
+    },
+    "/app/working-hours-settings": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 50,
+       "h": 30,
+       "text": "Mon"
+      },
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 45,
+       "h": 30,
+       "text": "Tue"
+      },
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 52,
+       "h": 30,
+       "text": "Wed"
+      },
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 45,
+       "h": 30,
+       "text": "Thu"
+      },
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 39,
+       "h": 30,
+       "text": "Fri"
+      },
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-primary",
+       "w": 44,
+       "h": 30,
+       "text": "Sat"
+      },
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-primary",
+       "w": 47,
+       "h": 30,
+       "text": "Sun"
+      }
+     ],
+     "tinyCount": 7,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 1932,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Working Hours",
+     "href": "/app/working-hours-settings",
+     "shot": "docs/mobile-review/after-360/admin/working-hours-settings.png"
+    }
+   },
+   "drawer": {
+    "menuButton": true,
+    "menuButtonBox": {
+     "x": 17,
+     "y": 23.5,
+     "width": 32,
+     "height": 32
+    },
+    "openVisible": true,
+    "closeButton": true,
+    "closedAfter": true
+   }
+  },
+  "hr": {
+   "pages": {
+    "/app": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table.emp-table",
+       "right": 532,
+       "width": 491,
+       "text": "EMPLOYEE ROLE STATUS Ali Raza EMP-001 Senior Software Engine"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table.emp-table > thead",
+       "right": 532,
+       "width": 491,
+       "text": "EMPLOYEE ROLE STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table.emp-table > thead > tr",
+       "right": 532,
+       "width": 491,
+       "text": "EMPLOYEE ROLE STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table.emp-table > tbody",
+       "right": 532,
+       "width": 491,
+       "text": "Ali Raza EMP-001 Senior Software Engineer Active View profil"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table.emp-table > tbody > tr",
+       "right": 532,
+       "width": 491,
+       "text": "Ali Raza EMP-001 Senior Software Engineer Active View profil"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > a.btn.btn-outline.btn-sm",
+       "right": 518,
+       "width": 115,
+       "text": "View profile"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > a.btn.btn-outline.btn-sm > svg",
+       "right": 427,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "a.btn.btn-outline.btn-sm > svg > polyline",
+       "right": 426,
+       "width": 3,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "a.btn.btn-outline.btn-sm > svg > path",
+       "right": 423,
+       "width": 8,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "a.btn.btn-outline.btn-sm > svg > circle",
+       "right": 421,
+       "width": 4,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 388,
+       "width": 94,
+       "text": "STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 388,
+       "width": 94,
+       "text": "Active"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.kpi-head > div.kpi-menu-wrap > button.kpi-menu-btn",
+       "w": 24,
+       "h": 24,
+       "text": "Card actions"
+      },
+      {
+       "sel": "div.kpi-head > div.kpi-menu-wrap > button.kpi-menu-btn",
+       "w": 24,
+       "h": 24,
+       "text": "Card actions"
+      },
+      {
+       "sel": "div.kpi-head > div.kpi-menu-wrap > button.kpi-menu-btn",
+       "w": 24,
+       "h": 24,
+       "text": "Card actions"
+      }
+     ],
+     "tinyCount": 3,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 495,
+       "client": 282,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 3602,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Dashboard",
+     "href": "/app",
+     "shot": "docs/mobile-review/after-360/hr/dashboard.png"
+    },
+    "/app/employees": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 804,
+       "width": 780,
+       "text": "EMPLOYEE DEPARTMENT DESIGNATION WORK SALARY STATUS Ali Raza "
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 804,
+       "width": 780,
+       "text": "EMPLOYEE DEPARTMENT DESIGNATION WORK SALARY STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 804,
+       "width": 780,
+       "text": "EMPLOYEE DEPARTMENT DESIGNATION WORK SALARY STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 804,
+       "width": 780,
+       "text": "Ali Raza EMP-001 Engineering Senior Software Engineer Idle 1"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 804,
+       "width": 780,
+       "text": "Ali Raza EMP-001 Engineering Senior Software Engineer Idle 1"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 790,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-danger > svg",
+       "right": 778,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-danger > svg > path",
+       "right": 776,
+       "width": 10,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-outline > svg",
+       "right": 735,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-outline > svg > path",
+       "right": 734,
+       "width": 11,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "right": 704,
+       "width": 54,
+       "text": "View"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-success",
+       "right": 622,
+       "width": 50,
+       "text": "Active"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.page > div.work-tabs > button.work-tab.active",
+       "w": 62,
+       "h": 28,
+       "text": "All10"
+      },
+      {
+       "sel": "div.page > div.work-tabs > button.work-tab",
+       "w": 127,
+       "h": 28,
+       "text": "Assigned work1"
+      },
+      {
+       "sel": "div.page > div.work-tabs > button.work-tab",
+       "w": 63,
+       "h": 28,
+       "text": "Idle9"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 37,
+       "h": 27,
+       "text": "Deactivate employee"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      }
+     ],
+     "tinyCount": 31,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 784,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1769,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Employees",
+     "href": "/app/employees",
+     "shot": "docs/mobile-review/after-360/hr/employees.png"
+    },
+    "/app/org-chart": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 1489,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Org Chart",
+     "href": "/app/org-chart",
+     "shot": "docs/mobile-review/after-360/hr/org-chart.png"
+    },
+    "/app/recruitment": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 891,
+       "width": 867,
+       "text": "CANDIDATE POSITION DEPARTMENT SOURCE EXPECTED STAGE Hassan R"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 891,
+       "width": 867,
+       "text": "CANDIDATE POSITION DEPARTMENT SOURCE EXPECTED STAGE"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 891,
+       "width": 867,
+       "text": "CANDIDATE POSITION DEPARTMENT SOURCE EXPECTED STAGE"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 891,
+       "width": 867,
+       "text": "Hassan Raza hassan.raza@example.com Recruiter HR Agency 90,0"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 891,
+       "width": 867,
+       "text": "Hassan Raza hassan.raza@example.com Recruiter HR Agency 90,0"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.flex",
+       "right": 877,
+       "width": 138,
+       "text": "Hire"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 877,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-danger > svg",
+       "right": 865,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-danger > svg > path",
+       "right": 862,
+       "width": 8,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "right": 832,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-outline > svg",
+       "right": 820,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-outline > svg > path",
+       "right": 819,
+       "width": 11,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-primary",
+       "w": 39,
+       "h": 30,
+       "text": "All"
+      },
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 72,
+       "h": 30,
+       "text": "Applied"
+      },
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 85,
+       "h": 30,
+       "text": "Screening"
+      },
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 80,
+       "h": 30,
+       "text": "Interview"
+      },
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 57,
+       "h": 30,
+       "text": "Offer"
+      },
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 57,
+       "h": 30,
+       "text": "Hired"
+      },
+      {
+       "sel": "div.toolbar.mt-2 > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 79,
+       "h": 30,
+       "text": "Rejected"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "w": 48,
+       "h": 30,
+       "text": "Hire"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      }
+     ],
+     "tinyCount": 19,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 871,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 982,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Recruitment",
+     "href": "/app/recruitment",
+     "shot": "docs/mobile-review/after-360/hr/recruitment.png"
+    },
+    "/app/attendance": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 814,
+       "width": 790,
+       "text": "EMPLOYEE STATUS CLOCK IN CLOCK OUT WORKED LATE BY WORK FROM "
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 814,
+       "width": 790,
+       "text": "EMPLOYEE STATUS CLOCK IN CLOCK OUT WORKED LATE BY WORK FROM "
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 814,
+       "width": 790,
+       "text": "EMPLOYEE STATUS CLOCK IN CLOCK OUT WORKED LATE BY WORK FROM "
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 814,
+       "width": 790,
+       "text": "Ali Raza EMP-001 \u2022 Engineering Late 03:00 PM \u2014 \u2014 +345M Edit "
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 814,
+       "width": 790,
+       "text": "Ali Raza EMP-001 \u2022 Engineering Late 03:00 PM \u2014 \u2014 +345M Edit "
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "right": 659,
+       "width": 104,
+       "text": "Edit times"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > button.btn.btn-sm.btn-outline > svg",
+       "right": 580,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-outline > svg > path",
+       "right": 579,
+       "width": 11,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-warning",
+       "right": 527,
+       "width": 54,
+       "text": "+345M"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 378,
+       "width": 98,
+       "text": "CLOCK OUT"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 378,
+       "width": 98,
+       "text": "\u2014"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "tr > td > button.btn.btn-sm.btn-outline",
+       "w": 104,
+       "h": 30,
+       "text": "Edit times"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 794,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Attendance",
+     "href": "/app/attendance",
+     "shot": "docs/mobile-review/after-360/hr/attendance.png"
+    },
+    "/app/my-attendance": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 520,
+       "width": 496,
+       "text": "DATE STATUS CLOCK IN CLOCK OUT WORKED OVERTIME Tue, Dec 8 Pr"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 520,
+       "width": 496,
+       "text": "DATE STATUS CLOCK IN CLOCK OUT WORKED OVERTIME"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 520,
+       "width": 496,
+       "text": "DATE STATUS CLOCK IN CLOCK OUT WORKED OVERTIME"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 520,
+       "width": 496,
+       "text": "Tue, Dec 8 Present 12:16 AM 12:16 AM \u2014 \u2014"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 520,
+       "width": 496,
+       "text": "Tue, Dec 8 Present 12:16 AM 12:16 AM \u2014 \u2014"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 432,
+       "width": 81,
+       "text": "WORKED"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 432,
+       "width": 81,
+       "text": "\u2014"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 500,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Attendance",
+     "href": "/app/my-attendance",
+     "shot": "docs/mobile-review/after-360/hr/my-attendance.png"
+    },
+    "/app/working-time": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card.mt-3 > div.table-wrap > table",
+       "right": 517,
+       "width": 493,
+       "text": "DAY STATUS CLOCK IN CLOCK OUT WORKED OVERTIME Tue, Dec 8 Pre"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 517,
+       "width": 493,
+       "text": "DAY STATUS CLOCK IN CLOCK OUT WORKED OVERTIME"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 517,
+       "width": 493,
+       "text": "DAY STATUS CLOCK IN CLOCK OUT WORKED OVERTIME"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 517,
+       "width": 493,
+       "text": "Tue, Dec 8 Present 12:16 AM 12:16 AM \u2014 \u2014"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 517,
+       "width": 493,
+       "text": "Tue, Dec 8 Present 12:16 AM 12:16 AM \u2014 \u2014"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 429,
+       "width": 81,
+       "text": "WORKED"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 429,
+       "width": 81,
+       "text": "\u2014"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 497,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1338,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Working Time",
+     "href": "/app/working-time",
+     "shot": "docs/mobile-review/after-360/hr/working-time.png"
+    },
+    "/app/leaves": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 931,
+       "width": 907,
+       "text": "EMPLOYEE TYPE DATES DAYS REASON STATUS MANAGER Hira Shah EMP"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 931,
+       "width": 907,
+       "text": "EMPLOYEE TYPE DATES DAYS REASON STATUS MANAGER"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 931,
+       "width": 907,
+       "text": "EMPLOYEE TYPE DATES DAYS REASON STATUS MANAGER"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 931,
+       "width": 907,
+       "text": "Hira Shah EMP-008 \u2022 Engineering Casual 2026-12-16 \u2192 2026-12-"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr.row-clickable",
+       "right": 931,
+       "width": 907,
+       "text": "Hira Shah EMP-008 \u2022 Engineering Casual 2026-12-16 \u2192 2026-12-"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr.row-clickable > td > div.flex",
+       "right": 917,
+       "width": 237,
+       "text": "Final approve Reject"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 917,
+       "width": 63,
+       "text": "Reject"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "right": 848,
+       "width": 125,
+       "text": "Final approve"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-success > svg",
+       "right": 748,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-success > svg > path",
+       "right": 746,
+       "width": 9,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "right": 717,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-outline > svg",
+       "right": 705,
+       "width": 13,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "w": 125,
+       "h": 30,
+       "text": "Final approve"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 63,
+       "h": 30,
+       "text": "Reject"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "w": 125,
+       "h": 30,
+       "text": "Final approve"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 63,
+       "h": 30,
+       "text": "Reject"
+      }
+     ],
+     "tinyCount": 6,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 911,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Leave Approvals2",
+     "href": "/app/leaves",
+     "shot": "docs/mobile-review/after-360/hr/leaves.png"
+    },
+    "/app/coverage": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card.mt-2 > div.table-wrap > table",
+       "right": 715,
+       "width": 691,
+       "text": "DATE DEPARTMENT AVAILABLE REQUIRED APPROVED LEAVE PENDING IM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 715,
+       "width": 691,
+       "text": "DATE DEPARTMENT AVAILABLE REQUIRED APPROVED LEAVE PENDING IM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 715,
+       "width": 691,
+       "text": "DATE DEPARTMENT AVAILABLE REQUIRED APPROVED LEAVE PENDING IM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 715,
+       "width": 691,
+       "text": "Mon, Dec 14 Marketing 1 / 1 1 (50%) \u2014 1 pending \u2192 0 availabl"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 715,
+       "width": 691,
+       "text": "Mon, Dec 14 Marketing 1 / 1 1 (50%) \u2014 1 pending \u2192 0 availabl"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 715,
+       "width": 88,
+       "text": "Pending Risk"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-warning",
+       "right": 701,
+       "width": 60,
+       "text": "Pending Risk"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.empty-state",
+       "right": 395,
+       "width": 357,
+       "text": "No exposed deadlines No open task is due while its assignee "
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.empty-state > div.empty-icon",
+       "right": 377,
+       "width": 321,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.empty-state > h3",
+       "right": 377,
+       "width": 321,
+       "text": "No exposed deadlines"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.empty-state > p.empty-hint",
+       "right": 377,
+       "width": 321,
+       "text": "No open task is due while its assignee is on approved leave"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 367,
+       "width": 89,
+       "text": "REQUIRED"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.flex-between > label.flex.small.muted > input",
+       "w": 13,
+       "h": 13,
+       "text": "on"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 2,
+     "tableWraps": [
+      {
+       "scroll": 695,
+       "client": 316,
+       "overflowX": "auto"
+      },
+      {
+       "scroll": 389,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1482,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Coverage Planner",
+     "href": "/app/coverage",
+     "shot": "docs/mobile-review/after-360/hr/coverage.png"
+    },
+    "/app/wfh-approvals": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 843,
+       "width": 819,
+       "text": "EMPLOYEE DATE REASON MANAGER STATUS DECIDED BY Bilal Ahmed E"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 843,
+       "width": 819,
+       "text": "EMPLOYEE DATE REASON MANAGER STATUS DECIDED BY"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 843,
+       "width": 819,
+       "text": "EMPLOYEE DATE REASON MANAGER STATUS DECIDED BY"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 843,
+       "width": 819,
+       "text": "Bilal Ahmed EMP-005 \u2022 Engineering Fri, Dec 11 Home internet "
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 843,
+       "width": 819,
+       "text": "Bilal Ahmed EMP-005 \u2022 Engineering Fri, Dec 11 Home internet "
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.flex",
+       "right": 829,
+       "width": 214,
+       "text": "Final approve Reject"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 829,
+       "width": 83,
+       "text": "Reject"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-danger > svg",
+       "right": 771,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-danger > svg > path",
+       "right": 768,
+       "width": 7,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "right": 740,
+       "width": 125,
+       "text": "Final approve"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-success > svg",
+       "right": 640,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-success > svg > path",
+       "right": 638,
+       "width": 9,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "w": 125,
+       "h": 30,
+       "text": "Final approve"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 83,
+       "h": 30,
+       "text": "Reject"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "w": 125,
+       "h": 30,
+       "text": "Final approve"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 83,
+       "h": 30,
+       "text": "Reject"
+      }
+     ],
+     "tinyCount": 4,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 823,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 641,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "WFH Approvals",
+     "href": "/app/wfh-approvals",
+     "shot": "docs/mobile-review/after-360/hr/wfh-approvals.png"
+    },
+    "/app/my-leaves": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 491,
+       "width": 467,
+       "text": "TYPE DATES DAYS REASON STATUS Casual 2026-10-29 \u2192 2026-10-29"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 491,
+       "width": 467,
+       "text": "TYPE DATES DAYS REASON STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 491,
+       "width": 467,
+       "text": "TYPE DATES DAYS REASON STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 491,
+       "width": 467,
+       "text": "Casual 2026-10-29 \u2192 2026-10-29 1 Personal errand at bank Exp"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr.leave-row-expired",
+       "right": 491,
+       "width": 467,
+       "text": "Casual 2026-10-29 \u2192 2026-10-29 1 Personal errand at bank Exp"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr.leave-row-expired > td > button.btn.btn-sm.btn-danger",
+       "right": 477,
+       "width": 66,
+       "text": "Cancel"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 396,
+       "width": 85,
+       "text": "STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr.leave-row-expired > td",
+       "right": 396,
+       "width": 85,
+       "text": "Expired Leave date has passed"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr.leave-row-expired > td > div",
+       "right": 382,
+       "width": 57,
+       "text": "Expired Leave date has passed"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div > span.badge.badge-muted",
+       "right": 382,
+       "width": 57,
+       "text": "Expired"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div > span.expired-note",
+       "right": 382,
+       "width": 57,
+       "text": "Leave date has passed"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "tr.leave-row-expired > td > button.btn.btn-sm.btn-danger",
+       "w": 66,
+       "h": 30,
+       "text": "Cancel"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 471,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Leaves",
+     "href": "/app/my-leaves",
+     "shot": "docs/mobile-review/after-360/hr/my-leaves.png"
+    },
+    "/app/payroll": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 734,
+       "width": 710,
+       "text": "EMPLOYEE BASE ATTENDANCE OT GROSS DEDUCTIONS NET Ali Raza EM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 734,
+       "width": 710,
+       "text": "EMPLOYEE BASE ATTENDANCE OT GROSS DEDUCTIONS NET"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 734,
+       "width": 710,
+       "text": "EMPLOYEE BASE ATTENDANCE OT GROSS DEDUCTIONS NET"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 734,
+       "width": 710,
+       "text": "Ali Raza EMP-001 \u2022 Engineering 180,000 18d present 0 late \u00b7 "
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 734,
+       "width": 710,
+       "text": "Ali Raza EMP-001 \u2022 Engineering 180,000 18d present 0 late \u00b7 "
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > a.btn.btn-sm.btn-outline",
+       "right": 720,
+       "width": 69,
+       "text": "PDF"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > a.btn.btn-sm.btn-outline > svg",
+       "right": 676,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "a.btn.btn-sm.btn-outline > svg > path",
+       "right": 674,
+       "width": 10,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "a.btn.btn-sm.btn-outline > svg > polyline",
+       "right": 672,
+       "width": 5,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > b",
+       "right": 621,
+       "width": 47,
+       "text": "189,881"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.small.muted",
+       "right": 546,
+       "width": 79,
+       "text": "1 manual line"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 377,
+       "width": 62,
+       "text": "OT"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 714,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1602,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Payroll",
+     "href": "/app/payroll",
+     "shot": "docs/mobile-review/after-360/hr/payroll.png"
+    },
+    "/app/my-tasks": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Tasks",
+     "href": "/app/my-tasks",
+     "shot": "docs/mobile-review/after-360/hr/my-tasks.png"
+    },
+    "/app/chat": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       -111,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "aside.chat-sidebar > div.chat-search > input",
+       "w": 265,
+       "h": 17,
+       "text": "Search people"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 887,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Chat",
+     "href": "/app/chat",
+     "shot": "docs/mobile-review/after-360/hr/chat.png"
+    },
+    "/app/progress": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Progress Reports",
+     "href": "/app/progress",
+     "shot": "docs/mobile-review/after-360/hr/progress.png"
+    },
+    "/app/teams": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-danger",
+       "w": 84,
+       "h": 30,
+       "text": "Delete"
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-danger",
+       "w": 84,
+       "h": 30,
+       "text": "Delete"
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      }
+     ],
+     "tinyCount": 7,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 944,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Teams",
+     "href": "/app/teams",
+     "shot": "docs/mobile-review/after-360/hr/teams.png"
+    },
+    "/app/appraisals": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Appraisals",
+     "href": "/app/appraisals",
+     "shot": "docs/mobile-review/after-360/hr/appraisals.png"
+    },
+    "/app/complaints": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 116,
+       "h": 30,
+       "text": "Acknowledged"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 103,
+       "h": 30,
+       "text": "Under review"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 80,
+       "h": 30,
+       "text": "Resolved"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 67,
+       "h": 30,
+       "text": "Closed"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-outline.btn-sm",
+       "w": 131,
+       "h": 30,
+       "text": "Status & notes"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 116,
+       "h": 30,
+       "text": "Acknowledged"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 103,
+       "h": 30,
+       "text": "Under review"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 80,
+       "h": 30,
+       "text": "Resolved"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-outline",
+       "w": 67,
+       "h": 30,
+       "text": "Closed"
+      },
+      {
+       "sel": "div.card > div > button.btn.btn-outline.btn-sm",
+       "w": 131,
+       "h": 30,
+       "text": "Status & notes"
+      }
+     ],
+     "tinyCount": 10,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 935,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Complaints",
+     "href": "/app/complaints",
+     "shot": "docs/mobile-review/after-360/hr/complaints.png"
+    },
+    "/app/notifications": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 3562,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Notifications9",
+     "href": "/app/notifications",
+     "shot": "docs/mobile-review/after-360/hr/notifications.png"
+    },
+    "/app/profile": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div > div.flex.profile-photo-actions > button.btn.btn-ghost.btn-sm",
+       "w": 113,
+       "h": 30,
+       "text": "View photo"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 1406,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Profile",
+     "href": "/app/profile",
+     "shot": "docs/mobile-review/after-360/hr/profile.png"
+    },
+    "/app/assets": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 723,
+       "width": 699,
+       "text": "ASSET CATEGORY ASSIGNED TO ASSIGNED STATUS VALUE iPhone 13 ("
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 723,
+       "width": 699,
+       "text": "ASSET CATEGORY ASSIGNED TO ASSIGNED STATUS VALUE"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 723,
+       "width": 699,
+       "text": "ASSET CATEGORY ASSIGNED TO ASSIGNED STATUS VALUE"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 723,
+       "width": 699,
+       "text": "iPhone 13 (Company) AST-014 \u00b7 IP-EMP-010 Phone Ayesha Siddiq"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 723,
+       "width": 699,
+       "text": "iPhone 13 (Company) AST-014 \u00b7 IP-EMP-010 Phone Ayesha Siddiq"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.flex",
+       "right": 709,
+       "width": 84,
+       "text": "Return"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "right": 709,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-danger.btn-sm",
+       "right": 709,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-primary.btn-sm",
+       "right": 709,
+       "width": 84,
+       "text": "Assign"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-outline.btn-sm > svg",
+       "right": 697,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-danger.btn-sm > svg",
+       "right": 697,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-outline.btn-sm > svg > path",
+       "right": 695,
+       "width": 10,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 84,
+       "h": 30,
+       "text": "Return"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-danger.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 84,
+       "h": 30,
+       "text": "Return"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-danger.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-outline.btn-sm",
+       "w": 84,
+       "h": 30,
+       "text": "Return"
+      }
+     ],
+     "tinyCount": 60,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 703,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 2840,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Assets",
+     "href": "/app/assets",
+     "shot": "docs/mobile-review/after-360/hr/assets.png"
+    },
+    "/app/working-hours-settings": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 50,
+       "h": 30,
+       "text": "Mon"
+      },
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 45,
+       "h": 30,
+       "text": "Tue"
+      },
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 52,
+       "h": 30,
+       "text": "Wed"
+      },
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 45,
+       "h": 30,
+       "text": "Thu"
+      },
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 39,
+       "h": 30,
+       "text": "Fri"
+      },
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-primary",
+       "w": 44,
+       "h": 30,
+       "text": "Sat"
+      },
+      {
+       "sel": "div > div.flex > button.btn.btn-sm.btn-primary",
+       "w": 47,
+       "h": 30,
+       "text": "Sun"
+      }
+     ],
+     "tinyCount": 7,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 1932,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Working Hours",
+     "href": "/app/working-hours-settings",
+     "shot": "docs/mobile-review/after-360/hr/working-hours-settings.png"
+    }
+   },
+   "drawer": {
+    "menuButton": true,
+    "menuButtonBox": {
+     "x": 17,
+     "y": 23.5,
+     "width": 32,
+     "height": 32
+    },
+    "openVisible": true,
+    "closeButton": true,
+    "closedAfter": true
+   }
+  },
+  "manager": {
+   "pages": {
+    "/app": {
+     "contentScrollWidth": 344,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 579,
+       "width": 538,
+       "text": "MEMBER DEPARTMENT PRESENT LATE LEAVE ABSENT AH Ahmed Hassan "
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 579,
+       "width": 538,
+       "text": "MEMBER DEPARTMENT PRESENT LATE LEAVE ABSENT"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 579,
+       "width": 538,
+       "text": "MEMBER DEPARTMENT PRESENT LATE LEAVE ABSENT"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 579,
+       "width": 538,
+       "text": "AH Ahmed Hassan EMP-003 Finance 0 0 3 0 ST Sana Tariq EMP-00"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 579,
+       "width": 538,
+       "text": "AH Ahmed Hassan EMP-003 Finance 0 0 3 0"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-danger",
+       "right": 542,
+       "width": 24,
+       "text": "0"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-info",
+       "right": 477,
+       "width": 23,
+       "text": "3"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-warning",
+       "right": 422,
+       "width": 24,
+       "text": "0"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 384,
+       "width": 80,
+       "text": "PRESENT"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 384,
+       "width": 80,
+       "text": "0"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 542,
+       "client": 282,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 2774,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Dashboard",
+     "href": "/app",
+     "shot": "docs/mobile-review/after-360/manager/dashboard.png"
+    },
+    "/app/employees": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 678,
+       "width": 654,
+       "text": "EMPLOYEE DEPARTMENT DESIGNATION WORK SALARY STATUS AH Ahmed "
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 678,
+       "width": 654,
+       "text": "EMPLOYEE DEPARTMENT DESIGNATION WORK SALARY STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 678,
+       "width": 654,
+       "text": "EMPLOYEE DEPARTMENT DESIGNATION WORK SALARY STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 678,
+       "width": 654,
+       "text": "AH Ahmed Hassan EMP-003 Finance Accounts Officer Idle 110,00"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 678,
+       "width": 654,
+       "text": "AH Ahmed Hassan EMP-003 Finance Accounts Officer Idle 110,00"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "right": 664,
+       "width": 54,
+       "text": "View"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-success",
+       "right": 582,
+       "width": 50,
+       "text": "Active"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 435,
+       "width": 80,
+       "text": "WORK"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 435,
+       "width": 80,
+       "text": "Idle"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.flex",
+       "right": 421,
+       "width": 52,
+       "text": "Idle"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > span.badge.badge-muted",
+       "right": 421,
+       "width": 52,
+       "text": "Idle"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > span.badge.badge-muted > svg",
+       "right": 388,
+       "width": 11,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.page > div.work-tabs > button.work-tab.active",
+       "w": 55,
+       "h": 28,
+       "text": "All3"
+      },
+      {
+       "sel": "div.page > div.work-tabs > button.work-tab",
+       "w": 130,
+       "h": 28,
+       "text": "Assigned work0"
+      },
+      {
+       "sel": "div.page > div.work-tabs > button.work-tab",
+       "w": 63,
+       "h": 28,
+       "text": "Idle3"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 54,
+       "h": 30,
+       "text": "View"
+      }
+     ],
+     "tinyCount": 6,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 658,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1042,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Employees",
+     "href": "/app/employees",
+     "shot": "docs/mobile-review/after-360/manager/employees.png"
+    },
+    "/app/org-chart": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 838,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Org Chart",
+     "href": "/app/org-chart",
+     "shot": "docs/mobile-review/after-360/manager/org-chart.png"
+    },
+    "/app/attendance": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Attendance",
+     "href": "/app/attendance",
+     "shot": "docs/mobile-review/after-360/manager/attendance.png"
+    },
+    "/app/my-attendance": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Attendance",
+     "href": "/app/my-attendance",
+     "shot": "docs/mobile-review/after-360/manager/my-attendance.png"
+    },
+    "/app/working-time": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 1243,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Working Time",
+     "href": "/app/working-time",
+     "shot": "docs/mobile-review/after-360/manager/working-time.png"
+    },
+    "/app/leaves": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 934,
+       "width": 910,
+       "text": "EMPLOYEE TYPE DATES DAYS REASON STATUS MANAGER Hira Shah EMP"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 934,
+       "width": 910,
+       "text": "EMPLOYEE TYPE DATES DAYS REASON STATUS MANAGER"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 934,
+       "width": 910,
+       "text": "EMPLOYEE TYPE DATES DAYS REASON STATUS MANAGER"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 934,
+       "width": 910,
+       "text": "Hira Shah EMP-008 \u2022 Engineering Casual 2026-12-16 \u2192 2026-12-"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr.row-clickable",
+       "right": 934,
+       "width": 910,
+       "text": "Hira Shah EMP-008 \u2022 Engineering Casual 2026-12-16 \u2192 2026-12-"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr.row-clickable > td > div.flex",
+       "right": 920,
+       "width": 241,
+       "text": "Forward to HR Reject"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 920,
+       "width": 63,
+       "text": "Reject"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "right": 851,
+       "width": 129,
+       "text": "Forward to HR"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-success > svg",
+       "right": 747,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-success > svg > path",
+       "right": 745,
+       "width": 9,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "right": 716,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-outline > svg",
+       "right": 704,
+       "width": 13,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-success",
+       "w": 129,
+       "h": 30,
+       "text": "Forward to HR"
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 63,
+       "h": 30,
+       "text": "Reject"
+      }
+     ],
+     "tinyCount": 3,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 914,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Leave Approvals1",
+     "href": "/app/leaves",
+     "shot": "docs/mobile-review/after-360/manager/leaves.png"
+    },
+    "/app/coverage": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card.mt-2 > div.table-wrap > table",
+       "right": 699,
+       "width": 675,
+       "text": "DATE DEPARTMENT AVAILABLE REQUIRED APPROVED LEAVE PENDING IM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 699,
+       "width": 675,
+       "text": "DATE DEPARTMENT AVAILABLE REQUIRED APPROVED LEAVE PENDING IM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 699,
+       "width": 675,
+       "text": "DATE DEPARTMENT AVAILABLE REQUIRED APPROVED LEAVE PENDING IM"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 699,
+       "width": 675,
+       "text": "No coverage gaps in this window Every working day meets its "
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 699,
+       "width": 675,
+       "text": "No coverage gaps in this window Every working day meets its "
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 699,
+       "width": 675,
+       "text": "No coverage gaps in this window Every working day meets its "
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.empty-state",
+       "right": 685,
+       "width": 647,
+       "text": "No coverage gaps in this window Every working day meets its "
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.empty-state > div.empty-icon",
+       "right": 667,
+       "width": 611,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.empty-state > h3",
+       "right": 667,
+       "width": 611,
+       "text": "No coverage gaps in this window"
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.empty-state > p.empty-hint",
+       "right": 667,
+       "width": 611,
+       "text": "Every working day meets its department's minimum coverage"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.empty-state > div.empty-icon > svg",
+       "right": 376,
+       "width": 30,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.empty-icon > svg > rect",
+       "right": 373,
+       "width": 23,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.flex-between > label.flex.small.muted > input",
+       "w": 13,
+       "h": 13,
+       "text": "on"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 2,
+     "tableWraps": [
+      {
+       "scroll": 679,
+       "client": 316,
+       "overflowX": "auto"
+      },
+      {
+       "scroll": 389,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1674,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Coverage Planner",
+     "href": "/app/coverage",
+     "shot": "docs/mobile-review/after-360/manager/coverage.png"
+    },
+    "/app/wfh-approvals": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "WFH Approvals",
+     "href": "/app/wfh-approvals",
+     "shot": "docs/mobile-review/after-360/manager/wfh-approvals.png"
+    },
+    "/app/my-leaves": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 660,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Leaves",
+     "href": "/app/my-leaves",
+     "shot": "docs/mobile-review/after-360/manager/my-leaves.png"
+    },
+    "/app/my-payslips": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 713,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Pay Slips",
+     "href": "/app/my-payslips",
+     "shot": "docs/mobile-review/after-360/manager/my-payslips.png"
+    },
+    "/app/assignments": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 753,
+       "width": 729,
+       "text": "TASK ASSIGNED TO PRIORITY PROGRESS DUE STATUS Reconcile Sept"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 753,
+       "width": 729,
+       "text": "TASK ASSIGNED TO PRIORITY PROGRESS DUE STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 753,
+       "width": 729,
+       "text": "TASK ASSIGNED TO PRIORITY PROGRESS DUE STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 753,
+       "width": 729,
+       "text": "Reconcile September vendor invoices Match invoices against p"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 753,
+       "width": 729,
+       "text": "Reconcile September vendor invoices Match invoices against p"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > div.flex",
+       "right": 739,
+       "width": 80,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "right": 739,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-danger > svg",
+       "right": 727,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-danger > svg > path",
+       "right": 724,
+       "width": 8,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "right": 696,
+       "width": 37,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.flex > button.btn.btn-sm.btn-outline > svg",
+       "right": 684,
+       "width": 13,
+       "text": ""
+      },
+      {
+       "kind": "scroll",
+       "sel": "button.btn.btn-sm.btn-outline > svg > path",
+       "right": 683,
+       "width": 10,
+       "text": ""
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-outline",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      },
+      {
+       "sel": "td > div.flex > button.btn.btn-sm.btn-danger",
+       "w": 37,
+       "h": 27,
+       "text": ""
+      }
+     ],
+     "tinyCount": 2,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 733,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 711,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Work Assignments",
+     "href": "/app/assignments",
+     "shot": "docs/mobile-review/after-360/manager/assignments.png"
+    },
+    "/app/my-tasks": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.mt-2 > div.flex.mt-1 > input",
+       "w": 220,
+       "h": 16,
+       "text": "Progress percentage"
+      },
+      {
+       "sel": "div.mt-2 > div.flex.mt-1 > button.btn.btn-sm.btn-outline",
+       "w": 53,
+       "h": 30,
+       "text": "Save"
+      }
+     ],
+     "tinyCount": 2,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Tasks",
+     "href": "/app/my-tasks",
+     "shot": "docs/mobile-review/after-360/manager/my-tasks.png"
+    },
+    "/app/chat": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       -132,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "aside.chat-sidebar > div.chat-search > input",
+       "w": 265,
+       "h": 17,
+       "text": "Search people"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 908,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Chat",
+     "href": "/app/chat",
+     "shot": "docs/mobile-review/after-360/manager/chat.png"
+    },
+    "/app/progress": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 936,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Progress Reports",
+     "href": "/app/progress",
+     "shot": "docs/mobile-review/after-360/manager/progress.png"
+    },
+    "/app/teams": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div.card > div > button.btn.btn-sm.btn-danger",
+       "w": 84,
+       "h": 30,
+       "text": "Delete"
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      },
+      {
+       "sel": "div.chip-row > span.chip > button.icon-btn",
+       "w": 18,
+       "h": 18,
+       "text": ""
+      }
+     ],
+     "tinyCount": 4,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 852,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Teams",
+     "href": "/app/teams",
+     "shot": "docs/mobile-review/after-360/manager/teams.png"
+    },
+    "/app/appraisals": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Appraisals",
+     "href": "/app/appraisals",
+     "shot": "docs/mobile-review/after-360/manager/appraisals.png"
+    },
+    "/app/complaints": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div > label.field-label > input",
+       "w": 13,
+       "h": 13,
+       "text": "on"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 824,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Complaints",
+     "href": "/app/complaints",
+     "shot": "docs/mobile-review/after-360/manager/complaints.png"
+    },
+    "/app/notifications": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 2850,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Notifications2",
+     "href": "/app/notifications",
+     "shot": "docs/mobile-review/after-360/manager/notifications.png"
+    },
+    "/app/profile": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 1433,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Profile",
+     "href": "/app/profile",
+     "shot": "docs/mobile-review/after-360/manager/profile.png"
+    }
+   },
+   "drawer": {
+    "menuButton": true,
+    "menuButtonBox": {
+     "x": 17,
+     "y": 23.5,
+     "width": 32,
+     "height": 32
+    },
+    "openVisible": true,
+    "closeButton": true,
+    "closedAfter": true
+   }
+  },
+  "employee": {
+   "pages": {
+    "/app": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 2224,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Dashboard",
+     "href": "/app",
+     "shot": "docs/mobile-review/after-360/employee/dashboard.png"
+    },
+    "/app/my-attendance": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 524,
+       "width": 500,
+       "text": "DATE STATUS CLOCK IN CLOCK OUT WORKED OVERTIME Tue, Dec 8 Pr"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 524,
+       "width": 500,
+       "text": "DATE STATUS CLOCK IN CLOCK OUT WORKED OVERTIME"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 524,
+       "width": 500,
+       "text": "DATE STATUS CLOCK IN CLOCK OUT WORKED OVERTIME"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 524,
+       "width": 500,
+       "text": "Tue, Dec 8 Present 12:03 AM 12:08 AM 0h 05m \u2014 Wed, Dec 9 Lat"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 524,
+       "width": 500,
+       "text": "Tue, Dec 8 Present 12:03 AM 12:08 AM 0h 05m \u2014"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td.small.muted",
+       "right": 498,
+       "width": 99,
+       "text": "\u2014"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 436,
+       "width": 81,
+       "text": "WORKED"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 436,
+       "width": 81,
+       "text": "0h 05m"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-warning",
+       "right": 385,
+       "width": 60,
+       "text": "Pending"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 2,
+     "tableWraps": [
+      {
+       "scroll": 504,
+       "client": 316,
+       "overflowX": "auto"
+      },
+      {
+       "scroll": 462,
+       "client": 284,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 805,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Attendance",
+     "href": "/app/my-attendance",
+     "shot": "docs/mobile-review/after-360/employee/my-attendance.png"
+    },
+    "/app/working-time": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card.mt-3 > div.table-wrap > table",
+       "right": 524,
+       "width": 500,
+       "text": "DAY STATUS CLOCK IN CLOCK OUT WORKED OVERTIME Wed, Dec 9 Lat"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 524,
+       "width": 500,
+       "text": "DAY STATUS CLOCK IN CLOCK OUT WORKED OVERTIME"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 524,
+       "width": 500,
+       "text": "DAY STATUS CLOCK IN CLOCK OUT WORKED OVERTIME"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 524,
+       "width": 500,
+       "text": "Wed, Dec 9 Late 03:00 PM \u2014 \u2014 \u2014 Tue, Dec 8 Present 12:03 AM 1"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 524,
+       "width": 500,
+       "text": "Wed, Dec 9 Late 03:00 PM \u2014 \u2014 \u2014"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 436,
+       "width": 81,
+       "text": "WORKED"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 436,
+       "width": 81,
+       "text": "\u2014"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 504,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1426,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Working Time",
+     "href": "/app/working-time",
+     "shot": "docs/mobile-review/after-360/employee/working-time.png"
+    },
+    "/app/my-leaves": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [
+      {
+       "kind": "scroll",
+       "sel": "div.card > div.table-wrap > table",
+       "right": 526,
+       "width": 502,
+       "text": "TYPE DATES DAYS REASON STATUS Annual 2026-12-29 \u2192 2026-12-30"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > thead",
+       "right": 526,
+       "width": 502,
+       "text": "TYPE DATES DAYS REASON STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > thead > tr",
+       "right": 526,
+       "width": 502,
+       "text": "TYPE DATES DAYS REASON STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "div.table-wrap > table > tbody",
+       "right": 526,
+       "width": 502,
+       "text": "Annual 2026-12-29 \u2192 2026-12-30 2 [TEST] survey leave Cancell"
+      },
+      {
+       "kind": "scroll",
+       "sel": "table > tbody > tr",
+       "right": 526,
+       "width": 502,
+       "text": "Annual 2026-12-29 \u2192 2026-12-30 2 [TEST] survey leave Cancell"
+      },
+      {
+       "kind": "scroll",
+       "sel": "thead > tr > th",
+       "right": 498,
+       "width": 187,
+       "text": "STATUS"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tbody > tr > td",
+       "right": 498,
+       "width": 187,
+       "text": "Cancelled"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-success",
+       "right": 478,
+       "width": 153,
+       "text": "Approved by Fatima Khan"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-danger",
+       "right": 422,
+       "width": 97,
+       "text": "Rejected by HR"
+      },
+      {
+       "kind": "scroll",
+       "sel": "tr > td > span.badge.badge-muted",
+       "right": 395,
+       "width": 70,
+       "text": "Cancelled"
+      }
+     ],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 1,
+     "tableWraps": [
+      {
+       "scroll": 506,
+       "client": 316,
+       "overflowX": "auto"
+      }
+     ],
+     "modal": null,
+     "pageHeight": 1304,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Leaves",
+     "href": "/app/my-leaves",
+     "shot": "docs/mobile-review/after-360/employee/my-leaves.png"
+    },
+    "/app/my-payslips": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 713,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Pay Slips",
+     "href": "/app/my-payslips",
+     "shot": "docs/mobile-review/after-360/employee/my-payslips.png"
+    },
+    "/app/my-tasks": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 640,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Tasks",
+     "href": "/app/my-tasks",
+     "shot": "docs/mobile-review/after-360/employee/my-tasks.png"
+    },
+    "/app/chat": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       -88,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "aside.chat-sidebar > div.chat-search > input",
+       "w": 265,
+       "h": 17,
+       "text": "Search people"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 866,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Chat",
+     "href": "/app/chat",
+     "shot": "docs/mobile-review/after-360/employee/chat.png"
+    },
+    "/app/progress": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 4348,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Progress Reports",
+     "href": "/app/progress",
+     "shot": "docs/mobile-review/after-360/employee/progress.png"
+    },
+    "/app/appraisals": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 692,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Appraisals",
+     "href": "/app/appraisals",
+     "shot": "docs/mobile-review/after-360/employee/appraisals.png"
+    },
+    "/app/complaints": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div > label.field-label > input",
+       "w": 13,
+       "h": 13,
+       "text": "on"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 824,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Complaints",
+     "href": "/app/complaints",
+     "shot": "docs/mobile-review/after-360/employee/complaints.png"
+    },
+    "/app/notifications": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [],
+     "tinyCount": 0,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 1697,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "Notifications",
+     "href": "/app/notifications",
+     "shot": "docs/mobile-review/after-360/employee/notifications.png"
+    },
+    "/app/profile": {
+     "contentScrollWidth": 342,
+     "contentClientWidth": 342,
+     "atEdge": [],
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "bodyScrollWidth": 360,
+     "overflow": [],
+     "clipped": [],
+     "topbar": {
+      "left": 9,
+      "right": 351,
+      "menu": [
+       17,
+       24,
+       32
+      ],
+      "cta": true,
+      "ctaVisible": false
+     },
+     "tiny": [
+      {
+       "sel": "div > div.flex.profile-photo-actions > button.btn.btn-ghost.btn-sm",
+       "w": 113,
+       "h": 30,
+       "text": "View photo"
+      }
+     ],
+     "tinyCount": 1,
+     "tables": 0,
+     "tableWraps": [],
+     "modal": null,
+     "pageHeight": 1406,
+     "title": "StaffSync \u2014 Employee Management System",
+     "label": "My Profile",
+     "href": "/app/profile",
+     "shot": "docs/mobile-review/after-360/employee/profile.png"
+    }
+   },
+   "drawer": {
+    "menuButton": true,
+    "menuButtonBox": {
+     "x": 17,
+     "y": 23.5,
+     "width": 32,
+     "height": 32
+    },
+    "openVisible": true,
+    "closeButton": true,
+    "closedAfter": true
+   }
+  }
+ }
+}

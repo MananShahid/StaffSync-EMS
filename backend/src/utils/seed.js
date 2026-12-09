@@ -8,6 +8,9 @@ import Designation from "../models/Designation.js";
 import Attendance from "../models/Attendance.js";
 import Leave from "../models/Leave.js";
 import Payroll from "../models/Payroll.js";
+import Team from "../models/Team.js";
+import Candidate from "../models/Candidate.js";
+import WfhRequest from "../models/WfhRequest.js";
 import { computePayroll } from "./payroll.js";
 import { generatePayslipPDF } from "./payslip.js";
 import { sendEmail, notify } from "./helpers.js";
@@ -497,6 +500,139 @@ export const seedIfEmpty = async () => {
   console.log("[SEED]  Employee: ali@ems.com      / Employee@123");
   console.log("[SEED] ─────────────────────────────────────────");
 }
+
+// ---------- Demo content for screens that were empty on older databases ----------
+// Insert-only. A collection that already holds rows is left alone, and the
+// approval queues only get demo rows when nothing is waiting. Nothing is ever
+// deleted or overwritten, so a real database keeps its own data.
+const dateKeyLocal = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+const workingDayAfter = (days) => {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+  return dateKeyLocal(d);
+};
+
+const businessDayCount = (from, to) => {
+  let n = 0;
+  const cur = new Date(`${from}T00:00:00`);
+  const end = new Date(`${to}T00:00:00`);
+  while (cur <= end) {
+    const dow = cur.getDay();
+    if (dow !== 0 && dow !== 6) n += 1;
+    cur.setDate(cur.getDate() + 1);
+  }
+  return n;
+};
+
+export const ensureDemoContent = async () => {
+  const staff = await Employee.find()
+    .sort({ employeeCode: 1 })
+    .select("_id employeeCode fullName department");
+  if (!staff.length) return 0;
+
+  const admin = await User.findOne({ role: "admin" }).select("_id");
+  const byCode = (code) => staff.find((s) => s.employeeCode === code);
+  const created = [];
+
+  // ---- Teams: one led by the Finance manager, one led by a senior engineer ----
+  if ((await Team.countDocuments()) === 0 && admin) {
+    const specs = [
+      {
+        name: "Finance Operations",
+        description: "Monthly close, vendor payments and payroll checks",
+        lead: byCode("EMP-009") || staff[0],
+        members: ["EMP-003", "EMP-006", "EMP-007"],
+      },
+      {
+        name: "Engineering Guild",
+        description: "Platform work, code review and release readiness",
+        lead: byCode("EMP-001") || staff[staff.length - 1],
+        members: ["EMP-005", "EMP-008"],
+      },
+    ];
+    for (const spec of specs) {
+      const memberIds = [
+        spec.lead._id,
+        ...spec.members.map(byCode).filter(Boolean).map((m) => m._id),
+      ].filter((id, i, all) => all.findIndex((x) => String(x) === String(id)) === i);
+      await Team.create({
+        name: spec.name,
+        description: spec.description,
+        lead: spec.lead._id,
+        members: memberIds,
+        createdBy: admin._id,
+      });
+    }
+    created.push("2 teams");
+  }
+
+  // ---- Recruitment pipeline ----
+  if ((await Candidate.countDocuments()) === 0) {
+    const specs = [
+      { fullName: "Nida Farooq", email: "nida.farooq@example.com", position: "Senior Software Engineer", department: "Engineering", source: "LinkedIn", expectedSalary: 190000, stage: "interview", notes: "Second interview scheduled" },
+      { fullName: "Omar Javed", email: "omar.javed@example.com", position: "Sales Executive", department: "Sales", source: "Referral", expectedSalary: 95000, stage: "screening" },
+      { fullName: "Rabia Noor", email: "rabia.noor@example.com", position: "Content Strategist", department: "Marketing", source: "Careers page", expectedSalary: 105000, stage: "applied" },
+      { fullName: "Hassan Raza", email: "hassan.raza@example.com", position: "Recruiter", department: "HR", source: "Agency", expectedSalary: 90000, stage: "offer", notes: "Offer sent, awaiting reply" },
+    ];
+    for (const spec of specs) await Candidate.create({ ...spec, createdBy: admin?._id });
+    created.push(`${specs.length} candidates`);
+  }
+
+  // ---- Leave approvals: pending requests dated in the future ----
+  const today = dateKeyLocal();
+  if ((await Leave.countDocuments({ status: "pending", fromDate: { $gte: today } })) === 0) {
+    const requests = [
+      { employee: byCode("EMP-004") || staff[0], type: "annual", from: workingDayAfter(3), reason: "Family wedding out of town" },
+      { employee: byCode("EMP-008") || staff[staff.length - 1], type: "casual", from: workingDayAfter(7), reason: "Apartment handover appointment" },
+    ].filter((r) => r.employee);
+    for (const r of requests) {
+      await Leave.create({
+        employee: r.employee._id,
+        type: r.type,
+        fromDate: r.from,
+        toDate: r.from,
+        days: businessDayCount(r.from, r.from),
+        reason: r.reason,
+        status: "pending",
+      });
+    }
+    if (requests.length) created.push(`${requests.length} pending leave requests`);
+  }
+
+  // ---- WFH approvals: pending requests ----
+  if ((await WfhRequest.countDocuments({ status: "pending" })) === 0) {
+    const managerUser = await User.findOne({ role: "manager" }).select("_id");
+    const requests = [
+      {
+        employee: byCode("EMP-005") || staff[0],
+        date: workingDayAfter(2),
+        reason: "Home internet installation — technician visit window",
+        managerApproval: managerUser ? { status: "pending", manager: managerUser._id } : { status: "not_required" },
+      },
+      {
+        employee: byCode("EMP-007") || staff[staff.length - 1],
+        date: workingDayAfter(4),
+        reason: "Quiet day for the quarterly pipeline review",
+        managerApproval: managerUser ? { status: "pending", manager: managerUser._id } : { status: "not_required" },
+      },
+    ].filter((r) => r.employee);
+    for (const r of requests) {
+      await WfhRequest.create({
+        employee: r.employee._id,
+        date: r.date,
+        reason: r.reason,
+        managerApproval: r.managerApproval,
+      });
+    }
+    if (requests.length) created.push(`${requests.length} pending WFH requests`);
+  }
+
+  if (created.length) console.log(`[SEED] Added demo data: ${created.join(", ")}`);
+  return created.length;
+};
 
 // Department/designation master data is backfilled on every boot from whatever
 // employees already exist, so older demo databases get the Admin module too.
