@@ -133,13 +133,13 @@ export default function Employees() {
   // Credentials for the employee just created, so the admin can actually sign in as them
   const [createdCreds, setCreatedCreds] = useState(null);
 
-  // Ask one page at a time until the server says there are no more pages.
-  // The list must never stop silently at one page, and a late reply from an
-  // old search must never overwrite a newer one.
-  const fetchAllEmployees = async (isAlive) => {
+  // Load with the current search and department. The server returns at most
+  // 200 people in one reply; this loop keeps going to the last page.
+  // A late reply from an old search must never overwrite a newer one.
+  const loadEmployees = (isAlive) => {
     const all = [];
     let page = 1;
-    for (;;) {
+    const step = async () => {
       const params = new URLSearchParams();
       if (search) params.set("search", search);
       if (dept) params.set("department", dept);
@@ -150,13 +150,15 @@ export default function Employees() {
       all.push(...(d.employees || []));
       if (!d.pages || page >= d.pages) return all;
       page += 1;
-    }
+      return step();
+    };
+    return step();
   };
 
   // After add, edit, or status change: refetch quietly, with the same guard.
   const reloadList = useCallback(() => {
     let alive = true;
-    fetchAllEmployees(() => alive)
+    loadEmployees(() => alive)
       .then((all) => {
         if (!alive || !all) return;
         setEmployees(all);
@@ -169,7 +171,7 @@ export default function Employees() {
   useEffect(() => {
     let alive = true;
     setLoading(true);
-    fetchAllEmployees(() => alive)
+    loadEmployees(() => alive)
       .then((all) => {
         if (!alive || !all) return;
         setEmployees(all);
@@ -184,7 +186,7 @@ export default function Employees() {
   useEffect(() => {
     if (employeeRevision === 0) return undefined;
     let alive = true;
-    fetchAllEmployees(() => alive)
+    loadEmployees(() => alive)
       .then((all) => {
         if (!alive || !all) return;
         setEmployees(all);

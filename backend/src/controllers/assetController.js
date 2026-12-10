@@ -106,7 +106,10 @@ export const updateAsset = async (req, res) => {
     const asset = await Asset.findById(req.params.id);
     if (!asset) return res.status(404).json({ message: "Asset not found" });
 
-    const payload = assetPayload({ ...asset.toObject(), ...req.body });
+    // A cleared or missing value field means "keep the old value", not zero.
+    const body = { ...req.body };
+    if (body.value === "" || body.value === null || body.value === undefined) delete body.value;
+    const payload = assetPayload({ ...asset.toObject(), ...body });
     if (!payload.name) return res.status(400).json({ message: "Asset name is required" });
     if (payload.serial && payload.serial !== asset.serial) {
       const duplicate = await Asset.findOne({ serial: payload.serial, _id: { $ne: asset._id } });
@@ -122,6 +125,9 @@ export const updateAsset = async (req, res) => {
       asset.status = requestedStatus;
     }
 
+    // assetPayload sets purchaseDate to undefined when there is none; do not
+    // let that clear a stored date.
+    if (payload.purchaseDate === undefined) delete payload.purchaseDate;
     Object.assign(asset, payload);
     await asset.save();
 

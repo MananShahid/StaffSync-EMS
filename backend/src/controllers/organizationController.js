@@ -85,7 +85,7 @@ export const updateDepartment = async (req, res) => {
     if (req.body?.description !== undefined)
       department.description = String(req.body.description).trim();
 
-    if (req.body?.minimumCoverage !== undefined) {
+    if (req.body?.minimumCoverage !== undefined && req.body?.minimumCoverage !== null) {
       const rawCoverage = Number(req.body.minimumCoverage);
       if (!Number.isFinite(rawCoverage) || rawCoverage < 0 || rawCoverage > 100)
         return res.status(400).json({ message: "Minimum coverage must be between 0 and 100" });

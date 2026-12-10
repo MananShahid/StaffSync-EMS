@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   Archive, CheckCircle2, History as HistoryIcon, Package, Pencil, Plus, RotateCcw, Search, Trash2, Users, Wrench,
 } from "lucide-react";
-import api from "../lib/api.js";
+import api, { fetchAllEmployees } from "../lib/api.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { EmptyState, Modal, Spinner, StatCard } from "../components/ui.jsx";
@@ -57,7 +57,7 @@ export default function Assets() {
       const [a, s, e] = await Promise.all([
         api.get("/api/assets"),
         api.get("/api/assets/summary"),
-        api.get("/api/employees?limit=500"),
+        fetchAllEmployees(),
       ]);
       setAssets(a.assets || []);
       setSummary(s.summary || null);
@@ -123,7 +123,8 @@ export default function Assets() {
     try {
       const payload = {
         ...assetForm,
-        value: Number(assetForm.value) || 0,
+        // A cleared value field means "keep the old value" on edit, not zero.
+        value: assetForm.value === "" || assetForm.value == null ? undefined : Number(assetForm.value),
         purchaseDate: assetForm.purchaseDate || undefined,
       };
       const d = assetModal?._id

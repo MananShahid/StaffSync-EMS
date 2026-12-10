@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Building2, Briefcase, Plus, Pencil, Trash2, Users, AlertTriangle, UserCog } from "lucide-react";
-import api from "../lib/api.js";
+import api, { fetchAllEmployees } from "../lib/api.js";
 import { useData } from "../context/DataContext.jsx";
 import { Modal, Spinner, EmptyState } from "../components/ui.jsx";
 
@@ -30,7 +30,7 @@ export default function Organization() {
         api.get("/api/departments"),
         api.get("/api/designations"),
         api.get("/api/organization/managers"),
-        api.get("/api/employees?limit=500"),
+        fetchAllEmployees(),
       ]);
       setDepartments(d.departments || []);
       setUnassigned(d.unassigned || []);
@@ -54,7 +54,8 @@ export default function Organization() {
       const payload = {
         name: deptModal.name.trim(),
         description: deptModal.description || "",
-        minimumCoverage: Number(deptModal.minimumCoverage ?? 60),
+        // A cleared field is null here, not 60: the server keeps the old value.
+        minimumCoverage: deptModal.minimumCoverage === "" || deptModal.minimumCoverage == null ? null : Number(deptModal.minimumCoverage),
         isActive: deptModal.isActive !== false,
       };
       const res = deptModal._id

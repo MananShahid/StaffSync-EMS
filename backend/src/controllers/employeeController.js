@@ -240,7 +240,8 @@ export const getEmployeeWork = async (req, res) => {
 export const createEmployee = async (req, res) => {
   try {
     const { fullName, email, department, designation, baseSalary, joiningDate, role } = req.body;
-    if (!fullName || !email || !department || !designation || baseSalary == null)
+    // Number("") is 0, so an empty salary must fail here, not become zero.
+    if (!fullName || !email || !department || !designation || baseSalary == null || baseSalary === "")
       return res.status(400).json({ message: "Missing required fields" });
 
     // Administrator accounts are provisioned separately, never from this form.

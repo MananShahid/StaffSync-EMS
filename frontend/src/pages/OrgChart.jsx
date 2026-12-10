@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Network, Users } from "lucide-react";
-import api from "../lib/api.js";
+import api, { fetchAllEmployees } from "../lib/api.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, EmptyState } from "../components/ui.jsx";
@@ -72,8 +72,7 @@ export default function OrgChart() {
   useEffect(() => {
     (async () => {
       try {
-        const d = await api.get("/api/employees?limit=500");
-        let list = d.employees || [];
+        let list = (await fetchAllEmployees()) || [];
         // A manager's employee list only contains their team, so the manager's
         // own record is missing and their reports would show up as unmanaged.
         // Add it back when it is the reporting manager of one of those people.

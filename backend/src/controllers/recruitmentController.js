@@ -136,7 +136,8 @@ export const hireCandidate = async (req, res) => {
     if (designationCheck.error)
       return res.status(400).json({ message: designationCheck.error });
 
-    const salary = Number(baseSalary ?? candidate.expectedSalary ?? 0);
+    // An empty salary field means "use the expected salary", not zero.
+    const salary = Number(baseSalary === "" || baseSalary == null ? (candidate.expectedSalary ?? 0) : baseSalary);
     if (!(salary > 0)) return res.status(400).json({ message: "Base salary is required to hire" });
 
     const email = candidate.email.toLowerCase();

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Users, Plus, Trash2, X } from "lucide-react";
-import api from "../lib/api.js";
+import api, { fetchAllEmployees } from "../lib/api.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Avatar, Spinner, EmptyState, Modal } from "../components/ui.jsx";
@@ -26,10 +26,10 @@ export default function Teams() {
   const load = async (silent = false) => {
     if (!silent) setLoading(true);
     try {
-      const [t, p] = await Promise.all([api.get("/api/teams"), api.get("/api/employees?limit=200")]);
+      const [t, p] = await Promise.all([api.get("/api/teams"), fetchAllEmployees()]);
       setTeams(t.teams || []);
       setMe(t.me || null);
-      setPeople(p.employees || []);
+      setPeople(p || []);
     } catch (e) {
       toast(e.message, "error");
     } finally {

@@ -31,4 +31,21 @@ const api = {
   del: (p) => api.request(p, { method: "DELETE" }),
 };
 
+
+// Load every employee. The server returns at most 200 people in one reply,
+// with page and pages fields. Keep asking until the last page, so a list
+// never stops at 200 people by mistake. isAlive, when given, stops the
+// loop if the caller has gone away or a newer load has started.
+export const fetchAllEmployees = async (isAlive) => {
+  const all = [];
+  let page = 1;
+  for (;;) {
+    const d = await api.get(`/api/employees?page=${page}&limit=200`);
+    if (isAlive && !isAlive()) return null;
+    all.push(...(d.employees || []));
+    if (!d.pages || page >= d.pages) return all;
+    page += 1;
+  }
+};
+
 export default api;
