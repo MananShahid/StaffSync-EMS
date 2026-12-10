@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Banknote, Download } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, EmptyState } from "../components/ui.jsx";
 
@@ -13,7 +14,7 @@ export default function MyPaySlips() {
     let alive = true;
     api.get("/api/payroll/me")
       .then((d) => { if (alive) setPayrolls(d.payrolls); })
-      .catch((e) => { if (alive) toast(e.message, "error"); })
+      .catch((e) => { if (alive) toastError(toast, e); })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, []);

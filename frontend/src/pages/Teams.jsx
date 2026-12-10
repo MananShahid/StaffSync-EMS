@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Users, Plus, Trash2, X } from "lucide-react";
 import api, { fetchAllEmployees } from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Avatar, Spinner, EmptyState, Modal } from "../components/ui.jsx";
@@ -32,7 +33,7 @@ export default function Teams() {
       setMe(t.me || null);
       setPeople(p || []);
     } catch (e) {
-      if (!isAlive || isAlive()) toast(e.message, "error");
+      if (!isAlive || isAlive()) toastError(toast, e);
     } finally {
       if (!isAlive || isAlive()) setLoading(false);
     }
@@ -105,7 +106,7 @@ export default function Teams() {
       toast(d.message);
       await load();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     }
   };
 
@@ -117,7 +118,7 @@ export default function Teams() {
       toast(d.message);
       await load();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     }
   };
 
@@ -130,7 +131,7 @@ export default function Teams() {
       setConfirmDelete(null);
       await load();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setBusy(false);
     }

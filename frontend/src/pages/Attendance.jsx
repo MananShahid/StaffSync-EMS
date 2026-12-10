@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CalendarCheck, Clock, CalendarClock, Pencil, Home, Check, X } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, EmptyState, StatusBadge, StatCard, Modal } from "../components/ui.jsx";
@@ -41,16 +42,16 @@ export default function Attendance() {
   const loadCorrections = () =>
     api.get("/api/attendance/requests?status=pending")
       .then((d) => setCorrections(d.requests || []))
-      .catch((e) => toast(e.message, "error"));
+      .catch((e) => toastError(toast, e));
 
   useEffect(() => {
     let alive = true;
     setLoading(true);
     const done = () => { if (alive) setLoading(false); };
     if (tab === "daily") {
-      api.get(`/api/attendance?date=${date}`).then((d) => { if (alive) setRecords(d.records); }).catch((e) => { if (alive) toast(e.message, "error"); }).finally(done);
+      api.get(`/api/attendance?date=${date}`).then((d) => { if (alive) setRecords(d.records); }).catch((e) => { if (alive) toastError(toast, e); }).finally(done);
     } else if (tab === "summary") {
-      api.get(`/api/attendance/summary?month=${month}`).then((d) => { if (alive) setSummary(d.summary); }).catch((e) => { if (alive) toast(e.message, "error"); }).finally(done);
+      api.get(`/api/attendance/summary?month=${month}`).then((d) => { if (alive) setSummary(d.summary); }).catch((e) => { if (alive) toastError(toast, e); }).finally(done);
     } else {
       loadCorrections().finally(done);
     }
@@ -69,7 +70,7 @@ export default function Attendance() {
       toast(d.message);
       loadCorrections();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     }
   };
 
@@ -94,7 +95,7 @@ export default function Attendance() {
       const fresh = await api.get(`/api/attendance?date=${date}`);
       setRecords(fresh.records);
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setSaving(false);
     }

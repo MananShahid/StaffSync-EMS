@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { FileText, Send, CalendarCheck, CheckCircle2 } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, EmptyState, Modal } from "../components/ui.jsx";
@@ -56,7 +57,7 @@ export default function Appraisals() {
       const d = await api.get("/api/appraisals/me");
       setMyAppraisals(d.filings || []);
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setMyLoading(false);
     }
@@ -69,7 +70,7 @@ export default function Appraisals() {
       const d = await api.get(`/api/appraisals${q}`);
       setAdminList(d.filings || []);
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setAdminLoading(false);
     }
@@ -114,7 +115,7 @@ export default function Appraisals() {
       setForm(emptyForm());
       await loadMy();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setSubmitting(false);
     }
@@ -128,7 +129,7 @@ export default function Appraisals() {
       setDetail(null);
       await loadAdmin();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setUpdating(false);
     }

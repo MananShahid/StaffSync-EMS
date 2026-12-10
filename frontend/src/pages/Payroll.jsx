@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Banknote, Play, Trash2, Download, Plus, SlidersHorizontal, AlertTriangle } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Modal, Spinner, EmptyState, StatCard } from "../components/ui.jsx";
@@ -38,7 +39,7 @@ export default function Payroll() {
       setPayrolls(slips.payrolls || []);
       setPreview(worksheet.preview || []);
     } catch (e) {
-      if (!isAlive || isAlive()) toast(e.message, "error");
+      if (!isAlive || isAlive()) toastError(toast, e);
     } finally {
       if (!isAlive || isAlive()) setLoading(false);
     }
@@ -72,7 +73,7 @@ export default function Payroll() {
       toast(d.message);
       load();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setBusy(false);
     }
@@ -84,7 +85,7 @@ export default function Payroll() {
       const d = await api.del(`/api/payroll/period/${period}`);
       toast(d.message);
       load();
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { toastError(toast, e); }
   };
 
   const openAdjust = (row) => {
@@ -118,7 +119,7 @@ export default function Payroll() {
       setEditing(null);
       load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setSaving(false);
     }

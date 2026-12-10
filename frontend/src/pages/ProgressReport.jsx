@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { TrendingUp, RefreshCw, Sparkles, AlertTriangle, CheckCircle2, Clock } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useData } from "../context/DataContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { Spinner, EmptyState } from "../components/ui.jsx";
@@ -38,7 +39,7 @@ export default function ProgressReport() {
       if (isAlive && !isAlive()) return;
       setReports(data.reports || []);
     } catch (e) {
-      if (!isAlive || isAlive()) toast(e.message, "error");
+      if (!isAlive || isAlive()) toastError(toast, e);
     } finally {
       if (!isAlive || isAlive()) setLoading(false);
     }
@@ -57,7 +58,7 @@ export default function ProgressReport() {
       toast(d.report?.source === "gemini" ? "Report generated with AI" : "Report generated");
       await load();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setBusy(false);
     }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { FileWarning, Send, Shield, FileText } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, EmptyState, Modal } from "../components/ui.jsx";
@@ -69,7 +70,7 @@ export default function Complaints() {
       const d = await api.get("/api/complaints/me");
       setMyComplaints(d.complaints || []);
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setMyLoading(false);
     }
@@ -82,7 +83,7 @@ export default function Complaints() {
       const d = await api.get(`/api/complaints${q}`);
       setAdminList(d.complaints || []);
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setAdminLoading(false);
     }
@@ -111,7 +112,7 @@ export default function Complaints() {
       setForm(EMPTY_FORM);
       await loadMy();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setSubmitting(false);
     }
@@ -125,7 +126,7 @@ export default function Complaints() {
       setDetail(null);
       await loadAdmin();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setUpdating(false);
     }

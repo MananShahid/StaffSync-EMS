@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Users, Search, Plus, Pencil, Upload, Package, Power, Mail, Send, Copy, Briefcase, Coffee, AlertTriangle } from "lucide-react";
 import api, { errorText } from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useData } from "../context/DataContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { Avatar, Modal, Spinner, EmptyState, StatusBadge } from "../components/ui.jsx";
@@ -164,7 +165,7 @@ export default function Employees() {
         setEmployees(all);
         setReportOptions(all);
       })
-      .catch((e) => { if (alive) toast(e.message, "error"); });
+      .catch((e) => { if (alive) toastError(toast, e); });
     return () => { alive = false; };
   }, [search, dept, toast]);
 
@@ -177,7 +178,7 @@ export default function Employees() {
         setEmployees(all);
         setReportOptions(all);
       })
-      .catch((e) => { if (alive) toast(e.message, "error"); })
+      .catch((e) => { if (alive) toastError(toast, e); })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, [search, dept]);
@@ -262,7 +263,7 @@ export default function Employees() {
       setForm(EMPTY_FORM);
       reloadList();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setBusy(false);
     }
@@ -283,7 +284,7 @@ export default function Employees() {
       setEditing(null);
       reloadList();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setBusy(false);
     }
@@ -294,7 +295,7 @@ export default function Employees() {
       const d = await api.post(`/api/employees/${emp._id}/toggle-status`);
       toast(d.message);
       reloadList();
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { toastError(toast, e); }
   };
 
   const uploadDoc = async (emp, file) => {
@@ -306,7 +307,7 @@ export default function Employees() {
       const d = await api.post(`/api/employees/${emp._id}/documents`, fd);
       toast(d.message);
       if (viewing?._id === emp._id) setViewing({ ...viewing, documents: d.employee.documents });
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { toastError(toast, e); }
   };
 
   // Announcements are composed in-app so the audience is visible before anything
@@ -324,7 +325,7 @@ export default function Employees() {
       toast(d.message);
       setAnnounce(null);
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
       setAnnounce((prev) => (prev ? { ...prev, sending: false } : prev));
     }
   };

@@ -10,6 +10,7 @@ import {
   BarChart, Bar, PieChart, Pie, Cell,
 } from "recharts";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Avatar, StatCard, Spinner, EmptyState } from "../components/ui.jsx";
@@ -475,7 +476,7 @@ function ClockCard() {
       const d = await api.get("/api/attendance/today");
       if (isAlive && !isAlive()) return;
       setToday(d.record);
-    } catch (e) { if (!isAlive || isAlive()) toast(e.message, "error"); }
+    } catch (e) { if (!isAlive || isAlive()) toastError(toast, e); }
   };
 
   useEffect(() => {
@@ -495,7 +496,7 @@ function ClockCard() {
       const d = await api.post(path);
       toast(d.message, d.late ? "info" : "success");
       await load();
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { toastError(toast, e); }
     finally { setBusy(false); }
   };
 
@@ -1102,7 +1103,7 @@ function EmployeeDashboard() {
       setRecords(a.records || []);
       setAnalytics(an);
     } catch (e) {
-      if (!isAlive || isAlive()) toast(e.message, "error");
+      if (!isAlive || isAlive()) toastError(toast, e);
     } finally {
       if (!isAlive || isAlive()) setLoading(false);
     }

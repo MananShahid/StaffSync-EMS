@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Copy, KeyRound, ShieldCheck } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, EmptyState, StatusBadge, Modal } from "../components/ui.jsx";
 
@@ -11,7 +12,7 @@ export default function UserAccounts() {
   const [resetting, setResetting] = useState("");
   const [resetDone, setResetDone] = useState(null);
 
-  const load = () => api.get("/api/admin/users").then((d) => setUsers(d.users)).catch((e) => toast(e.message, "error")).finally(() => setLoading(false));
+  const load = () => api.get("/api/admin/users").then((d) => setUsers(d.users)).catch((e) => toastError(toast, e)).finally(() => setLoading(false));
   useEffect(() => { load(); }, [employeeRevision]);
 
   const toggle = async (u) => {
@@ -19,7 +20,7 @@ export default function UserAccounts() {
       const d = await api.put(`/api/admin/users/${u._id}/toggle`);
       toast(d.message);
       load();
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { toastError(toast, e); }
   };
 
   const remove = async (u) => {
@@ -31,7 +32,7 @@ export default function UserAccounts() {
       const d = await api.del(`/api/admin/users/${u._id}`);
       toast(d.message);
       load();
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { toastError(toast, e); }
   };
 
   // Generates a fresh temporary password on the server and shows it once here.
@@ -46,7 +47,7 @@ export default function UserAccounts() {
       toast(d.message);
       setResetDone({ name: u.name, email: u.email, tempPassword: d.tempPassword });
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setResetting("");
     }
@@ -69,7 +70,7 @@ export default function UserAccounts() {
       const d = await api.put(`/api/admin/users/${u._id}/role`, { role });
       toast(d.message);
       load();
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { toastError(toast, e); }
   };
 
   return (

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MessageSquare, Send, Users, Search } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { getSocket } from "../lib/socket.js";
 import { useData } from "../context/DataContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -83,7 +84,7 @@ export default function Chat() {
       setContacts(data);
       return data;
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
       return null;
     }
   }, [toast]);
@@ -166,7 +167,7 @@ export default function Chat() {
     return api
       .get(`/api/chat/${conv.conversationId}/messages`)
       .then((d) => { if (convRef.current?.conversationId === conv.conversationId) setMessages(d.messages); })
-      .catch((e) => { if (convRef.current?.conversationId === conv.conversationId) toast(e.message, "error"); })
+      .catch((e) => { if (convRef.current?.conversationId === conv.conversationId) toastError(toast, e); })
       .finally(async () => {
         if (convRef.current?.conversationId !== conv.conversationId) return;
         setThreadLoading(false);
@@ -191,7 +192,7 @@ export default function Chat() {
       setDraft("");
       await loadContacts();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setSending(false);
     }

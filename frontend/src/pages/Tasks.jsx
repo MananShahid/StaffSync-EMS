@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ClipboardList, Plus, Trash2, CheckCircle2, History, Sparkles } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useData } from "../context/DataContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { Avatar, Modal, Spinner, EmptyState } from "../components/ui.jsx";
@@ -52,7 +53,7 @@ export default function Tasks() {
       setTasks(t.tasks);
       setPeople(p.users);
     } catch (e) {
-      if (!isAlive || isAlive()) toast(e.message, "error");
+      if (!isAlive || isAlive()) toastError(toast, e);
     } finally {
       if (!isAlive || isAlive()) setLoading(false);
     }
@@ -79,7 +80,7 @@ export default function Tasks() {
     } catch (e) {
       if (run !== recRunRef.current) return;
       setRecommendations([]);
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       if (run === recRunRef.current) setRecLoading(false);
     }
@@ -118,7 +119,7 @@ export default function Tasks() {
       setRecommendations([]);
       load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setBusy(false);
     }
@@ -129,7 +130,7 @@ export default function Tasks() {
       const d = await api.put(`/api/tasks/${t._id}/status`, { status: "completed" });
       toast(d.message);
       load();
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { toastError(toast, e); }
   };
 
   const openHistory = async (t) => {
@@ -139,7 +140,7 @@ export default function Tasks() {
     try {
       const d = await api.get(`/api/tasks/${t._id}/updates`);
       setHistory(d.updates || []);
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { toastError(toast, e); }
     finally { setHistoryLoading(false); }
   };
 
@@ -149,7 +150,7 @@ export default function Tasks() {
       const d = await api.del(`/api/tasks/${id}`);
       toast(d.message);
       load();
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { toastError(toast, e); }
   };
 
   const filtered = filter ? tasks.filter((t) => t.status === filter) : tasks;

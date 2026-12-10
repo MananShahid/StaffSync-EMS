@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CalendarDays, Check, X, Eye, Clock, ShieldCheck, AlertTriangle } from "lucide-react";
 import api, { errorText } from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Avatar, Spinner, EmptyState, StatusBadge, LeaveStatusBadge, ManagerStageBadge, Modal } from "../components/ui.jsx";
@@ -51,7 +52,7 @@ export default function LeaveApprovals() {
       setLeaves(d.leaves);
       setMe(d.me || null);
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setLoading(false);
     }
@@ -152,7 +153,7 @@ export default function LeaveApprovals() {
       refreshLeavePending(); // keep the sidebar badge in step
       return true;
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
       return false;
     }
   };

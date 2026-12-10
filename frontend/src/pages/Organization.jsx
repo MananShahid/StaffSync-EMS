@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Building2, Briefcase, Plus, Pencil, Trash2, Users, AlertTriangle, UserCog } from "lucide-react";
 import api, { fetchAllEmployees } from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useData } from "../context/DataContext.jsx";
 import { Modal, Spinner, EmptyState } from "../components/ui.jsx";
 
@@ -39,7 +40,7 @@ export default function Organization() {
       setManagers(m.managers || []);
       setEmployees(e || []);
     } catch (e) {
-      if (!isAlive || isAlive()) toast(e.message, "error");
+      if (!isAlive || isAlive()) toastError(toast, e);
     } finally {
       if (!isAlive || isAlive()) setLoading(false);
     }
@@ -70,7 +71,7 @@ export default function Organization() {
       setDeptModal(null);
       load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setBusy(false);
     }
@@ -83,7 +84,7 @@ export default function Organization() {
       toast(res.message);
       load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     }
   };
 
@@ -104,7 +105,7 @@ export default function Organization() {
       setDesigModal(null);
       load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setBusy(false);
     }
@@ -117,7 +118,7 @@ export default function Organization() {
       toast(res.message);
       load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     }
   };
 
@@ -157,7 +158,7 @@ export default function Organization() {
       setAssignModal(null);
       load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setBusy(false);
     }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Clock, LogIn, LogOut, CalendarCheck, TrendingUp, Timer, Lock } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, StatusBadge, StatCard } from "../components/ui.jsx";
@@ -49,7 +50,7 @@ export default function WorkingTime() {
       setRecords(a.records || []);
       setPolicy(w.policy);
     } catch (e) {
-      if (!isAlive || isAlive()) toast(e.message, "error");
+      if (!isAlive || isAlive()) toastError(toast, e);
     } finally {
       if (!isAlive || isAlive()) setLoading(false);
     }
@@ -74,7 +75,7 @@ export default function WorkingTime() {
       toast(d.message, d.late ? "info" : "success");
       await load();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setBusy(false);
     }

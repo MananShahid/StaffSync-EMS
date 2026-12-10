@@ -4,6 +4,7 @@ import {
   ArrowRightLeft, Copy, Crown, Info, Mail, ShieldCheck, UserPlus,
 } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Avatar, EmptyState, Modal, Spinner, StatusBadge } from "../components/ui.jsx";
@@ -38,7 +39,7 @@ export default function Administrators() {
       const d = await api.get("/api/admin/admins");
       setAdmins(d.admins || []);
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setLoading(false);
     }
@@ -68,7 +69,7 @@ export default function Administrators() {
       await load();
       toast(d.message);
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setCreating(false);
     }
@@ -92,7 +93,7 @@ export default function Administrators() {
       toast(d.message);
       await load();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setBusyId("");
     }
@@ -110,7 +111,7 @@ export default function Administrators() {
       setUser((u) => (u ? { ...u, isSuperAdmin: false } : u));
       navigate("/app");
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
       setBusyId("");
     }
   };

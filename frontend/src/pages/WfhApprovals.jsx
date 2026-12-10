@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Home, Check, X } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, EmptyState, StatusBadge, ManagerStageBadge, Modal } from "../components/ui.jsx";
@@ -31,7 +32,7 @@ export default function WfhApprovals() {
       setRequests(d.requests || []);
       setMe(d.me || null);
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setLoading(false);
     }
@@ -51,7 +52,7 @@ export default function WfhApprovals() {
       setNote("");
       load();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     }
   };
 

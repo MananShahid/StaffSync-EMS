@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { UserPlus, Search, Briefcase, CheckCircle2, XCircle, Pencil, Trash2, Mail, KeyRound } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useData } from "../context/DataContext.jsx";
 import { Modal, Spinner, EmptyState, StatCard } from "../components/ui.jsx";
 
@@ -57,7 +58,7 @@ export default function Recruitment() {
       setDepartments(d.departments || []);
       setDesignations((g.designations || []).filter((x) => x.isActive));
     } catch (e) {
-      if (!isAlive || isAlive()) toast(e.message, "error");
+      if (!isAlive || isAlive()) toastError(toast, e);
     } finally {
       if (!isAlive || isAlive()) setLoading(false);
     }
@@ -105,7 +106,7 @@ export default function Recruitment() {
       setForm(null);
       load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setBusy(false);
     }
@@ -117,7 +118,7 @@ export default function Recruitment() {
       toast(res.message);
       load();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     }
   };
 
@@ -151,7 +152,7 @@ export default function Recruitment() {
       toast(res.message);
       load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setBusy(false);
     }
@@ -164,7 +165,7 @@ export default function Recruitment() {
       toast(res.message);
       load();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     }
   };
 

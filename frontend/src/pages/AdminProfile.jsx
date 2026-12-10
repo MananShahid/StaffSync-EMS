@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { KeyRound, ShieldCheck, Users, Building2, CalendarDays, Mail, Clock, Camera, Eye, Pencil, Crown } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, Modal, StatusBadge } from "../components/ui.jsx";
@@ -87,7 +88,7 @@ export default function AdminProfile() {
       setUser((u) => (u ? { ...u, avatarUrl: d.user?.avatarUrl } : u));
       toast(d.message);
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setUploading(false);
     }
@@ -101,7 +102,7 @@ export default function AdminProfile() {
       toast(d.message);
       setPw({ currentPassword: "", newPassword: "" });
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setBusy(false);
     }
@@ -128,7 +129,7 @@ export default function AdminProfile() {
       setEditProfile(false);
       toast(d.message);
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setProfileBusy(false);
     }

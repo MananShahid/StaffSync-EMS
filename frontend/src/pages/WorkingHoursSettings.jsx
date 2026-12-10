@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Clock, Save, Lock } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, Modal } from "../components/ui.jsx";
@@ -52,7 +53,7 @@ export default function WorkingHoursSettings() {
         absenceDeductionPercent: d.policy.absenceDeductionPercent ?? 0,
       });
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setLoading(false);
     }
@@ -122,7 +123,7 @@ export default function WorkingHoursSettings() {
       setDirty(false);
       toast(d.message || "Working hours updated", "success");
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setSaving(false);
     }

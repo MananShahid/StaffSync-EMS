@@ -3,6 +3,7 @@ import {
   Archive, CheckCircle2, History as HistoryIcon, Package, Pencil, Plus, RotateCcw, Search, Trash2, Users, Wrench,
 } from "lucide-react";
 import api, { fetchAllEmployees } from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { EmptyState, Modal, Spinner, StatCard } from "../components/ui.jsx";
@@ -64,7 +65,7 @@ export default function Assets() {
       setSummary(s.summary || null);
       setEmployees(e || []);
     } catch (err) {
-      if (!isAlive || isAlive()) toast(err.message, "error");
+      if (!isAlive || isAlive()) toastError(toast, err);
     } finally {
       if (!isAlive || isAlive()) setLoading(false);
     }
@@ -144,7 +145,7 @@ export default function Assets() {
       setAssetModal(null);
       await load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setBusy(false);
     }
@@ -157,7 +158,7 @@ export default function Assets() {
       toast(d.message);
       await load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     }
   };
 
@@ -177,7 +178,7 @@ export default function Assets() {
       setAssignEmployeeId("");
       await load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setBusy(false);
     }
@@ -190,7 +191,7 @@ export default function Assets() {
       toast(d.message);
       await load();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     }
   };
 

@@ -5,6 +5,7 @@ import {
   Pencil,
 } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, EmptyState, StatusBadge, Modal } from "../components/ui.jsx";
 
@@ -69,7 +70,7 @@ export default function MyAttendance() {
     api
       .get(`/api/attendance/me?month=${month}`)
       .then((d) => { if (alive) setRecords(d.records || []); })
-      .catch((e) => { if (alive) toast(e.message, "error"); })
+      .catch((e) => { if (alive) toastError(toast, e); })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, [month]);
@@ -135,7 +136,7 @@ export default function MyAttendance() {
             .slice(0, 100)
         );
       })
-      .catch((e) => { if (alive) toast(e.message, "error"); })
+      .catch((e) => { if (alive) toastError(toast, e); })
       .finally(() => { if (alive) setHistLoading(false); });
     return () => { alive = false; };
   }, [month]);
@@ -162,7 +163,7 @@ export default function MyAttendance() {
         setTodayWfh(d.today);
         setMyWfhRequests(d.requests || []);
       })
-      .catch((e) => { if (alive) toast(e.message, "error"); });
+      .catch((e) => { if (alive) toastError(toast, e); });
     return () => { alive = false; };
   }, []);
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { KeyRound, UserX, Camera, Eye, FileText, Upload, Download } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, EmptyState, Modal } from "../components/ui.jsx";
@@ -66,7 +67,7 @@ export default function Profile() {
       setUser((u) => (u ? { ...u, employee: d.employee } : u));
       toast(d.message);
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setUploading("");
     }
@@ -90,7 +91,7 @@ export default function Profile() {
       setEmployee(d.employee);
       toast(d.message);
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setUploading("");
     }

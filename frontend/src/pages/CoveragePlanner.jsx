@@ -8,6 +8,7 @@ import {
   Users,
 } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, EmptyState, StatCard } from "../components/ui.jsx";
@@ -54,7 +55,7 @@ export default function CoveragePlanner() {
         if (alive) setData(d);
       })
       .catch((e) => {
-        if (alive) toast(e.message, "error");
+        if (alive) toastError(toast, e);
       })
       .finally(() => {
         if (alive) setLoading(false);

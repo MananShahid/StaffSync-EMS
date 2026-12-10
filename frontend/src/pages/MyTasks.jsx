@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ClipboardList, ArrowRight, CheckCircle2, Clock } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, EmptyState } from "../components/ui.jsx";
 import { PRIORITY_BADGE, STATUS_LABEL, taskProgress } from "./Tasks.jsx";
@@ -19,7 +20,7 @@ function TaskCard({ task, onChanged }) {
       toast(message || d.message);
       onChanged();
     } catch (e) {
-      toast(e.message, "error");
+      toastError(toast, e);
     } finally {
       setBusy(false);
     }
@@ -105,7 +106,7 @@ export default function MyTasks() {
   const load = () =>
     api.get("/api/tasks/mine")
       .then((d) => setTasks(d.tasks))
-      .catch((e) => toast(e.message, "error"))
+      .catch((e) => toastError(toast, e))
       .finally(() => setLoading(false));
 
   useEffect(() => { load(); }, []);

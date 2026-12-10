@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ScrollText } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useData } from "../context/DataContext.jsx";
 import { Spinner, EmptyState } from "../components/ui.jsx";
 
@@ -15,7 +16,7 @@ export default function AuditLogs() {
     setLoading(true);
     api.get(`/api/admin/audit-logs?page=${page}&limit=40`)
       .then((d) => { if (alive) setLogs(d.logs); })
-      .catch((e) => { if (alive) toast(e.message, "error"); })
+      .catch((e) => { if (alive) toastError(toast, e); })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, [page]);

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CalendarDays, Plus } from "lucide-react";
 import api from "../lib/api.js";
+import { toastError } from "../lib/helpers.js";
 import { useData } from "../context/DataContext.jsx";
 import { Modal, Spinner, EmptyState, LeaveStatusBadge } from "../components/ui.jsx";
 
@@ -20,7 +21,7 @@ export default function MyLeaves() {
       setLeaves(l.leaves);
       setBalances(b.balances || {});
     } catch (e) {
-      if (!isAlive || isAlive()) toast(e.message, "error");
+      if (!isAlive || isAlive()) toastError(toast, e);
     } finally {
       if (!isAlive || isAlive()) setLoading(false);
     }
@@ -43,7 +44,7 @@ export default function MyLeaves() {
       load();
       refreshNotifications();
     } catch (err) {
-      toast(err.message, "error");
+      toastError(toast, err);
     } finally {
       setBusy(false);
     }
@@ -54,7 +55,7 @@ export default function MyLeaves() {
       const d = await api.put(`/api/leave/${id}/cancel`);
       toast(d.message);
       load();
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { toastError(toast, e); }
   };
 
   if (loading) return <Spinner />;
