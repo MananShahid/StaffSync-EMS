@@ -8,7 +8,8 @@ Node.js 20 or newer, and npm.
 
 ## Install
 
-Run these commands in order: `npm install`, then `npm --prefix backend install`, then `npm --prefix frontend install`.
+Run `npm install` at the root. It installs the root packages and the frontend and backend packages too.
+Run `npm run install:all` to install both parts again.
 
 ## Environment
 

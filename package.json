@@ -5,7 +5,8 @@
   "description": "Employee Management System - FYP (React + Node.js + MongoDB)",
   "author": "Abdul Manan",
   "scripts": {
-    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "install:all": "npm install --prefix frontend && npm install --prefix backend",
+    "postinstall": "npm install --prefix frontend && npm install --prefix backend",
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "dev": "concurrently -n backend,frontend -c blue,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
