@@ -236,7 +236,7 @@ export default function Employees() {
         fullName: editing.fullName, phone: editing.phone, address: editing.address,
         department: editing.department, designation: editing.designation,
         skills: parseSkills(editing.skillsText),
-        baseSalary: Number(editing.baseSalary), status: editing.status,
+        baseSalary: editing.baseSalary === "" ? undefined : Number(editing.baseSalary), status: editing.status,
         ...(editing.user?.role === "manager" ? { reportIds: editing.reportIds || [] } : {}),
       });
       toast("Employee updated");

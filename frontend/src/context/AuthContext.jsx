@@ -92,8 +92,8 @@ export const AuthProvider = ({ children }) => {
       credentials: "include",
       body: JSON.stringify({ email, password }),
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "Login failed");
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || `Login failed (${res.status})`);
     signingOut.current = false;
     setCurrentUser(data.user);
     const message = readNotice(data.user.email);

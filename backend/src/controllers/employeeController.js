@@ -355,6 +355,9 @@ export const updateEmployee = async (req, res) => {
       if (req.body[k] !== undefined) updates[k] = req.body[k];
     });
     if (updates.skills !== undefined) updates.skills = normalizeSkills(updates.skills);
+    // An empty salary field means "do not change it". Number("") is 0, so a
+    // cleared field must not silently set the salary to zero.
+    if (updates.baseSalary === "" || updates.baseSalary === null) delete updates.baseSalary;
 
     let finalDepartment = updates.department ?? target.department;
     if (updates.department && updates.department !== target.department) {
