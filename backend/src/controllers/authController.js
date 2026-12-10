@@ -6,7 +6,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { sendEmail } from "../utils/helpers.js";
 import { logAudit } from "../utils/helpers.js";
-import { authCookieName } from "../config/auth.js";
+import { authCookieName, jwtSecret } from "../config/auth.js";
 import { validatePassword } from "../utils/password.js";
 
 const uploadsDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../uploads");
@@ -22,7 +22,7 @@ function removeAvatarFile(url) {
 // role is always read from the database, so a stale claim in the cookie could
 // never be trusted anyway.
 const signToken = (user, sid) =>
-  jwt.sign({ id: user._id, tv: user.tokenVersion || 0, sid }, process.env.JWT_SECRET, {
+  jwt.sign({ id: user._id, tv: user.tokenVersion || 0, sid }, jwtSecret(), {
     expiresIn: process.env.JWT_EXPIRES_IN || "7d",
   });
 

@@ -2,6 +2,7 @@
   "startCommand": "npm run dev",
   "env": {
     "DB_DRIVER": "mock",
-    "STACKBLITZ": "true"
+    "STACKBLITZ": "true",
+    "JWT_SECRET": "staff-sync-stackblitz-demo-only"
   }
 }

@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
-import { authCookieName } from "../config/auth.js";
+import { authCookieName, jwtSecret } from "../config/auth.js";
 
 // The only routes an account with a temporary password may reach: who am I,
 // set the new password, or sign out instead.
@@ -17,7 +17,7 @@ export const protect = async (req, res, next) => {
 
     if (!token) return res.status(401).json({ message: "Not authenticated" });
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, jwtSecret());
     const user = await User.findById(decoded.id).select("-passwordHash");
     if (!user || !user.isActive) return res.status(401).json({ message: "Account not found or disabled. Contact HR or Admin." });
 

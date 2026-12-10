@@ -7,6 +7,7 @@ import { fileURLToPath } from "url";
 import dotenv from "dotenv";
 
 import connectDB, { closeDB } from "./config/database.js";
+import { assertJwtSecret } from "./config/auth.js";
 import router from "./routes/index.js";
 import { protect } from "./middleware/auth.js";
 import { sanitizeErrors, requestLogger, notFound, errorHandler } from "./middleware/errorHandler.js";
@@ -22,6 +23,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Load backend/.env by absolute path so `npm start` (which runs from the repo
 // root) does not miss it and fall back to the project-local persistent database.
 dotenv.config({ path: path.join(__dirname, "../.env") });
+
+// Fail at startup (not at first sign-in) when no secret is set outside demo mode.
+assertJwtSecret();
 
 const app = express();
 

@@ -2,7 +2,7 @@ import jwt from "jsonwebtoken";
 import { Server } from "socket.io";
 
 import User from "./models/User.js";
-import { authCookieName } from "./config/auth.js";
+import { authCookieName, jwtSecret } from "./config/auth.js";
 
 // Real-time layer used by the proposal: one Socket.io server on the same HTTP
 // server as the REST API, authenticated by the same httpOnly session cookie.
@@ -33,7 +33,7 @@ export const initRealtime = (server) => {
       const token = cookieValue(socket.handshake.headers.cookie, authCookieName());
       if (!token) return next(new Error("Not authenticated"));
 
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const decoded = jwt.verify(token, jwtSecret());
       const user = await User.findById(decoded.id).select(
         "_id isActive tokenVersion sessions mustChangePassword"
       );

@@ -33,7 +33,7 @@ The app creates these demo accounts on the first start: Admin `admin@ems.com` / 
 On a normal clone the app keeps its own local database store, so data stays after a restart.
 Set `MONGO_URI` to use your own MongoDB instead. In StackBlitz the app uses an in-memory
 mock database with no download and no account. The mock holds demo data only, and a restart
-clears it.
+clears it. StackBlitz uses a demo secret for login, so sign-in works with no secret file.
 
 ## Production build
 
