@@ -4,7 +4,7 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { sendEmail } from "../utils/helpers.js";
+import { sendEmail, fail } from "../utils/helpers.js";
 import { logAudit } from "../utils/helpers.js";
 import { authCookieName, jwtSecret } from "../config/auth.js";
 import { validatePassword } from "../utils/password.js";
@@ -90,7 +90,7 @@ export const login = async (req, res) => {
       },
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -152,7 +152,7 @@ export const updateAdminProfile = async (req, res) => {
     delete safe.passwordHash;
     res.json({ message: "Profile updated", user: safe });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -184,7 +184,7 @@ export const forgotPassword = async (req, res) => {
     }
     res.json({ message: "If that email exists, a reset link has been sent." });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -212,7 +212,7 @@ export const resetPassword = async (req, res) => {
 
     res.json({ message: "Password updated. All devices have been signed out — log in with your new password." });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -238,7 +238,7 @@ export const uploadAvatar = async (req, res) => {
     res.json({ message: "Profile picture updated", user: safe });
   } catch (err) {
     if (req.file) removeAvatarFile(`/uploads/${req.file.filename}`);
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -264,7 +264,7 @@ export const changePassword = async (req, res) => {
     res.cookie(authCookieName(), signToken(user, sid), cookieOptions);
     res.json({ message: "Password changed. Other devices have been signed out." });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -278,6 +278,6 @@ export const completeTour = async (req, res) => {
     }
     res.json({ message: "Welcome tour completed", tourCompleted: true });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

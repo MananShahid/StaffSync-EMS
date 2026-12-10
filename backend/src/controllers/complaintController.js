@@ -1,5 +1,5 @@
 import Complaint from "../models/Complaint.js";
-import { notify, logAudit } from "../utils/helpers.js";
+import { notify, logAudit, fail } from "../utils/helpers.js";
 import { validationMessage } from "../utils/validation.js";
 
 const APPROVER_ROLES = new Set(["admin", "hr"]);
@@ -94,7 +94,7 @@ export const submitComplaint = async (req, res) => {
   } catch (err) {
     const invalid = validationMessage(err);
     if (invalid) return res.status(400).json({ message: invalid });
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -113,7 +113,7 @@ export const listComplaints = async (req, res) => {
 
     res.json({ complaints });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -129,7 +129,7 @@ export const myComplaints = async (req, res) => {
 
     res.json({ complaints });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -191,6 +191,6 @@ export const updateComplaint = async (req, res) => {
   } catch (err) {
     const invalid = validationMessage(err);
     if (invalid) return res.status(400).json({ message: invalid });
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

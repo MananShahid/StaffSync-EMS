@@ -1,6 +1,6 @@
 import Asset from "../models/Asset.js";
 import Employee from "../models/Employee.js";
-import { logAudit } from "../utils/helpers.js";
+import { logAudit, fail } from "../utils/helpers.js";
 import { getAssetSummary, nextAssetTag } from "../utils/assets.js";
 
 const CATEGORY_FALLBACK = "Other";
@@ -64,7 +64,7 @@ export const listAssets = async (req, res) => {
 
     res.json({ assets: assets.map(serializeAsset) });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -72,7 +72,7 @@ export const assetSummary = async (req, res) => {
   try {
     res.json({ summary: await getAssetSummary() });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -96,7 +96,7 @@ export const createAsset = async (req, res) => {
     await logAudit(req, "asset.created", asset.assetTag, `${asset.name}${asset.serial ? ` (${asset.serial})` : ""}`);
     res.status(201).json({ message: `${asset.name} added to the asset inventory`, asset });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -134,7 +134,7 @@ export const updateAsset = async (req, res) => {
     await logAudit(req, "asset.updated", asset.assetTag, asset.name);
     res.json({ message: "Asset updated", asset: await populatedAsset(asset) });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -151,7 +151,7 @@ export const deleteAsset = async (req, res) => {
     await logAudit(req, "asset.deleted", asset.assetTag, asset.name);
     res.json({ message: `${asset.name} removed from the asset inventory` });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -192,7 +192,7 @@ export const assignAsset = async (req, res) => {
       asset: await populatedAsset(asset),
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -215,6 +215,6 @@ export const returnAsset = async (req, res) => {
       asset: await populatedAsset(asset),
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

@@ -1,3 +1,4 @@
+import { fail } from "../utils/helpers.js";
 import Message from "../models/Message.js";
 import User from "../models/User.js";
 import { emitChatMessage } from "../realtime.js";
@@ -37,7 +38,7 @@ export const unreadSummary = async (req, res) => {
 
     res.json({ total: counts[0]?.total || 0 });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -115,7 +116,7 @@ export const getContacts = async (req, res) => {
       contacts,
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -145,7 +146,7 @@ export const getMessages = async (req, res) => {
 
     res.json({ messages: messages.reverse(), conversationId });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -174,6 +175,6 @@ export const sendMessage = async (req, res) => {
 
     res.status(201).json({ message, conversationId });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

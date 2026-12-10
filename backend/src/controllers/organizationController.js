@@ -2,7 +2,7 @@ import Department from "../models/Department.js";
 import Designation from "../models/Designation.js";
 import Employee from "../models/Employee.js";
 import User from "../models/User.js";
-import { logAudit } from "../utils/helpers.js";
+import { logAudit, fail } from "../utils/helpers.js";
 
 const escapeRx = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -31,7 +31,7 @@ export const listDepartments = async (req, res) => {
         .map((c) => ({ department: c._id, count: c.count })),
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -55,7 +55,7 @@ export const createDepartment = async (req, res) => {
     await logAudit(req, "department.created", department.name);
     res.status(201).json({ message: `Department "${department.name}" created`, department });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -103,7 +103,7 @@ export const updateDepartment = async (req, res) => {
     );
     res.json({ message: "Department updated", department });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -123,7 +123,7 @@ export const deleteDepartment = async (req, res) => {
     await logAudit(req, "department.deleted", department.name);
     res.json({ message: `Department "${department.name}" deleted` });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -144,7 +144,7 @@ export const listDesignations = async (req, res) => {
       })),
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -168,7 +168,7 @@ export const createDesignation = async (req, res) => {
     await logAudit(req, "designation.created", title, department.name);
     res.status(201).json({ message: `Designation "${title}" created`, designation });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -228,7 +228,7 @@ export const updateDesignation = async (req, res) => {
     await logAudit(req, "designation.updated", designation.title);
     res.json({ message: "Designation updated", designation });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -248,7 +248,7 @@ export const deleteDesignation = async (req, res) => {
     await logAudit(req, "designation.deleted", designation.title);
     res.json({ message: `Designation "${designation.title}" deleted` });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -261,6 +261,6 @@ export const listManagers = async (req, res) => {
       .sort({ fullName: 1 });
     res.json({ managers });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

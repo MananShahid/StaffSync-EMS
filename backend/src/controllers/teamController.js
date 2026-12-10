@@ -1,7 +1,7 @@
 import Team from "../models/Team.js";
 import Employee from "../models/Employee.js";
 import User from "../models/User.js";
-import { notify, logAudit } from "../utils/helpers.js";
+import { notify, logAudit, fail } from "../utils/helpers.js";
 
 // Who may create teams: the manager portal asks for exactly this.
 const CREATOR_ROLES = new Set(["manager", "admin", "hr"]);
@@ -76,7 +76,7 @@ export const createTeam = async (req, res) => {
   } catch (err) {
     if (err.code === 11000)
       return res.status(409).json({ message: "You already have a team with this name" });
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -92,7 +92,7 @@ export const listTeams = async (req, res) => {
 
     res.json({ teams, me: req.user.employee || null });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -104,7 +104,7 @@ export const myTeams = async (req, res) => {
     await hydrate(teams);
     res.json({ teams, me: req.user.employee });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -160,7 +160,7 @@ export const updateTeam = async (req, res) => {
   } catch (err) {
     if (err.code === 11000)
       return res.status(409).json({ message: "You already have a team with this name" });
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -178,6 +178,6 @@ export const deleteTeam = async (req, res) => {
     await logAudit(req, "team.deleted", team.name);
     res.json({ message: "Team deleted" });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

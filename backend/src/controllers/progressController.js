@@ -5,7 +5,7 @@ import Attendance from "../models/Attendance.js";
 import Leave from "../models/Leave.js";
 import Payroll from "../models/Payroll.js";
 import Task from "../models/Task.js";
-import { notify, logAudit } from "../utils/helpers.js";
+import { notify, logAudit, fail } from "../utils/helpers.js";
 import { monthKey } from "../utils/payroll.js";
 import { loadPolicy, workingDayKeys, dateKeyOf } from "../utils/policy.js";
 import { canAccessEmployee, managerScopeIds } from "../utils/access.js";
@@ -202,7 +202,7 @@ export const generateReport = async (req, res) => {
     await logAudit(req, "progress.generated", `${employee.fullName} (${monthKey()})`);
     res.status(201).json({ report });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -215,7 +215,7 @@ export const myReports = async (req, res) => {
       .limit(20);
     res.json({ reports });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -238,7 +238,7 @@ export const teamList = async (req, res) => {
 
     res.json({ reports });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -254,7 +254,7 @@ export const employeeReports = async (req, res) => {
       .limit(50);
     res.json({ reports });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -286,6 +286,6 @@ export const shareReport = async (req, res) => {
 
     res.json({ message: "Report shared", report });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

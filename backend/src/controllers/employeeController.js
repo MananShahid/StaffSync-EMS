@@ -3,14 +3,12 @@ import Department from "../models/Department.js";
 import User from "../models/User.js";
 import Task from "../models/Task.js";
 import Asset from "../models/Asset.js";
-import {
-  createEmployeeWithAccount,
+import { createEmployeeWithAccount,
   escapeRegex,
   logAudit,
   sendEmail,
   notifyMany,
-  validateEmployeeDesignation,
-} from "../utils/helpers.js";
+  validateEmployeeDesignation, fail } from "../utils/helpers.js";
 import { canAccessEmployee, isOrgWide, managerScopeIds } from "../utils/access.js";
 import { assignedAssetsByEmployee } from "../utils/assets.js";
 import crypto from "crypto";
@@ -109,7 +107,7 @@ export const employeeRevision = async (req, res) => {
     res.set("Cache-Control", "no-store");
     res.json({ revision: `${count}:${updatedAt}:${assetCount}:${assetUpdatedAt}` });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -155,7 +153,7 @@ export const listEmployees = async (req, res) => {
 
     res.json({ employees: withWork, total, page, pages: Math.ceil(total / limit) });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -183,7 +181,7 @@ export const getEmployee = async (req, res) => {
       employee: { ...employee.toObject(), assignedAssets: assets.get(String(employee._id)) || [] },
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -232,7 +230,7 @@ export const getEmployeeWork = async (req, res) => {
       workload: shapeWorkload(counts),
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -308,7 +306,7 @@ export const createEmployee = async (req, res) => {
       tempPassword, // shown once to admin for demo convenience
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -409,7 +407,7 @@ export const updateEmployee = async (req, res) => {
     );
     res.json({ message: "Employee updated", employee });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -435,7 +433,7 @@ export const toggleEmployeeStatus = async (req, res) => {
     await logAudit(req, user?.isActive ? "employee.activated" : "employee.deactivated", employee.fullName);
     res.json({ message: `Employee ${user?.isActive ? "activated" : "deactivated"}`, employee });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -458,7 +456,7 @@ export const uploadMyPhoto = async (req, res) => {
     await logAudit(req, "employee.photoUpdated", employee.fullName);
     res.json({ message: "Profile picture updated", employee });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -484,7 +482,7 @@ export const uploadMyCv = async (req, res) => {
     await logAudit(req, "employee.cvUpdated", employee.fullName, req.file.originalname);
     res.json({ message: "CV uploaded", employee });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -511,7 +509,7 @@ export const uploadDocument = async (req, res) => {
     await logAudit(req, "employee.documentUploaded", employee.fullName, req.body.name);
     res.status(201).json({ message: "Document uploaded", employee });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -554,6 +552,6 @@ export const sendAnnouncement = async (req, res) => {
     await logAudit(req, "announcement.sent", title, scope);
     res.json({ message: `Announcement sent to ${users.length} user(s) — ${scope}` });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

@@ -2,7 +2,7 @@ import WfhRequest from "../models/WfhRequest.js";
 import Attendance from "../models/Attendance.js";
 import Employee from "../models/Employee.js";
 import User from "../models/User.js";
-import { sendEmail, notify, logAudit } from "../utils/helpers.js";
+import { sendEmail, notify, logAudit, fail } from "../utils/helpers.js";
 import { loadPolicy, isWorkingDay } from "../utils/policy.js";
 import { managerTeamFilter, reportingManagerUser } from "../utils/access.js";
 
@@ -85,7 +85,7 @@ export const requestWfh = async (req, res) => {
 
     res.status(201).json({ message: "Work from home request submitted for approval", wfh });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -104,7 +104,7 @@ export const myWfh = async (req, res) => {
 
     res.json({ today: todayRecord || null, requests });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -331,7 +331,7 @@ export const decideWfh = async (req, res) => {
 
     res.json({ message: `WFH request ${wfh.status}`, wfh });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -400,7 +400,7 @@ export const cancelWfh = async (req, res) => {
 
     res.json({ message: `WFH request cancelled for ${wfh.date}`, wfh });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -439,6 +439,6 @@ export const listWfh = async (req, res) => {
     // (the decide endpoint refuses self-approval anyway).
     res.json({ requests, me: req.user.employee || null });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

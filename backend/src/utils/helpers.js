@@ -83,6 +83,10 @@ export const notifyMany = async (userIds, title, body, type = "system", link = n
   emitToUsers(userIds, "notification", { title, body, type, link });
 };
 
+// Send a 500 reply for a caught error. One place, so every catch block
+// answers with the same status and the same JSON field.
+export const fail = (res, err) => res.status(500).json({ message: err.message });
+
 export const escapeRegex = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // Employee records store the designation title as text, so validate the pair

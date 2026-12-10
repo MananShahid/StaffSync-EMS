@@ -8,7 +8,7 @@ import Leave from "../models/Leave.js";
 import Payroll from "../models/Payroll.js";
 import Task from "../models/Task.js";
 import crypto from "crypto";
-import { logAudit, sendEmail } from "../utils/helpers.js";
+import { logAudit, sendEmail, fail } from "../utils/helpers.js";
 import { getAssetSummary } from "../utils/assets.js";
 import { managerTeamFilter } from "../utils/access.js";
 import { purgeUserAccount } from "../utils/purgeUserAccount.js";
@@ -24,7 +24,7 @@ export const myNotifications = async (req, res) => {
     const unread = await Notification.countDocuments({ recipient: req.user._id, isRead: false });
     res.json({ notifications, unread });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -33,7 +33,7 @@ export const markRead = async (req, res) => {
     await Notification.findByIdAndUpdate(req.params.id, { isRead: true });
     res.json({ message: "Marked as read" });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -42,7 +42,7 @@ export const markAllRead = () => async (req, res) => {
     await Notification.updateMany({ recipient: req.user._id }, { isRead: true });
     res.json({ message: "All notifications marked as read" });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -56,7 +56,7 @@ export const markLeaveQueueRead = async (req, res) => {
     );
     res.json({ message: "Leave notifications marked as read", updated: result.modifiedCount });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -168,7 +168,7 @@ export const adminStats = async (req, res) => {
       monthlyHires,
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -184,7 +184,7 @@ export const listAuditLogs = async (req, res) => {
       .limit(limit);
     res.json({ logs, total, page, pages: Math.ceil(total / limit) });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -194,7 +194,7 @@ export const listEmails = async (req, res) => {
     const emails = await Email.find().sort({ createdAt: -1 }).limit(100);
     res.json({ emails });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -208,7 +208,7 @@ export const listUsers = async (req, res) => {
       .populate("employee", "fullName employeeCode department");
     res.json({ users });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -233,7 +233,7 @@ export const toggleUserActive = async (req, res) => {
     await logAudit(req, user.isActive ? "user.activated" : "user.deactivated", user.email);
     res.json({ message: `User ${user.isActive ? "activated" : "deactivated"}`, user: { id: user._id, isActive: user.isActive } });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -262,7 +262,7 @@ export const deleteUser = async (req, res) => {
     );
     res.json({ message: "Account and employee record deleted" });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -297,7 +297,7 @@ export const resetUserPassword = async (req, res) => {
       user: { id: user._id, name: user.name, email: user.email },
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -321,7 +321,7 @@ export const changeUserRole = async (req, res) => {
     await logAudit(req, "user.roleChanged", user.email, `New role: ${role}`);
     res.json({ message: `Role updated to ${role}`, user: { id: user._id, role: user.role } });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -335,7 +335,7 @@ export const listAdmins = async (req, res) => {
       .sort({ isSuperAdmin: -1, createdAt: 1 });
     res.json({ admins });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -377,7 +377,7 @@ export const createAdmin = async (req, res) => {
       tempPassword,
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -425,6 +425,6 @@ export const transferSuperAdmin = async (req, res) => {
       admin: { id: target._id, isSuperAdmin: true },
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

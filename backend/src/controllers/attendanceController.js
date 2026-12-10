@@ -4,7 +4,7 @@ import Employee from "../models/Employee.js";
 import User from "../models/User.js";
 import WorkingHours from "../models/WorkingHours.js";
 import { dateKey } from "../utils/payroll.js";
-import { logAudit, notify } from "../utils/helpers.js";
+import { logAudit, notify, fail } from "../utils/helpers.js";
 import { managerScopeIds, resolveApproval, approverUsersFor } from "../utils/access.js";
 
 // Default policy values (used if the working-hours doc is missing for any reason).
@@ -115,7 +115,7 @@ export const clockIn = async (req, res) => {
       attendance,
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -141,7 +141,7 @@ export const clockOut = async (req, res) => {
     const h = Math.floor(minutes / 60), m = minutes % 60;
     res.json({ message: `Clocked out — ${h}h ${m}m logged today`, attendance });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -193,7 +193,7 @@ export const updateTimes = async (req, res) => {
 
     res.json({ message: "Attendance times updated", record });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -209,7 +209,7 @@ export const myAttendance = async (req, res) => {
     }).sort({ date: 1 });
     res.json({ records, month });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -220,7 +220,7 @@ export const todayStatus = async (req, res) => {
     const record = await Attendance.findOne({ employee: req.user.employee, date: today });
     res.json({ record, date: today });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -238,7 +238,7 @@ export const allAttendance = async (req, res) => {
       .sort({ "employee.fullName": 1 });
     res.json({ records, date });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -267,7 +267,7 @@ export const attendanceSummary = async (req, res) => {
     });
     res.json({ summary, month });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -342,7 +342,7 @@ export const requestCorrection = async (req, res) => {
     await logAudit(req, "attendance.correctionRequested", `${employee.fullName} — ${date}`, reason);
     res.status(201).json({ message: "Correction request submitted for approval", request });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -354,7 +354,7 @@ export const myCorrections = async (req, res) => {
       .populate("decidedBy", "name");
     res.json({ requests });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -377,7 +377,7 @@ export const listCorrections = async (req, res) => {
       .sort({ createdAt: -1 });
     res.json({ requests, me: req.user.employee || null });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -447,7 +447,7 @@ export const decideCorrection = async (req, res) => {
     );
     res.json({ message: `Correction ${request.status}`, request });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -466,6 +466,6 @@ export const cancelCorrection = async (req, res) => {
     await logAudit(req, "attendance.correctionCancelled", request.date, request.reason);
     res.json({ message: "Correction request cancelled", request });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

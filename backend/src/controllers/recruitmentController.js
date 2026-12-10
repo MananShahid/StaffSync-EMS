@@ -3,11 +3,9 @@ import Candidate from "../models/Candidate.js";
 import Department from "../models/Department.js";
 import Employee from "../models/Employee.js";
 import User from "../models/User.js";
-import {
-  createEmployeeWithAccount,
+import { createEmployeeWithAccount,
   logAudit,
-  validateEmployeeDesignation,
-} from "../utils/helpers.js";
+  validateEmployeeDesignation, fail } from "../utils/helpers.js";
 import { validationMessage } from "../utils/validation.js";
 
 const STAGES = ["applied", "screening", "interview", "offer", "hired", "rejected"];
@@ -27,7 +25,7 @@ export const listCandidates = async (req, res) => {
       .sort({ createdAt: -1 });
     res.json({ candidates, stages: STAGES });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -66,7 +64,7 @@ export const createCandidate = async (req, res) => {
   } catch (err) {
     const invalid = validationMessage(err);
     if (invalid) return res.status(400).json({ message: invalid });
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -106,7 +104,7 @@ export const updateCandidate = async (req, res) => {
   } catch (err) {
     const invalid = validationMessage(err);
     if (invalid) return res.status(400).json({ message: invalid });
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -180,7 +178,7 @@ export const hireCandidate = async (req, res) => {
       tempPassword, // shown once so HR can hand over credentials in the demo
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -196,6 +194,6 @@ export const deleteCandidate = async (req, res) => {
     await logAudit(req, "candidate.deleted", `${candidate.fullName} — ${candidate.position}`);
     res.json({ message: "Candidate removed" });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

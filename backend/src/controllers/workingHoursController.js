@@ -1,5 +1,5 @@
 import WorkingHours from "../models/WorkingHours.js";
-import { logAudit } from "../utils/helpers.js";
+import { logAudit, fail } from "../utils/helpers.js";
 import { loadPolicy } from "../utils/policy.js";
 
 // Returns the single working-hours policy document, creating a seeded default
@@ -17,7 +17,7 @@ export const getWorkingHours = async (req, res) => {
     const policy = await getPolicy();
     res.json({ policy });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -125,7 +125,7 @@ export const updateWorkingHours = async (req, res) => {
 
     res.json({ message: "Working hours policy updated", policy });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 

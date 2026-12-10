@@ -1,3 +1,4 @@
+import { fail } from "../utils/helpers.js";
 import Department from "../models/Department.js";
 import Employee from "../models/Employee.js";
 import Leave from "../models/Leave.js";
@@ -268,6 +269,6 @@ export const getCoverage = async (req, res) => {
       },
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

@@ -1,7 +1,7 @@
 import Leave from "../models/Leave.js";
 import Employee from "../models/Employee.js";
 import User from "../models/User.js";
-import { sendEmail, notify, logAudit } from "../utils/helpers.js";
+import { sendEmail, notify, logAudit, fail } from "../utils/helpers.js";
 import { managerScopeIds, reportingManagerUser } from "../utils/access.js";
 import { getBalance, leaveYear, attachBalances } from "../utils/leaveBalances.js";
 import { loadPolicy, isWorkingDay } from "../utils/policy.js";
@@ -98,7 +98,7 @@ export const applyLeave = async (req, res) => {
 
     res.status(201).json({ message: "Leave request submitted for approval", leave });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -117,7 +117,7 @@ export const myLeaves = async (req, res) => {
       })),
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -173,7 +173,7 @@ export const listLeaves = async (req, res) => {
     // (the decide endpoint refuses self-approval anyway).
     res.json({ leaves, me: req.user.employee || null });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -192,7 +192,7 @@ export const pendingCount = async (req, res) => {
     }
     res.json({ count: await Leave.countDocuments(filter) });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -405,7 +405,7 @@ export const decideLeave = async (req, res) => {
     );
     res.json({ message: `Leave ${leave.status}`, leave });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -423,7 +423,7 @@ export const cancelLeave = async (req, res) => {
     await logAudit(req, "leave.cancelled", `${leave.employee.fullName} (${leave.type}, ${leave.days}d)`);
     res.json({ message: "Request cancelled", leave });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -436,7 +436,7 @@ export const myBalances = async (req, res) => {
       balances: { annual: balance.annual, sick: balance.sick, casual: balance.casual, unpaid: balance.unpaid },
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 

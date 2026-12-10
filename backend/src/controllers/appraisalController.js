@@ -1,5 +1,5 @@
 import AppraisalRequest from "../models/AppraisalRequest.js";
-import { notify, logAudit } from "../utils/helpers.js";
+import { notify, logAudit, fail } from "../utils/helpers.js";
 import { managerScopeIds } from "../utils/access.js";
 
 const APPROVER_ROLES = new Set(["admin", "hr", "manager"]);
@@ -80,7 +80,7 @@ export const submitAppraisal = async (req, res) => {
       appraisal,
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -106,7 +106,7 @@ export const listAppraisals = async (req, res) => {
 
     res.json({ filings });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -122,7 +122,7 @@ export const myAppraisals = async (req, res) => {
 
     res.json({ filings });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -202,6 +202,6 @@ export const updateAppraisal = async (req, res) => {
 
     res.json({ message: `Appraisal marked as ${status}`, appraisal });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

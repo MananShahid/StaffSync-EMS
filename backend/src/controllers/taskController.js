@@ -3,7 +3,7 @@ import TaskUpdate from "../models/TaskUpdate.js";
 import User from "../models/User.js";
 import Employee from "../models/Employee.js";
 import Leave from "../models/Leave.js";
-import { notify, logAudit } from "../utils/helpers.js";
+import { notify, logAudit, fail } from "../utils/helpers.js";
 import { managerScopeIds } from "../utils/access.js";
 
 const ymd = (date) =>
@@ -76,7 +76,7 @@ export const createTask = async (req, res) => {
     );
     res.status(201).json({ message: `Task assigned to ${assignee.name}`, task });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -88,7 +88,7 @@ export const myAssignments = async (req, res) => {
       .sort({ createdAt: -1 });
     res.json({ tasks });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -100,7 +100,7 @@ export const myTasks = async (req, res) => {
       .sort({ createdAt: -1 });
     res.json({ tasks });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -114,7 +114,7 @@ export const getTask = async (req, res) => {
     if (!(await taskAccess(req.user, task))) return res.status(403).json({ message: "Not your task" });
     res.json({ task });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -185,7 +185,7 @@ export const updateStatus = async (req, res) => {
     }
     res.json({ message: `Task marked ${nextStatus}`, task });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -201,7 +201,7 @@ export const getTaskUpdates = async (req, res) => {
       .sort({ createdAt: -1 });
     res.json({ updates });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -218,7 +218,7 @@ export const deleteTask = async (req, res) => {
     await logAudit(req, "task.deleted", task.title);
     res.json({ message: "Task deleted" });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -238,7 +238,7 @@ export const assignableUsers = async (req, res) => {
       .sort({ name: 1 });
     res.json({ users });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -387,6 +387,6 @@ export const recommendAssignees = async (req, res) => {
       leaveWindow: { start: leaveWindowStart, end: leaveWindowEnd },
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };

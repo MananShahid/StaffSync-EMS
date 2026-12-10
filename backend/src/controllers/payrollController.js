@@ -9,7 +9,7 @@ import { computePayroll, monthKey, dateKey, totalsWithAdjustments } from "../uti
 import { loadPolicy, workingDayKeys, periodEndKey } from "../utils/policy.js";
 import { generatePayslipPDF } from "../utils/payslip.js";
 import { payslipsDir, uploadsDir, removePayslipFile } from "../utils/files.js";
-import { sendEmail, notify, logAudit } from "../utils/helpers.js";
+import { sendEmail, notify, logAudit, fail } from "../utils/helpers.js";
 
 // The stored path is never exposed: every response points at the authenticated
 // download route so a salary PDF cannot be fetched by guessing a file name.
@@ -168,7 +168,7 @@ export const generatePayroll = async (req, res) => {
     await logAudit(req, "payroll.generated", `Period ${period}`, `${results.length} pay slips`);
     res.json({ message: `Payroll generated for ${results.length} employees (${period})`, results });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -244,7 +244,7 @@ export const saveAdjustments = async (req, res) => {
       adjustments,
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -257,7 +257,7 @@ export const listPayroll = async (req, res) => {
       .sort({ "employee.fullName": 1 });
     res.json({ payrolls: payrolls.map(withDownloadUrl), period });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -270,7 +270,7 @@ export const listPeriods = async (req, res) => {
     periods.sort((a, b) => String(b).localeCompare(String(a)));
     res.json({ periods });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -280,7 +280,7 @@ export const myPayrolls = async (req, res) => {
     const payrolls = await Payroll.find({ employee: req.user.employee }).sort({ period: -1 });
     res.json({ payrolls: payrolls.map(withDownloadUrl) });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -311,7 +311,7 @@ export const downloadPayslip = async (req, res) => {
     res.setHeader("Cache-Control", "private, no-store");
     fs.createReadStream(file).pipe(res);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -324,7 +324,7 @@ export const deletePeriod = async (req, res) => {
     await logAudit(req, "payroll.deleted", `Period ${req.params.period}`, `${result.deletedCount} slips`);
     res.json({ message: `Deleted ${result.deletedCount} pay slips for ${req.params.period}` });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
 
@@ -376,6 +376,6 @@ export const previewPayroll = async (req, res) => {
     }
     res.json({ period, generated, preview });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    fail(res, err);
   }
 };
