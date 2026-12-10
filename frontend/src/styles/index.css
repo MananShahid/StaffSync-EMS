@@ -2078,3 +2078,25 @@ a.btn, a.btn:hover, a.btn:focus-visible { text-decoration: none; }
   .pay-line .icon-btn { justify-self: end; }
   .pay-line .input[type="number"] { text-align: left !important; }
 }
+
+/* ============================================================
+   Phone tap targets (<=820px).
+   The drawer replaces the sidebar here, so nav rows, small buttons and icon
+   buttons need a 44px thumb hit area. Desktop rules above stay unchanged.
+   ============================================================ */
+@media (max-width: 820px) {
+  .icon-btn, .topbar .topbar-menu, .topbar .icon-btn { min-width: 44px; min-height: 44px; width: 44px; height: 44px; }
+  .nav-list a { min-height: 44px; padding: 11px 12px; }
+  .sidebar-footer .btn-sm, .btn-sm { min-height: 44px; }
+  .btn { min-height: 44px; }
+  .chip { min-height: 44px; display: inline-flex; align-items: center; }
+  .work-tab { min-height: 44px; padding: 10px 16px; }
+  .input, .textarea, .select, .topbar-search input, .employee-search input { min-height: 44px; }
+  .auth-reveal { min-width: 44px; min-height: 44px; }
+  .auth-bg-chip { min-height: 44px; }
+  .auth-theme-toggle { min-width: 44px; min-height: 44px; }
+  .auth-mini-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .session-notice-close { min-width: 44px; min-height: 44px; }
+  /* 32px topbar icons at <=380px would undo the row above. Keep 44px. */
+  .topbar .icon-btn, .topbar .topbar-menu { width: 44px; height: 44px; }
+}
