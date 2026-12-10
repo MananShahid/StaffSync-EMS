@@ -44,17 +44,23 @@ export default function Attendance() {
       .then((d) => setCorrections(d.requests || []))
       .catch((e) => toastError(toast, e));
 
-  useEffect(() => {
-    let alive = true;
+  // Load the list for the active tab. Only the newest reply may update the
+  // page, so a slow reply for a past tab or date is dropped.
+  const loadKind = (isAlive) => {
     setLoading(true);
-    const done = () => { if (alive) setLoading(false); };
+    const done = () => { if (isAlive()) setLoading(false); };
     if (tab === "daily") {
-      api.get(`/api/attendance?date=${date}`).then((d) => { if (alive) setRecords(d.records); }).catch((e) => { if (alive) toastError(toast, e); }).finally(done);
+      api.get(`/api/attendance?date=${date}`).then((d) => { if (isAlive()) setRecords(d.records); }).catch((e) => { if (isAlive()) toastError(toast, e); }).finally(done);
     } else if (tab === "summary") {
-      api.get(`/api/attendance/summary?month=${month}`).then((d) => { if (alive) setSummary(d.summary); }).catch((e) => { if (alive) toastError(toast, e); }).finally(done);
+      api.get(`/api/attendance/summary?month=${month}`).then((d) => { if (isAlive()) setSummary(d.summary); }).catch((e) => { if (isAlive()) toastError(toast, e); }).finally(done);
     } else {
       loadCorrections().finally(done);
     }
+  };
+
+  useEffect(() => {
+    let alive = true;
+    loadKind(() => alive);
     return () => { alive = false; };
   }, [tab, date, month, employeeRevision]);
 

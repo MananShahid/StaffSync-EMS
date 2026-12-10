@@ -29,11 +29,8 @@ export function Sidebar({ open, closing, onClose }) {
 
   // Each badge is driven by its own count — a notification must never light up
   // Chat or Leave Approvals.
-  const badgeCount = (kind) =>
-    kind === "chat" ? chatUnread
-      : kind === "leaves" ? leavePending
-        : kind === "notifications" ? unread
-          : 0;
+  const badgeCounts = { chat: chatUnread, leaves: leavePending, notifications: unread };
+  const badgeCount = (kind) => badgeCounts[kind] || 0;
 
   const role = user.role;
   const isAdmin = role === "admin";

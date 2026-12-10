@@ -26,39 +26,33 @@ export const DataContextProvider = ({ children }) => {
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 4200);
   }, []);
 
-  const refreshNotifications = useCallback(async () => {
+  // One small fetch helper for the three badge refreshers below: ask, take
+  // the JSON if the reply is fine, apply it. Any failure stays silent and
+  // keeps the last good numbers on screen.
+  const refresh = useCallback(async (path, apply) => {
     try {
-      const res = await authFetch("/api/notifications");
+      const res = await authFetch(path);
       if (!res.ok) return;
-      const data = await res.json();
+      apply(await res.json().catch(() => ({})));
+    } catch {
+      /* silent */
+    }
+  }, []);
+
+  const refreshNotifications = useCallback(async () => {
+    await refresh("/api/notifications", (data) => {
       setNotifications(data.notifications || []);
       setUnread(data.unread || 0);
-    } catch {
-      /* silent */
-    }
-  }, []);
+    });
+  }, [refresh]);
 
   const refreshChatUnread = useCallback(async () => {
-    try {
-      const res = await authFetch("/api/chat/unread");
-      if (!res.ok) return;
-      const data = await res.json();
-      setChatUnread(data.total || 0);
-    } catch {
-      /* silent */
-    }
-  }, []);
+    await refresh("/api/chat/unread", (data) => setChatUnread(data.total || 0));
+  }, [refresh]);
 
   const refreshLeavePending = useCallback(async () => {
-    try {
-      const res = await authFetch("/api/leave/pending-count");
-      if (!res.ok) return;
-      const data = await res.json();
-      setLeavePending(data.count || 0);
-    } catch {
-      /* silent */
-    }
-  }, []);
+    await refresh("/api/leave/pending-count", (data) => setLeavePending(data.count || 0));
+  }, [refresh]);
 
   const checkEmployeeRevision = useCallback(async () => {
     if (employeeRevisionCheckInFlight.current) return;
