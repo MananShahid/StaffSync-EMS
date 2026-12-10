@@ -150,7 +150,7 @@ export default function Login() {
                   autoComplete="email"
                   required
                 />
-                {email && <Check size={14} className="auth-input-check" />}
+                {/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) && <Check size={14} className="auth-input-check" />}
               </div>
             </div>
 

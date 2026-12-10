@@ -44,14 +44,17 @@ export default function Attendance() {
       .catch((e) => toast(e.message, "error"));
 
   useEffect(() => {
+    let alive = true;
     setLoading(true);
+    const done = () => { if (alive) setLoading(false); };
     if (tab === "daily") {
-      api.get(`/api/attendance?date=${date}`).then((d) => setRecords(d.records)).catch((e) => toast(e.message, "error")).finally(() => setLoading(false));
+      api.get(`/api/attendance?date=${date}`).then((d) => { if (alive) setRecords(d.records); }).catch((e) => { if (alive) toast(e.message, "error"); }).finally(done);
     } else if (tab === "summary") {
-      api.get(`/api/attendance/summary?month=${month}`).then((d) => setSummary(d.summary)).catch((e) => toast(e.message, "error")).finally(() => setLoading(false));
+      api.get(`/api/attendance/summary?month=${month}`).then((d) => { if (alive) setSummary(d.summary); }).catch((e) => { if (alive) toast(e.message, "error"); }).finally(done);
     } else {
-      loadCorrections().finally(() => setLoading(false));
+      loadCorrections().finally(done);
     }
+    return () => { alive = false; };
   }, [tab, date, month, employeeRevision]);
 
   const decideCorrection = async (id, decision) => {

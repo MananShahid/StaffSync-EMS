@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Users, Search, Plus, Pencil, Upload, Package, Power, Mail, Send, Copy, Briefcase, Coffee, AlertTriangle } from "lucide-react";
 import api from "../lib/api.js";
 import { useData } from "../context/DataContext.jsx";
@@ -133,28 +133,66 @@ export default function Employees() {
   // Credentials for the employee just created, so the admin can actually sign in as them
   const [createdCreds, setCreatedCreds] = useState(null);
 
-  const load = async (silent = false) => {
-    if (!silent) setLoading(true);
-    try {
+  // Ask one page at a time until the server says there are no more pages.
+  // The list must never stop silently at one page, and a late reply from an
+  // old search must never overwrite a newer one.
+  const fetchAllEmployees = async (isAlive) => {
+    const all = [];
+    let page = 1;
+    for (;;) {
       const params = new URLSearchParams();
       if (search) params.set("search", search);
       if (dept) params.set("department", dept);
-      const [d, all] = await Promise.all([
-        api.get(`/api/employees?${params}`),
-        api.get("/api/employees?limit=500"),
-      ]);
-      setEmployees(d.employees);
-      setReportOptions(all.employees || []);
-    } catch (e) {
-      toast(e.message, "error");
-    } finally {
-      setLoading(false);
+      params.set("page", String(page));
+      params.set("limit", "200");
+      const d = await api.get(`/api/employees?${params}`);
+      if (!isAlive()) return null;
+      all.push(...(d.employees || []));
+      if (!d.pages || page >= d.pages) return all;
+      page += 1;
     }
   };
 
-  useEffect(() => { load(); }, [search, dept]);
+  // After add, edit, or status change: refetch quietly, with the same guard.
+  const reloadList = useCallback(() => {
+    let alive = true;
+    fetchAllEmployees(() => alive)
+      .then((all) => {
+        if (!alive || !all) return;
+        setEmployees(all);
+        setReportOptions(all);
+      })
+      .catch((e) => { if (alive) toast(e.message, "error"); });
+    return () => { alive = false; };
+  }, [search, dept, toast]);
+
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    fetchAllEmployees(() => alive)
+      .then((all) => {
+        if (!alive || !all) return;
+        setEmployees(all);
+        setReportOptions(all);
+      })
+      .catch((e) => { if (alive) toast(e.message, "error"); })
+      .finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
+  }, [search, dept]);
+
   // New employees and reporting-manager edits from another session land here.
-  useEffect(() => { if (employeeRevision > 0) load(true); }, [employeeRevision]);
+  useEffect(() => {
+    if (employeeRevision === 0) return undefined;
+    let alive = true;
+    fetchAllEmployees(() => alive)
+      .then((all) => {
+        if (!alive || !all) return;
+        setEmployees(all);
+        setReportOptions(all);
+      })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [employeeRevision]);
 
   // Departments and designations are admin-managed master data.
   useEffect(() => {
@@ -220,7 +258,7 @@ export default function Employees() {
         tempPassword: d.tempPassword,
       });
       setForm(EMPTY_FORM);
-      load();
+      reloadList();
     } catch (err) {
       toast(err.message, "error");
     } finally {
@@ -241,7 +279,7 @@ export default function Employees() {
       });
       toast("Employee updated");
       setEditing(null);
-      load();
+      reloadList();
     } catch (err) {
       toast(err.message, "error");
     } finally {
@@ -253,7 +291,7 @@ export default function Employees() {
     try {
       const d = await api.post(`/api/employees/${emp._id}/toggle-status`);
       toast(d.message);
-      load();
+      reloadList();
     } catch (e) { toast(e.message, "error"); }
   };
 
