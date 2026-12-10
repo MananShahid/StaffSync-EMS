@@ -23,7 +23,7 @@ end-to-end on this machine (Windows, Git Bash, Node v24).
   `/socket.io` (WebSocket) to `http://localhost:5000`. Config already has
   `host: true`, `allowedHosts: true`.
 - Public access from any device/network: Cloudflare quick tunnel via
-  `cloudflared.exe` (already in project root). No account needed. The tunnel URL
+  `_not_required/cloudflared.exe`. No account needed. The tunnel URL
   is **random on every run** — always read the fresh URL from the log.
 
 ## Startup sequence (exact order)
@@ -73,7 +73,7 @@ Wait ~10s, then verify: `curl http://localhost:5173/` → HTTP 200, and the prox
 ### 4. Start the tunnel — BACKGROUND, from project root
 
 ```bash
-./cloudflared.exe tunnel --url http://localhost:5173 --loglevel info </dev/null > tunnel-run.log 2>&1 & echo "tunnel pid $!"
+./_not_required/cloudflared.exe tunnel --url http://localhost:5173 --loglevel info </dev/null > tunnel-run.log 2>&1 & echo "tunnel pid $!"
 ```
 
 ### 5. Read the fresh tunnel URL (SYNC, poll)
@@ -153,7 +153,7 @@ require('fs').writeFileSync('qt-hostname.txt', r.hostname);"
 
 # 3. run the tunnel with those credentials (BACKGROUND)
 TID=$(node -e "console.log(require('./quick-tunnel.json').result.id)")
-./cloudflared.exe tunnel run --credentials-file ./qt-creds.json \
+./_not_required/cloudflared.exe tunnel run --credentials-file ./qt-creds.json \
   --url http://localhost:5173 "$TID" </dev/null > tunnel-run.log 2>&1 &
 
 # 4. wait for `Registered tunnel connection`, then read the URL
@@ -167,7 +167,7 @@ listed in `.gitignore`; delete them when done. The public URL comes from the API
 response (`hostname`), so `grep`-ing step 5 is not used in this path. One tunnel
 created via curl can only be run once; if cloudflared exits, redo steps 1–3 to get
 a fresh hostname.
-- Or simply tell the user to double-click `start-tunnel.bat` (root) which opens
+- Or simply tell the user to double-click `_not_required/start-tunnel.bat` which opens
   all three windows manually.
 
 ## Demo logins (auto-seeded)

@@ -1,5 +1,7 @@
 # Employee Management System — Run Manual (Cloudflare Quick Tunnel)
 
+> Tunnel files now live in `_not_required/`: `_not_required/start-tunnel.bat` and `_not_required/cloudflared.exe`.
+
 A complete, copy-paste runbook for launching the app (backend + frontend) and exposing
 it to any device on any network through a Cloudflare quick tunnel.
 
@@ -10,7 +12,7 @@ Stack facts (verified working):
   across backend restarts. Leave `MONGO_URI` blank to use this local store.
 - Frontend: Vite dev server, port **5173**, proxies `/api` and `/uploads` to
   `http://localhost:5000`.
-- Public access: Cloudflare quick tunnel via `cloudflared.exe` (already in project root).
+- Public access: Cloudflare quick tunnel via `_not_required/cloudflared.exe`.
   Tunnel URL is **random per run** — always read the fresh URL from the log.
 - Auth isolation: this project uses the cookie name **`ems_token`** (configurable
   through `COOKIE_NAME`) and must keep its own unique `JWT_SECRET`. Never reuse a
@@ -97,7 +99,7 @@ Both must be `200`.
 
 ```bat
 cd /d %~dp0
-./cloudflared.exe tunnel --url http://localhost:5173 --loglevel info <NUL > tunnel-run.log 2>&1 &
+./_not_required/cloudflared.exe tunnel --url http://localhost:5173 --loglevel info <NUL > tunnel-run.log 2>&1 &
 echo tunnel pid %!
 ```
 
@@ -184,7 +186,7 @@ node -e ^
 "const r = require('./quick-tunnel.json').result; require('fs').writeFileSync('qt-creds.json', JSON.stringify({ AccountTag: r.account_tag, TunnelSecret: r.secret, TunnelID: r.id, TunnelName: r.name }, null, 2)); require('fs').writeFileSync('qt-hostname.txt', r.hostname);"
 
 set TID=%node -e "console.log(require('./quick-tunnel.json').result.id)"
-./cloudflared.exe tunnel run --credentials-file ./qt-creds.json ^
+./_not_required/cloudflared.exe tunnel run --credentials-file ./qt-creds.json ^
   --url http://localhost:5173 %TID% <NUL > tunnel-run.log 2>&1 &
 echo tunnel pid %!
 
@@ -232,7 +234,7 @@ curl -s -o /dev/null -w "root HTTP %{http_code}\n" http://localhost:5173/
 curl -s -o /dev/null -w "proxy HTTP %{http_code}\n" -X POST http://localhost:5173/api/auth/login \
   -H "Content-Type: application/json" -d '{"email":"admin@ems.com","password":"Admin@123"}'
 
-./cloudflared.exe tunnel --url http://localhost:5173 --loglevel info </dev/null > tunnel-run.log 2>&1 & echo "tunnel pid $!"
+./_not_required/cloudflared.exe tunnel --url http://localhost:5173 --loglevel info </dev/null > tunnel-run.log 2>&1 & echo "tunnel pid $!"
 sleep 15
 grep -iE "https://[a-z0-9-]+\.trycloudflare\.com" tunnel-run.log | grep -v "api.trycloudflare" | tail -1
 grep -i "Registered tunnel connection" tunnel-run.log | tail -1

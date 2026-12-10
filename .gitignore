@@ -1,25 +1,54 @@
+# --- Dependencies ---
 node_modules/
+
+# --- Build output (rebuilt with `npm run build`; backend serves it in production) ---
 dist/
+
+# --- Secrets and local settings ---
 .env
+.env.*
+!.env.example
+!*.env.example
+
+# --- Local data, not source: ~324 MB MongoDB store and user uploads ---
+backend/data/
 backend/uploads/*
 !backend/uploads/.gitkeep
-backend/data/
+
+# --- Archive of files the app does not need (binaries, docx, tunnel secret) ---
+_not_required/
+
+# --- Logs and crash/run files ---
 *.log
-.DS_Store
-cloudflared.exe
-# Quick-tunnel credentials/URL (contain a tunnel secret) — never commit
+*.pid
+backend/backend*
+backend/tunnel-live
+frontend/frontend*
+frontend/vite-run
+
+# --- Quick-tunnel credentials/URL (contain a tunnel secret) ---
 quick-tunnel.json
 qt-creds.json
 qt-hostname.txt
 *.trycloudflare.com
 
-# Local agent artifacts and raw conversation exports — not part of the project
+# --- Local agent artifacts and raw conversation exports ---
 .freebuff/
 .cloud-attachments/
 .tmp_*
-docs/recovered-chats/
 
-# Accidentally created shell-redirect files holding demo credentials
+# --- Archives, backups and OS/editor junk ---
+*.zip
+*.rar
+*.7z
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- Accidentally created shell-redirect files holding demo credentials ---
 Admin@123
 Employee@123
 Hr@123456
