@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Users, Search, Plus, Pencil, Upload, Package, Power, Mail, Send, Copy, Briefcase, Coffee, AlertTriangle } from "lucide-react";
-import api from "../lib/api.js";
+import api, { errorText } from "../lib/api.js";
 import { useData } from "../context/DataContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { Avatar, Modal, Spinner, EmptyState, StatusBadge } from "../components/ui.jsx";
@@ -213,7 +213,7 @@ export default function Employees() {
     setWork({ loading: true });
     api.get(`/api/employees/${viewing._id}/work`)
       .then((d) => { if (alive) setWork({ loading: false, ...d }); })
-      .catch((e) => { if (alive) setWork({ loading: false, error: e.message }); });
+      .catch((e) => { if (alive) setWork({ loading: false, error: errorText(e) }); });
     return () => { alive = false; };
   }, [viewing]);
 

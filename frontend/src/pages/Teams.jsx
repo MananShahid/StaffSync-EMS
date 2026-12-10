@@ -23,23 +23,33 @@ export default function Teams() {
 
   const canCreate = CREATOR_ROLES.includes(user?.role);
 
-  const load = async (silent = false) => {
+  const load = async (silent = false, isAlive) => {
     if (!silent) setLoading(true);
     try {
-      const [t, p] = await Promise.all([api.get("/api/teams"), fetchAllEmployees()]);
+      const [t, p] = await Promise.all([api.get("/api/teams"), fetchAllEmployees(isAlive)]);
+      if (isAlive && !isAlive()) return;
       setTeams(t.teams || []);
       setMe(t.me || null);
       setPeople(p || []);
     } catch (e) {
-      toast(e.message, "error");
+      if (!isAlive || isAlive()) toast(e.message, "error");
     } finally {
-      setLoading(false);
+      if (!isAlive || isAlive()) setLoading(false);
     }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    let alive = true;
+    load(false, () => alive);
+    return () => { alive = false; };
+  }, []);
   // Keep team rosters and the member picker in step with employee edits.
-  useEffect(() => { if (employeeRevision > 0) load(true); }, [employeeRevision]);
+  useEffect(() => {
+    if (employeeRevision === 0) return undefined;
+    let alive = true;
+    load(true, () => alive);
+    return () => { alive = false; };
+  }, [employeeRevision]);
 
   const isLead = (t) => me && String(t.lead?._id) === String(me);
   const canManage = (t) => isLead(t) || ["admin", "hr"].includes(user?.role);

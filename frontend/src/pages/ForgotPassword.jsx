@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { KeyRound, MailCheck } from "lucide-react";
-import api from "../lib/api.js";
+import api, { errorText } from "../lib/api.js";
 import BrandLogo from "../components/BrandLogo.jsx";
 
 export default function ForgotPassword() {
@@ -18,7 +18,7 @@ export default function ForgotPassword() {
       await api.post("/api/auth/forgot-password", { email });
       setSent(true);
     } catch (err) {
-      setError(err.message);
+      setError(errorText(err));
     } finally {
       setBusy(false);
     }

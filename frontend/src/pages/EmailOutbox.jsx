@@ -19,12 +19,14 @@ export default function EmailOutbox() {
   useEffect(() => {
     if (!allowed) {
       setLoading(false);
-      return;
+      return undefined;
     }
+    let alive = true;
     api.get("/api/admin/emails")
-      .then((d) => setEmails(d.emails))
-      .catch((e) => toast(e.message, "error"))
-      .finally(() => setLoading(false));
+      .then((d) => { if (alive) setEmails(d.emails); })
+      .catch((e) => { if (alive) toast(e.message, "error"); })
+      .finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
   }, [allowed]);
 
   return (

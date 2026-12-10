@@ -23,7 +23,7 @@ export default function Organization() {
   // is Employee.reportingManager — the same line approvals and the chart use.
   const [assignModal, setAssignModal] = useState(null); // { manager, selected, search, dept }
 
-  const load = async () => {
+  const load = async (isAlive) => {
     setLoading(true);
     try {
       const [d, g, m, e] = await Promise.all([
@@ -32,19 +32,24 @@ export default function Organization() {
         api.get("/api/organization/managers"),
         fetchAllEmployees(),
       ]);
+      if (isAlive && !isAlive()) return;
       setDepartments(d.departments || []);
       setUnassigned(d.unassigned || []);
       setDesignations(g.designations || []);
       setManagers(m.managers || []);
-      setEmployees(e.employees || []);
+      setEmployees(e || []);
     } catch (e) {
-      toast(e.message, "error");
+      if (!isAlive || isAlive()) toast(e.message, "error");
     } finally {
-      setLoading(false);
+      if (!isAlive || isAlive()) setLoading(false);
     }
   };
 
-  useEffect(() => { load(); }, [employeeRevision]);
+  useEffect(() => {
+    let alive = true;
+    load(() => alive);
+    return () => { alive = false; };
+  }, [employeeRevision]);
 
   const saveDept = async (e) => {
     e.preventDefault();

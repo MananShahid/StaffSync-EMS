@@ -11,11 +11,13 @@ export default function AuditLogs() {
   const [page, setPage] = useState(1);
 
   useEffect(() => {
+    let alive = true;
     setLoading(true);
     api.get(`/api/admin/audit-logs?page=${page}&limit=40`)
-      .then((d) => setLogs(d.logs))
-      .catch((e) => toast(e.message, "error"))
-      .finally(() => setLoading(false));
+      .then((d) => { if (alive) setLogs(d.logs); })
+      .catch((e) => { if (alive) toast(e.message, "error"); })
+      .finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
   }, [page]);
 
   return (

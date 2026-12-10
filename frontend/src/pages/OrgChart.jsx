@@ -70,9 +70,10 @@ export default function OrgChart() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let alive = true;
     (async () => {
       try {
-        let list = (await fetchAllEmployees()) || [];
+        let list = (await fetchAllEmployees(() => alive)) || [];
         // A manager's employee list only contains their team, so the manager's
         // own record is missing and their reports would show up as unmanaged.
         // Add it back when it is the reporting manager of one of those people.
@@ -84,13 +85,15 @@ export default function OrgChart() {
             list = [me, ...list];
           }
         }
+        if (!alive) return;
         setEmployees(list);
       } catch (e) {
-        toast(e.message, "error");
+        if (alive) toast(e.message, "error");
       } finally {
-        setLoading(false);
+        if (alive) setLoading(false);
       }
     })();
+    return () => { alive = false; };
     // A new employee or a changed reporting line bumps the shared revision.
     // Refetch quietly so the open chart updates without a page reload.
   }, [employeeRevision, user.role]);

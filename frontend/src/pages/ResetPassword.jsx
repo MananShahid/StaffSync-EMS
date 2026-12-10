@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { LockKeyhole } from "lucide-react";
-import api from "../lib/api.js";
+import api, { errorText } from "../lib/api.js";
 
 export default function ResetPassword() {
   const [params] = useSearchParams();
@@ -22,7 +22,7 @@ export default function ResetPassword() {
       alert("Password updated! Please log in with your new password.");
       navigate("/login");
     } catch (err) {
-      setError(err.message);
+      setError(errorText(err));
     } finally {
       setBusy(false);
     }

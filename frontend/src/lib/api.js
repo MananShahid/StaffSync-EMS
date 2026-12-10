@@ -48,4 +48,9 @@ export const fetchAllEmployees = async (isAlive) => {
   }
 };
 
+// Text for an error shown to the user. An error with no text must not show
+// a blank message, so fall back to a clear line.
+export const errorText = (e) =>
+  (e && typeof e.message === "string" && e.message.trim()) || "Something went wrong. Please try again.";
+
 export default api;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ClipboardList, Plus, Trash2, CheckCircle2, History, Sparkles } from "lucide-react";
 import api from "../lib/api.js";
 import { useData } from "../context/DataContext.jsx";
@@ -45,33 +45,43 @@ export default function Tasks() {
   const [history, setHistory] = useState([]);
   const [historyLoading, setHistoryLoading] = useState(false);
 
-  const load = async () => {
+  const load = async (isAlive) => {
     try {
       const [t, p] = await Promise.all([api.get("/api/tasks"), api.get("/api/tasks/employees")]);
+      if (isAlive && !isAlive()) return;
       setTasks(t.tasks);
       setPeople(p.users);
     } catch (e) {
-      toast(e.message, "error");
+      if (!isAlive || isAlive()) toast(e.message, "error");
     } finally {
-      setLoading(false);
+      if (!isAlive || isAlive()) setLoading(false);
     }
   };
 
-  useEffect(() => { load(); }, [employeeRevision]);
+  useEffect(() => {
+    let alive = true;
+    load(() => alive);
+    return () => { alive = false; };
+  }, [employeeRevision]);
 
+  // Only the newest recommendations reply may update the list.
+  const recRunRef = useRef(0);
   const fetchRecommendations = async (draft = form) => {
+    const run = ++recRunRef.current;
     setRecLoading(true);
     try {
       const params = new URLSearchParams();
       if (draft.requiredSkills?.trim()) params.set("requiredSkills", draft.requiredSkills.trim());
       if (draft.dueDate) params.set("dueDate", draft.dueDate);
       const d = await api.get(`/api/tasks/recommendations?${params.toString()}`);
+      if (run !== recRunRef.current) return;
       setRecommendations(d.recommendations || []);
     } catch (e) {
+      if (run !== recRunRef.current) return;
       setRecommendations([]);
       toast(e.message, "error");
     } finally {
-      setRecLoading(false);
+      if (run === recRunRef.current) setRecLoading(false);
     }
   };
 

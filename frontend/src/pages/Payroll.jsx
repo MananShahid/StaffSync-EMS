@@ -27,19 +27,20 @@ export default function Payroll() {
   const [rows, setRows] = useState([]);
   const [saving, setSaving] = useState(false);
 
-  const load = async () => {
+  const load = async (isAlive) => {
     setLoading(true);
     try {
       const [slips, worksheet] = await Promise.all([
         api.get(`/api/payroll?period=${period}`),
         api.get(`/api/payroll/preview?period=${period}`),
       ]);
+      if (isAlive && !isAlive()) return;
       setPayrolls(slips.payrolls || []);
       setPreview(worksheet.preview || []);
     } catch (e) {
-      toast(e.message, "error");
+      if (!isAlive || isAlive()) toast(e.message, "error");
     } finally {
-      setLoading(false);
+      if (!isAlive || isAlive()) setLoading(false);
     }
   };
 
@@ -54,7 +55,12 @@ export default function Payroll() {
     return () => { alive = false; };
   }, []);
 
-  useEffect(() => { if (periodReady) load(); }, [period, periodReady]);
+  useEffect(() => {
+    if (!periodReady) return undefined;
+    let alive = true;
+    load(() => alive);
+    return () => { alive = false; };
+  }, [period, periodReady]);
 
   const generated = payrolls.length > 0;
 

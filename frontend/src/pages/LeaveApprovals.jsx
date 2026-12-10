@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { CalendarDays, Check, X, Eye, Clock, ShieldCheck, AlertTriangle } from "lucide-react";
-import api from "../lib/api.js";
+import api, { errorText } from "../lib/api.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 import { Avatar, Spinner, EmptyState, StatusBadge, LeaveStatusBadge, ManagerStageBadge, Modal } from "../components/ui.jsx";
@@ -119,7 +119,7 @@ export default function LeaveApprovals() {
           safe: days.length > 0 && days.every((day) => day.safe),
         });
       } catch (e) {
-        if (!cancelled) setCoverageCheck({ loading: false, error: e.message });
+        if (!cancelled) setCoverageCheck({ loading: false, error: errorText(e) });
       }
     })();
 

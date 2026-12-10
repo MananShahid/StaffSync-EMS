@@ -32,18 +32,23 @@ export default function ProgressReport() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
 
-  const load = async () => {
+  const load = async (isAlive) => {
     try {
       const data = await api.get("/api/progress/mine");
+      if (isAlive && !isAlive()) return;
       setReports(data.reports || []);
     } catch (e) {
-      toast(e.message, "error");
+      if (!isAlive || isAlive()) toast(e.message, "error");
     } finally {
-      setLoading(false);
+      if (!isAlive || isAlive()) setLoading(false);
     }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    let alive = true;
+    load(() => alive);
+    return () => { alive = false; };
+  }, []);
 
   const generate = async () => {
     setBusy(true);

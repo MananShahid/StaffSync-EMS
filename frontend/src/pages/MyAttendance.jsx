@@ -64,12 +64,14 @@ export default function MyAttendance() {
 
   // ---------- monthly clock records ----------
   useEffect(() => {
+    let alive = true;
     setLoading(true);
     api
       .get(`/api/attendance/me?month=${month}`)
-      .then((d) => setRecords(d.records || []))
-      .catch((e) => toast(e.message, "error"))
-      .finally(() => setLoading(false));
+      .then((d) => { if (alive) setRecords(d.records || []); })
+      .catch((e) => { if (alive) toast(e.message, "error"); })
+      .finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
   }, [month]);
 
   const totalHours = records.reduce((s, r) => s + (r.minutesWorked || 0), 0);
@@ -77,6 +79,7 @@ export default function MyAttendance() {
 
   // ---------- combined history ----------
   useEffect(() => {
+    let alive = true;
     setHistLoading(true);
     Promise.all([
       api.get(`/api/attendance/me?month=${month}`),
@@ -125,35 +128,42 @@ export default function MyAttendance() {
         }
 
         // WFH rows already captured as attendance with wfhStatus; nothing else to add
+        if (!alive) return;
         setHistory(
           rows
             .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0)
             .slice(0, 100)
         );
       })
-      .catch((e) => toast(e.message, "error"))
-      .finally(() => setHistLoading(false));
+      .catch((e) => { if (alive) toast(e.message, "error"); })
+      .finally(() => { if (alive) setHistLoading(false); });
+    return () => { alive = false; };
   }, [month]);
 
   // own correction requests
   useEffect(() => {
+    let alive = true;
     api
       .get("/api/attendance/requests/me")
-      .then((d) => setCorrections(d.requests || []))
+      .then((d) => { if (alive) setCorrections(d.requests || []); })
       .catch(() => {});
+    return () => { alive = false; };
   }, []);
 
   // today's WFH snapshot (used by the request dialog & the today summary)
   const [todayWfh, setTodayWfh] = useState(null);
   const [myWfhRequests, setMyWfhRequests] = useState([]);
   useEffect(() => {
+    let alive = true;
     api
       .get("/api/attendance/wfh/me")
       .then((d) => {
+        if (!alive) return;
         setTodayWfh(d.today);
         setMyWfhRequests(d.requests || []);
       })
-      .catch((e) => toast(e.message, "error"));
+      .catch((e) => { if (alive) toast(e.message, "error"); });
+    return () => { alive = false; };
   }, []);
 
   // ---------- WFH request submit ----------

@@ -470,14 +470,19 @@ function ClockCard() {
   const [now, setNow] = useState(new Date());
   const [busy, setBusy] = useState(false);
 
-  const load = async () => {
+  const load = async (isAlive) => {
     try {
       const d = await api.get("/api/attendance/today");
+      if (isAlive && !isAlive()) return;
       setToday(d.record);
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { if (!isAlive || isAlive()) toast(e.message, "error"); }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    let alive = true;
+    load(() => alive);
+    return () => { alive = false; };
+  }, []);
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(t);
@@ -1083,7 +1088,7 @@ function EmployeeDashboard() {
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const load = async () => {
+  const load = async (isAlive) => {
     try {
       const [b, p, a, an] = await Promise.all([
         api.get("/api/leave/balances"),
@@ -1091,18 +1096,23 @@ function EmployeeDashboard() {
         api.get("/api/attendance/me"),
         api.get("/api/reports/analytics").catch(() => ({ payroll: [], tasks: [] })),
       ]);
+      if (isAlive && !isAlive()) return;
       setBalances(b.balances || {});
       setSlips(p.payrolls || []);
       setRecords(a.records || []);
       setAnalytics(an);
     } catch (e) {
-      toast(e.message, "error");
+      if (!isAlive || isAlive()) toast(e.message, "error");
     } finally {
-      setLoading(false);
+      if (!isAlive || isAlive()) setLoading(false);
     }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    let alive = true;
+    load(() => alive);
+    return () => { alive = false; };
+  }, []);
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(t);

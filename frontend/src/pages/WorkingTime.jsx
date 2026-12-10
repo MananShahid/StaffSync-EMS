@@ -37,24 +37,29 @@ export default function WorkingTime() {
 
   const month = new Date().toISOString().slice(0, 7);
 
-  const load = async () => {
+  const load = async (isAlive) => {
     try {
       const [t, a, w] = await Promise.all([
         api.get("/api/attendance/today"),
         api.get(`/api/attendance/me?month=${month}`),
         api.get("/api/working-hours"),
       ]);
+      if (isAlive && !isAlive()) return;
       setToday(t.record);
       setRecords(a.records || []);
       setPolicy(w.policy);
     } catch (e) {
-      toast(e.message, "error");
+      if (!isAlive || isAlive()) toast(e.message, "error");
     } finally {
-      setLoading(false);
+      if (!isAlive || isAlive()) setLoading(false);
     }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    let alive = true;
+    load(() => alive);
+    return () => { alive = false; };
+  }, []);
 
   // Ticks every second while the user is on the clock
   useEffect(() => {

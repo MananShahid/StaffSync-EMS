@@ -56,12 +56,14 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   useEffect(() => {
+    let alive = true;
     // The startup probe is not a live session ending: with no cookie it always
     // answers 401, and treating that as one is what put this notice on the
     // login page on every launch.
     authFetch("/api/auth/me", {}, { notify401: false })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
+        if (!alive) return;
         const next = d?.user || null;
         setCurrentUser(next);
         if (!next) return;
@@ -69,7 +71,7 @@ export const AuthProvider = ({ children }) => {
         const message = readNotice(next.email);
         if (message) setSessionNotice({ email: next.email, message });
       })
-      .finally(() => setLoading(false));
+      .finally(() => { if (alive) setLoading(false); });
 
     // Fired by authFetch on a 401 while someone is signed in — a password
     // changed or reset elsewhere ended that account's session.
@@ -82,7 +84,10 @@ export const AuthProvider = ({ children }) => {
       setSessionNotice({ email: ended.email, message: NOTICE_TEXT });
     };
     window.addEventListener("ems:session-ended", onSessionEnded);
-    return () => window.removeEventListener("ems:session-ended", onSessionEnded);
+    return () => {
+      alive = false;
+      window.removeEventListener("ems:session-ended", onSessionEnded);
+    };
   }, [setCurrentUser]);
 
   const login = async (email, password) => {

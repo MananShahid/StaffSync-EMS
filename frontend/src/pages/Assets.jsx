@@ -51,26 +51,36 @@ export default function Assets() {
   const [historyAsset, setHistoryAsset] = useState(null);
   const [busy, setBusy] = useState(false);
 
-  const load = async (silent = false) => {
+  const load = async (silent = false, isAlive) => {
     if (!silent) setLoading(true);
     try {
       const [a, s, e] = await Promise.all([
         api.get("/api/assets"),
         api.get("/api/assets/summary"),
-        fetchAllEmployees(),
+        fetchAllEmployees(isAlive),
       ]);
+      if (isAlive && !isAlive()) return;
       setAssets(a.assets || []);
       setSummary(s.summary || null);
-      setEmployees(e.employees || []);
+      setEmployees(e || []);
     } catch (err) {
-      toast(err.message, "error");
+      if (!isAlive || isAlive()) toast(err.message, "error");
     } finally {
-      setLoading(false);
+      if (!isAlive || isAlive()) setLoading(false);
     }
   };
 
-  useEffect(() => { load(); }, []);
-  useEffect(() => { if (employeeRevision > 0) load(true); }, [employeeRevision]);
+  useEffect(() => {
+    let alive = true;
+    load(false, () => alive);
+    return () => { alive = false; };
+  }, []);
+  useEffect(() => {
+    if (employeeRevision === 0) return undefined;
+    let alive = true;
+    load(true, () => alive);
+    return () => { alive = false; };
+  }, [employeeRevision]);
 
   const categories = useMemo(() => {
     const names = new Set([...CATEGORIES, ...assets.map((asset) => asset.category).filter(Boolean)]);

@@ -13,19 +13,24 @@ export default function MyLeaves() {
   const [form, setForm] = useState({ type: "annual", fromDate: "", toDate: "", reason: "" });
   const [busy, setBusy] = useState(false);
 
-  const load = async () => {
+  const load = async (isAlive) => {
     try {
       const [l, b] = await Promise.all([api.get("/api/leave/me"), api.get("/api/leave/balances")]);
+      if (isAlive && !isAlive()) return;
       setLeaves(l.leaves);
       setBalances(b.balances || {});
     } catch (e) {
-      toast(e.message, "error");
+      if (!isAlive || isAlive()) toast(e.message, "error");
     } finally {
-      setLoading(false);
+      if (!isAlive || isAlive()) setLoading(false);
     }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    let alive = true;
+    load(() => alive);
+    return () => { alive = false; };
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();

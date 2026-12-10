@@ -10,10 +10,12 @@ export default function MyPaySlips() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let alive = true;
     api.get("/api/payroll/me")
-      .then((d) => setPayrolls(d.payrolls))
-      .catch((e) => toast(e.message, "error"))
-      .finally(() => setLoading(false));
+      .then((d) => { if (alive) setPayrolls(d.payrolls); })
+      .catch((e) => { if (alive) toast(e.message, "error"); })
+      .finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
   }, []);
 
   if (loading) return <Spinner />;

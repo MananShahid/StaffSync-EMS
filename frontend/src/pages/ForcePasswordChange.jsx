@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AlertCircle, LockKeyhole } from "lucide-react";
-import api from "../lib/api.js";
+import api, { errorText } from "../lib/api.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useData } from "../context/DataContext.jsx";
 
@@ -30,7 +30,7 @@ export default function ForcePasswordChange() {
       setUser((u) => (u ? { ...u, mustChangePassword: false } : u));
       toast(d.message);
     } catch (err) {
-      setError(err.message);
+      setError(errorText(err));
     } finally {
       setBusy(false);
     }

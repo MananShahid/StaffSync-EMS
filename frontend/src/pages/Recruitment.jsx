@@ -41,7 +41,7 @@ export default function Recruitment() {
   const [hireForm, setHireForm] = useState(null);
   const [hired, setHired] = useState(null); // result with temp password
 
-  const load = async () => {
+  const load = async (isAlive) => {
     setLoading(true);
     try {
       const params = new URLSearchParams();
@@ -52,17 +52,22 @@ export default function Recruitment() {
         api.get("/api/departments"),
         api.get("/api/designations"),
       ]);
+      if (isAlive && !isAlive()) return;
       setCandidates(c.candidates || []);
       setDepartments(d.departments || []);
       setDesignations((g.designations || []).filter((x) => x.isActive));
     } catch (e) {
-      toast(e.message, "error");
+      if (!isAlive || isAlive()) toast(e.message, "error");
     } finally {
-      setLoading(false);
+      if (!isAlive || isAlive()) setLoading(false);
     }
   };
 
-  useEffect(() => { load(); }, [stage]);
+  useEffect(() => {
+    let alive = true;
+    load(() => alive);
+    return () => { alive = false; };
+  }, [stage]);
 
   const openAdd = () => setForm({ ...EMPTY_FORM, department: departments[0]?.name || "" });
   const openEdit = (c) =>

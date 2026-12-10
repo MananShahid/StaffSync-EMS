@@ -165,9 +165,10 @@ export default function Chat() {
     setThreadLoading(true);
     return api
       .get(`/api/chat/${conv.conversationId}/messages`)
-      .then((d) => setMessages(d.messages))
-      .catch((e) => toast(e.message, "error"))
+      .then((d) => { if (convRef.current?.conversationId === conv.conversationId) setMessages(d.messages); })
+      .catch((e) => { if (convRef.current?.conversationId === conv.conversationId) toast(e.message, "error"); })
       .finally(async () => {
+        if (convRef.current?.conversationId !== conv.conversationId) return;
         setThreadLoading(false);
         // Reading the thread clears its unread state on the server, so pull
         // the counters straight away instead of waiting for the next poll.

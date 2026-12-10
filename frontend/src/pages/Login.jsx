@@ -4,6 +4,7 @@ import {
   Mail, Lock, Eye, EyeOff, AlertCircle, ArrowRight, Sun, Moon, Zap, Check,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext.jsx";
+import { errorText } from "../lib/api.js";
 import { useData } from "../context/DataContext.jsx";
 import { useTheme } from "../hooks/useTheme.js";
 import BrandLogo from "../components/BrandLogo.jsx";
@@ -60,7 +61,7 @@ export default function Login() {
       toast(`Welcome back, ${data.user.name}!`);
       navigate("/app");
     } catch (err) {
-      setError(err.message);
+      setError(errorText(err));
     } finally {
       setBusy(false);
     }
