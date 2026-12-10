@@ -6,7 +6,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
 
-import connectDB, { closeDB } from "./config/db.js";
+import connectDB, { closeDB } from "./config/database.js";
 import router from "./routes/index.js";
 import { protect } from "./middleware/auth.js";
 import { sanitizeErrors, requestLogger, notFound, errorHandler } from "./middleware/errorHandler.js";

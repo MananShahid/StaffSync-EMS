@@ -1,0 +1,7 @@
+{
+  "startCommand": "npm run dev",
+  "env": {
+    "DB_DRIVER": "mock",
+    "STACKBLITZ": "true"
+  }
+}

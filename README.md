@@ -27,6 +27,13 @@ Open two terminals. Start the backend on port 5000 with `cd backend && npm start
 
 The app creates these demo accounts on the first start: Admin `admin@ems.com` / `Admin@123`, HR `hr@ems.com` / `Hr@123456`, Manager `manager@ems.com` / `Manager@123`, Employee `ali@ems.com` / `Employee@123`.
 
+## Database
+
+On a normal clone the app keeps its own local database store, so data stays after a restart.
+Set `MONGO_URI` to use your own MongoDB instead. In StackBlitz the app uses an in-memory
+mock database with no download and no account. The mock holds demo data only, and a restart
+clears it.
+
 ## Production build
 
 Run `npm run build`, then `npm start`. The backend serves the frontend build and the API on port 5000.
